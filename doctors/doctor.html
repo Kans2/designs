@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors & Schedules - Medignite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal-50: #E1F5EE;
+            --teal-200: #5DCAA5;
+            --teal-400: #1D9E75;
+            --teal-600: #0F6E56;
+
+            --slate-50: #F8FAFB;
+            --slate-100: #EEF2F6;
+            --slate-200: #DCE4EE;
+            --slate-300: #CBD5E1;
+            --slate-400: #8FA3B8;
+            --slate-800: #1E2E42;
+            --slate-900: #0D1B2A;
+
+            --accent: #1D9E75;
+            --warm: #F9F6F2;
+            --warm-border: #EBE5DC;
+
+            --text-primary: #020617;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+
+            --btn-break: #F5A623;
+            --btn-delay: #F87171;
+            --btn-leave: #FB7185;
+            --bg-badge-leave: #FFE4E6;
+            --text-badge-leave: #E11D48;
+            --bg-badge-break: #FEF3C7;
+            --text-badge-break: #D97706;
+            --bg-badge-delay: #FFEDD5;
+            --text-badge-delay: #EA580C;
+
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --shadow-card: 0 2px 24px rgba(13, 27, 42, 0.07), 0 1px 4px rgba(13, 27, 42, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--warm);
+            color: var(--text-primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar {
+            width: 260px;
+            background: var(--slate-800);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(255,255,255,0.05);
+            z-index: 10;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(29, 158, 117, 0.15) 0%, transparent 70%);
+            top: -100px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        .sidebar-grid {
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 30px 30px;
+            pointer-events: none;
+        }
+
+        .logo-area {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            text-decoration: none;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg { width: 20px; height: 20px; fill: white; }
+        
+        .logo-text { font-family: var(--font-display); font-size: 22px; color: white; letter-spacing: -0.3px; display:flex; gap:6px; align-items:center; }
+        .logo-text span { font-family: var(--font-body); font-size: 11px; opacity: 0.7; letter-spacing: 0; margin-top:2px; font-weight: 500;}
+
+        .sidebar-nav {
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            overflow-y: auto;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .sidebar-nav::-webkit-scrollbar { width: 4px; }
+        .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 8px; 
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.06);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: rgba(29, 158, 117, 0.15);
+            color: var(--teal-200);
+            font-weight: 500;
+            border: 1px solid rgba(29, 158, 117, 0.2);
+        }
+
+        .nav-item.active svg { fill: var(--teal-200); stroke: none; }
+        .nav-icon { width: 18px; height: 18px; fill: currentColor; }
+
+        /* ─── MAIN CONTENT ─── */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            background: var(--warm); 
+        }
+
+        .topbar {
+            height: 72px;
+            background: rgba(249, 246, 242, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--warm-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .topbar-search { position: relative; width: 300px; }
+        .topbar-search input {
+            width: 100%;
+            background: white;
+            border: 1px solid var(--warm-border);
+            padding: 10px 16px 10px 40px;
+            border-radius: 100px;
+            font-size: 14px;
+            font-family: var(--font-body);
+            outline: none;
+            transition: all 0.2s;
+        }
+        .topbar-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1); }
+        .topbar-search svg {
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; fill: var(--text-muted); pointer-events: none;
+        }
+
+        .topbar-actions { display: flex; align-items: center; gap: 16px; }
+
+        .branch-select {
+            display: flex; align-items: center; gap: 8px;
+            padding: 9px 20px;
+            background: white;
+            border-radius: 8px; 
+            border: 1px solid var(--warm-border);
+            font-size: 14px; font-weight: 500; color: var(--text-primary); cursor: pointer;
+            transition: all 0.2s;
+        }
+        .branch-select:hover { background: var(--slate-50); border-color: var(--slate-200); }
+
+        .user-avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal-200), var(--teal-400));
+            display: flex; align-items: center; justify-content: center;
+            color: white; border: 2px solid white; box-shadow: var(--shadow-card); cursor: pointer;
+        }
+        .user-avatar svg { fill: white; width: 20px; height: 20px; }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 3%;
+        }
+        .main-content::-webkit-scrollbar { width: 6px; }
+        .main-content::-webkit-scrollbar-thumb { background: var(--warm-border); border-radius: 6px; }
+
+        /* ─── TABS NAV ─── */
+        .tabs-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 32px;
+            border-bottom: 1px solid var(--warm-border);
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 10px 0;
+            margin-right: 32px;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .tab-btn:hover { color: var(--teal-600); }
+        .tab-btn.active { color: var(--accent); font-weight: 600; }
+        .tab-btn.active::after {
+            content: ''; position: absolute; bottom: -11px; left: 0; right: 0;
+            height: 2px; background: var(--accent); border-radius: 2px 2px 0 0;
+        }
+
+        .view { display: none; animation: fadeUp 0.4s ease both; }
+        .view.active { display: block; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ─── CARDS & TABLES ─── */
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--warm-border);
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .card-header {
+            padding: 24px 32px;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid var(--slate-100);
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 28px;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .card-title em { color: var(--accent); font-style: italic; }
+
+        .teal-icon-btn {
+            padding: 10px 22px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: white; font-weight: 500; font-size: 14px;
+            border: none;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.2s; gap: 8px;
+        }
+        .teal-icon-btn:hover { background: var(--teal-600); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(29, 158, 117, 0.25); }
+        .teal-icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+        /* Square icons */
+        .teal-square-btn {
+            width: 38px; height: 38px;
+            border-radius: 8px;
+            background: var(--accent); color: white; border: none;
+            display: inline-flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .teal-square-btn:hover { background: var(--teal-600); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(29, 158, 117, 0.25); }
+        .teal-square-btn svg { width: 18px; height: 18px; fill: white; }
+
+        /* Generic Table */
+        .table-responsive { width: 100%; overflow-x: auto; }
+        .data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; table-layout: auto; }
+        .data-table th {
+            padding: 12px 12px;
+            font-weight: 600; color: #1e293b;
+            border-bottom: 1px solid var(--warm-border);
+            background: var(--slate-50);
+        }
+        .data-table td {
+            padding: 12px 12px;
+            color: var(--text-primary);
+            font-weight: 500;
+            border-bottom: 1px solid var(--slate-100);
+            vertical-align: middle;
+        }
+        .data-table tr:hover { background: var(--slate-50); }
+        .data-table tr:last-child td { border-bottom: none; }
+        
+        .th-content { display: flex; align-items: center; gap: 8px; white-space: normal; }
+        .sort-icon { width: 14px; height: 14px; fill: var(--slate-400); opacity: 0.5; }
+
+        .text-black { color: var(--text-primary) !important; font-weight: 600; }
+        .text-bold { font-weight: 600; }
+        .text-green { color: var(--accent); font-weight: 600; }
+        .text-muted { color: var(--text-secondary); font-size: 12px; font-weight: 500; line-height: 1.4; }
+        
+        .edit-btn { background: none; border: none; cursor: pointer; color: var(--slate-400); padding: 4px; transition: color 0.2s; }
+        .edit-btn:hover { color: var(--accent); }
+        .edit-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+        /* ─── TAB 2 SPECIFIC ─── */
+        .filter-ribbon {
+            padding: 16px 32px;
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 0px;
+        }
+        .filter-lbl { font-size: 13px; color: var(--text-secondary); margin-right: 12px; }
+        .filter-pill {
+            display: flex; align-items: center; gap: 8px;
+            background: white; padding: 8px 16px; border-radius: 100px;
+            font-size: 13px; font-weight: 500; border: 1px solid var(--warm-border);
+        }
+        .filter-pill span { cursor: pointer; font-weight: bold; }
+        .dropdown-btn {
+            display: flex; align-items: center; gap: 8px;
+            padding: 9px 20px; border-radius: 8px;
+            background: white; border: 1px solid var(--warm-border); 
+            color: var(--text-primary); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+        }
+        .dropdown-btn:hover { background: var(--slate-50); border-color: var(--slate-200); }
+        .dropdown-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+        .empty-state { padding: 64px 20px; text-align: center; color: var(--text-muted); font-size: 15px; }
+
+        /* ─── TAB 3 SPECIFIC ─── */
+        .form-row { padding: 24px 32px; display: flex; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-lbl { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+        .form-ctrl {
+            background: white; border: 1.5px solid var(--slate-200); border-radius: 8px;
+            padding: 10px 14px; font-family: var(--font-body); font-size: 14px; color: var(--text-primary); outline: none; transition: 0.2s;
+        }
+        .form-ctrl:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1); }
+        
+        .action-btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 8px; color: white; font-weight: 500; font-size: 14px; border: none; cursor: pointer; transition: 0.2s; }
+        .action-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); opacity: 0.9; }
+        .action-btn svg { width: 16px; height: 16px; fill: currentColor; }
+        
+        .btn-mark-break { background: var(--btn-break); }
+        .btn-mark-delay { background: var(--btn-delay); }
+        .btn-mark-leave { background: var(--btn-leave); }
+
+        .section-header { padding: 0 32px 16px; display: flex; align-items: center; justify-content: space-between; }
+        .section-title { display: flex; align-items: center; gap: 12px; font-size: 20px; font-family: var(--font-display); color: var(--text-primary); }
+        .section-title em { color: var(--accent); font-style: italic; }
+        .badge-count { background: var(--slate-100); padding: 4px 10px; border-radius: 100px; font-size: 13px; font-weight: 500; color: var(--text-secondary); font-family: var(--font-body); }
+
+        .type-badge { padding: 4px 10px; border-radius: 100px; font-size: 12px; font-weight: 600; display: inline-flex; border: 1px solid transparent; width: max-content;}
+        .type-leave { background: var(--bg-badge-leave); color: var(--text-badge-leave); border-color: rgba(225,29,72,0.15); }
+        .type-break { background: var(--bg-badge-break); color: var(--text-badge-break); border-color: rgba(217,119,6,0.15); }
+        .type-delay { background: var(--bg-badge-delay); color: var(--text-badge-delay); border-color: rgba(234,88,12,0.15); }
+
+        /* Nested Table */
+        .nested-row { background: white; display: none; }
+        .nested-row.show { display: table-row; }
+        .nested-row td { padding: 0 !important; border: none; }
+        .nested-container { background: #fafafb; margin: 0 32px 16px 32px; border-radius: 14px; overflow: hidden; border: 1px solid var(--slate-200); }
+        .nested-header { font-size: 13px; font-weight: 600; color: var(--text-secondary); padding: 16px 20px; border-bottom: 1px solid var(--slate-200); }
+        .nested-table { width: 100%; border-collapse: collapse; }
+        .nested-table th { padding: 12px 20px; font-size: 12px; font-weight: 600; color: var(--text-secondary); background: transparent; border: none; }
+        .nested-table td { padding: 12px 20px; font-size: 13px; color: var(--text-primary); border: none; border-bottom: 1px solid var(--slate-200); background: transparent;}
+        .nested-table tr:last-child td { border-bottom: none; }
+
+        .status-badge { padding: 6px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; }
+        .status-sched { background: #e0f2fe; color: #0284c7; }
+        .status-canc { background: #fee2e2; color: #ef4444; }
+        
+        .expand-icon { cursor: pointer; color: var(--slate-400); width: 18px; height: 18px; transition: color 0.2s; }
+        .expand-icon:hover { color: var(--accent); }
+        .expand-icon.open { transform: rotate(90deg); color: var(--text-primary); }
+
+        .red-x { color: var(--btn-leave); cursor: pointer; background: none; border: none; padding: 4px; border-radius: 4px; transition: background 0.2s; }
+        .red-x svg { width: 18px; height: 18px; fill: currentColor; }
+        .red-x:hover { background: var(--bg-badge-leave); }
+
+        /* ─── MODALS ─── */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(13, 27, 42, 0.4); backdrop-filter: blur(4px);
+            display: none; align-items: center; justify-content: center; z-index: 1000;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        
+        .modal-content {
+            background: white; border-radius: var(--radius-lg); width: 90%; max-width: 500px;
+            max-height: 90vh; display: flex; flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1); transform: translateY(20px); transition: 0.3s ease;
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        
+        .modal-header { padding: 24px 32px; border-bottom: 1px solid var(--slate-100); display: flex; justify-content: space-between; align-items: flex-start; }
+        .modal-title { font-family: var(--font-display); font-size: 24px; color: var(--text-primary); letter-spacing: -0.5px; }
+        .modal-subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 4px; font-family: var(--font-body); }
+        .close-modal { background: none; border: none; cursor: pointer; color: var(--slate-400); transition: 0.2s; padding: 4px; border-radius: 4px;}
+        .close-modal:hover { color: var(--btn-leave); background: var(--bg-badge-leave); }
+        .close-modal svg { width: 20px; height: 20px; fill: currentColor; }
+        
+        .modal-body { padding: 24px 32px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+        .modal-body::-webkit-scrollbar { width: 6px; }
+        .modal-body::-webkit-scrollbar-thumb { background: var(--slate-200); border-radius: 6px; }
+        
+        .modal-footer { padding: 20px 32px; border-top: 1px solid var(--slate-100); display: flex; justify-content: flex-end; }
+        
+        .modal-field { display: flex; align-items: center; gap: 16px; width: 100%;}
+        .modal-field.align-top { align-items: flex-start; }
+        .modal-field label { width: 120px; font-size: 13px; font-weight: 500; color: var(--text-primary); text-align: right; flex-shrink: 0;}
+        .modal-input { 
+            flex: 1; border: 1.5px solid var(--slate-200); border-radius: 8px; padding: 10px 14px; 
+            font-size: 14px; font-family: var(--font-body); color: var(--text-primary); outline: none; transition: 0.2s; 
+        }
+        .modal-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1); }
+        
+        .photo-upload { width: 64px; height: 64px; border-radius: 50%; border: 1px dashed var(--slate-300); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--accent); background: #fafafb; }
+        .photo-upload svg { width: 24px; height: 24px; fill: currentColor; }
+        
+        .specialities-box { flex: 1; border: 1.5px solid var(--slate-200); border-radius: 8px; height: 160px; overflow-y: auto; padding: 12px; }
+        .speciality-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 14px; color: var(--text-primary); }
+        .speciality-item input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+
+        .time-select-group { display: flex; align-items: center; gap: 12px; flex: 1;}
+        .time-select-group select { border: 1.5px solid var(--slate-200); border-radius: 8px; padding: 8px; outline:none;}
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-glow"></div>
+        <div class="sidebar-grid"></div>
+
+        <a href="#" class="logo-area">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+                </svg>
+            </div>
+            <div class="logo-text">Medignite <span>HQ</span></div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 13h1v7c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h1c.55 0 .99-.44.99-.99L22 12c0-.28-.11-.55-.29-.71L12 2 2.29 11.29c-.18.17-.29.43-.29.71l-.01.01C1.99 12.56 2.44 13 3 13zm7 9V16h4v6h-4z"/></svg> Dashboard</a>
+            <a href="#" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg> Appointments</a>
+            <a href="#" class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg> Doctors & Schedules</a>
+            <a href="#" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg> Patients</a>
+            <a href="#" class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg> Settings</a>
+        </nav>
+    </aside>
+
+    <div class="content-area">
+        <header class="topbar">
+            <div class="topbar-search">
+                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+                <input type="text" placeholder="Search...">
+            </div>
+            <div class="topbar-actions">
+                <div class="branch-select">
+                    <svg style="width:16px;height:16px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> 
+                    HQ / Main Branch
+                </div>
+                <div class="user-avatar">
+                    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="tabs-container">
+                <button class="tab-btn active" onclick="switchTab('view-doctors', this)">Doctors & Specialities</button>
+                <button class="tab-btn" onclick="switchTab('view-availability', this)">Availability & Scheduling</button>
+                <button class="tab-btn" onclick="switchTab('view-break', this)">Break / Delay / Leave</button>
+            </div>
+
+            <!-- TAB 1: DOCTORS -->
+            <div id="view-doctors" class="view active">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Doctor <em>Directory</em></div>
+                        <div style="display:flex; gap:12px; align-items:center;">
+                            <div class="topbar-search" style="width:200px;">
+                                <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+                                <input type="text" placeholder="Search..." style="background:white;">
+                            </div>
+                            <button class="teal-icon-btn" onclick="openModal('modal-doctor')"><svg style="width:16px;height:16px;" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg> Add Doctor</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th><div class="th-content">Name <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th><div class="th-content">Qualification <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th><div class="th-content">Phone <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th><div class="th-content">Email <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th><div class="th-content">Address <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th><div class="th-content">Specialities <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th><div class="th-content">Fee (₹)</div></th>
+                                    <th><div class="th-content">Status</div></th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-black text-bold">Goharsha</td>
+                                    <td class="text-muted">MBBS, MD<br>Pediatrician & Neonatologist</td>
+                                    <td class="text-muted">9866046047</td>
+                                    <td class="text-muted">miraclecarehospital@gmail.com</td>
+                                    <td class="text-muted">Miracle Women & Children's<br>Hospital, Bengaluru</td>
+                                    <td class="text-muted">Pediatrics, Neonatology</td>
+                                    <td class="text-black">₹700</td>
+                                    <td class="text-green">Active</td>
+                                    <td><button class="edit-btn" onclick="openModal('modal-doctor')"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-black text-bold">Madhusudhan Naidu</td>
+                                    <td class="text-muted">MBBS, DGO, MRCOG (UK), CCST (UK)<br>Consultant Gynaecologist</td>
+                                    <td class="text-muted">9986653336</td>
+                                    <td class="text-muted">miraclecarehospital@gmail.com</td>
+                                    <td class="text-muted">Miracle Women & Children's<br>Hospital, Bengaluru</td>
+                                    <td class="text-muted">Gynecology, Urogynecology</td>
+                                    <td class="text-black">₹900</td>
+                                    <td class="text-green">Active</td>
+                                    <td><button class="edit-btn" onclick="openModal('modal-doctor')"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button></td>
+                                </tr>
+                                <tr>
+                                    <td class="text-black text-bold">Bala</td>
+                                    <td class="text-muted">MBBS, MRCOG, DFSRH<br>Infertility Specialist</td>
+                                    <td class="text-muted">08066116611</td>
+                                    <td class="text-muted">miraclecarehospital@gmail.com</td>
+                                    <td class="text-muted">Miracle Women & Children's<br>Hospital, Bengaluru</td>
+                                    <td class="text-muted">Gynecology, Obstetrics</td>
+                                    <td class="text-black">₹700</td>
+                                    <td class="text-green">Active</td>
+                                    <td><button class="edit-btn" onclick="openModal('modal-doctor')"><svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: AVAILABILITY -->
+            <div id="view-availability" class="view">
+                <div class="card">
+                    <div class="card-header" style="border-bottom:none;">
+                        <div class="card-title">Schedule <em>Availability</em></div>
+                    </div>
+                    <div class="filter-ribbon">
+                        <span class="filter-lbl">Filters</span>
+                        <div class="filter-pill">
+                            04/20/2026 
+                            <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:var(--text-secondary); margin:0 4px;"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg> 
+                            <span style="color:var(--text-secondary);">×</span>
+                        </div>
+                        <div style="flex:1"></div>
+                        <button class="dropdown-btn">
+                            <svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+                            Date Range <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </button>
+                        <button class="dropdown-btn" style="margin-right:8px;">
+                            <svg style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            Add Filter <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </button>
+                        <button class="teal-square-btn"><svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+                        <button class="teal-square-btn" onclick="openModal('modal-add-slot')"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
+                        <button class="teal-square-btn" onclick="openModal('modal-generate-slots')"><span style="font-weight:bold;font-size:14px;color:white;">%</span></button>
+                        <button class="teal-square-btn"><svg viewBox="0 0 24 24"><path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/></svg></button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width:40px; text-align:center;"><input type="checkbox" style="accent-color:var(--accent);"></th>
+                                    <th><div class="th-content">Doctor <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th><div class="th-content">Speciality <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th><div class="th-content">Date <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th><div class="th-content">Start Time <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th><div class="th-content">End Time <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th><div class="th-content">Location <svg class="sort-icon" viewBox="0 0 24 24"><path d="M12 5.83L15.17 9l1.41-1.41L12 3 7.41 7.59 8.83 9 12 5.83zm0 12.34L8.83 15l-1.41 1.41L12 21l4.59-4.59L15.17 15 12 18.17z"/></svg></div></th>
+                                    <th>Slots</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                        </table>
+                        <div class="empty-state">No slots found.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: BREAK / DELAY / LEAVE -->
+            <div id="view-break" class="view">
+                <div class="card">
+                    <div class="card-header" style="border-bottom:none;">
+                        <div class="card-title" style="gap:12px;">
+                            <svg viewBox="0 0 24 24" style="fill:var(--btn-break); width:24px; height:24px;"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                            Mark <em>Absence</em>
+                        </div>
+                        <button class="edit-btn"><svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg></button>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-lbl">Doctor</label>
+                            <select class="form-ctrl">
+                                <option>Select Doctor</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-lbl">Date</label>
+                            <div style="position:relative;">
+                                <input type="text" class="form-ctrl" value="04/20/2026">
+                                <svg style="position:absolute; right:10px; top:50%; transform:translateY(-50%); width:16px; height:16px; fill:var(--slate-400)" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                            </div>
+                        </div>
+                        
+                        <button class="action-btn btn-mark-break" style="margin-left:auto;">
+                            <svg viewBox="0 0 24 24"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg> Mark Break
+                        </button>
+                        <button class="action-btn btn-mark-delay">
+                            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg> Mark Delay
+                        </button>
+                        <button class="action-btn btn-mark-leave">
+                            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg> Mark Leave
+                        </button>
+                    </div>
+
+                    <div class="section-header" style="margin-top:20px;">
+                        <div class="section-title">
+                            <svg style="width:22px;height:22px;fill:var(--text-secondary);" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5s-3 1.34-3 3 1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                            Recent <em>History</em> <span class="badge-count">17 records</span>
+                        </div>
+                        <div class="topbar-search" style="width: 250px;">
+                            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+                            <input type="text" placeholder="Search history..." style="background:var(--slate-50); border:1px solid transparent;">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 32px;"></th>
+                                    <th>Doctor</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                    <th>Duration / Time</th>
+                                    <th>Reason</th>
+                                    <th>Notified</th>
+                                    <th>Marked By</th>
+                                    <th>Time</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Row 1 -->
+                                <tr>
+                                    <td><svg class="expand-icon" onclick="toggleRow(this)" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></td>
+                                    <td class="text-black text-bold">Saravanan</td>
+                                    <td><span class="type-badge type-leave">Leave</span></td>
+                                    <td class="text-muted">2026-04-12</td>
+                                    <td class="text-muted">Full Day</td>
+                                    <td class="text-muted">-</td>
+                                    <td class="text-muted">0/1</td>
+                                    <td class="text-muted">Saravanan</td>
+                                    <td class="text-muted">03:04 pm</td>
+                                    <td><button class="red-x"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></td>
+                                </tr>
+                                <tr class="nested-row">
+                                    <td colspan="10">
+                                        <div class="nested-container">
+                                            <div class="nested-header">Affected Appointments</div>
+                                            <table class="nested-table">
+                                                <thead>
+                                                    <tr><th>Patient</th><th>Phone</th><th>Time</th><th>Status (At Mark)</th><th>Current Status</th><th>Notified</th></tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td class="text-black text-bold">Ramya</td>
+                                                        <td class="text-muted">919686661415</td>
+                                                        <td class="text-muted">13:30:00</td>
+                                                        <td><span class="status-badge status-sched">scheduled</span></td>
+                                                        <td><span class="status-badge status-canc">cancelled</span></td>
+                                                        <td class="text-muted">No</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 2 -->
+                                <tr>
+                                    <td><svg class="expand-icon" onclick="toggleRow(this)" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></td>
+                                    <td class="text-black text-bold">Saravanan</td>
+                                    <td><span class="type-badge type-leave">Leave</span></td>
+                                    <td class="text-muted">2026-04-13</td>
+                                    <td class="text-muted">Full Day</td>
+                                    <td class="text-muted">-</td>
+                                    <td class="text-muted">0/0</td>
+                                    <td class="text-muted">Saravanan</td>
+                                    <td class="text-muted">03:00 pm</td>
+                                    <td><button class="red-x"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></td>
+                                </tr>
+                                <tr class="nested-row">
+                                    <td colspan="10">
+                                        <div class="nested-container">
+                                            <div class="nested-header">Affected Appointments (None)</div>
+                                            <div style="padding: 16px; font-size: 13px; color: var(--text-muted);">No affected appointments found.</div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 3 -->
+                                <tr>
+                                    <td><svg class="expand-icon" onclick="toggleRow(this)" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></td>
+                                    <td class="text-black text-bold">Saravanan</td>
+                                    <td><span class="type-badge type-break">Break</span></td>
+                                    <td class="text-muted">2026-04-12</td>
+                                    <td class="text-muted">12:00 PM - 2:00 PM</td>
+                                    <td class="text-muted">-</td>
+                                    <td class="text-muted">0/1</td>
+                                    <td class="text-muted">Saravanan</td>
+                                    <td class="text-muted">02:57 pm</td>
+                                    <td><button class="red-x"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></td>
+                                </tr>
+                                <tr class="nested-row">
+                                    <td colspan="10">
+                                        <div class="nested-container">
+                                            <div class="nested-header">Affected Appointments (None)</div>
+                                            <div style="padding: 16px; font-size: 13px; color: var(--text-muted);">No affected appointments found.</div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Row 4 -->
+                                <tr>
+                                    <td><svg class="expand-icon" onclick="toggleRow(this)" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg></td>
+                                    <td class="text-black text-bold">Saravanan</td>
+                                    <td><span class="type-badge type-delay">Delay</span></td>
+                                    <td class="text-muted">2026-04-12</td>
+                                    <td class="text-muted">30 min</td>
+                                    <td class="text-muted">-</td>
+                                    <td class="text-muted">0/1</td>
+                                    <td class="text-muted">Saravanan</td>
+                                    <td class="text-muted">02:57 pm</td>
+                                    <td><button class="red-x"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></td>
+                                </tr>
+                                <tr class="nested-row">
+                                    <td colspan="10">
+                                        <div class="nested-container">
+                                            <div class="nested-header">Affected Appointments (None)</div>
+                                            <div style="padding: 16px; font-size: 13px; color: var(--text-muted);">No affected appointments found.</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <!-- Row 5 -->
+                                <tr>
+                                    <td></td>
+                                    <td class="text-black text-bold">Rashmi Totagi</td>
+                                    <td><span class="type-badge type-break">Break</span></td>
+                                    <td class="text-muted">2026-04-06 to 2026-04-08</td>
+                                    <td class="text-muted">11:00 AM - 11:15 AM</td>
+                                    <td class="text-muted">Tea Break</td>
+                                    <td class="text-muted">0/0</td>
+                                    <td class="text-muted">staff</td>
+                                    <td class="text-muted">01:54 am</td>
+                                    <td><button class="red-x"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modals Start Here -->
+    <div class="modal-overlay" id="modal-doctor">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title">Doctor</div>
+                    <div class="modal-subtitle">Update the details of the doctor.</div>
+                </div>
+                <button class="close-modal" onclick="closeModal('modal-doctor')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-field">
+                    <label>Photo</label>
+                    <div style="display:flex; align-items:center; gap:16px;">
+                        <div class="photo-upload">
+                            <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4v6h6v-6h4l-7-7-7 7z"/></svg>
+                        </div>
+                        <span style="color:var(--accent); font-weight:500; cursor:pointer;">Upload</span>
+                    </div>
+                </div>
+                <div class="modal-field"><label>Name</label><input type="text" class="modal-input" value="Goharsha"></div>
+                <div class="modal-field"><label>Qualification</label><input type="text" class="modal-input" value="MBBS, MD"></div>
+                <div class="modal-field"><label>Phone</label><input type="text" class="modal-input" value="9866046047"></div>
+                <div class="modal-field"><label>Email</label><input type="text" class="modal-input" value="miraclecarehospital@gmail.com"></div>
+                <div class="modal-field"><label>Address</label><input type="text" class="modal-input" value="Miracle Women & Children's Hospital"></div>
+                <div class="modal-field"><label>License</label><input type="text" class="modal-input"></div>
+                <div class="modal-field"><label>Active</label><input type="checkbox" checked style="accent-color:var(--accent); width:16px; height:16px;"></div>
+                <div class="modal-field"><label>Consultation Fee<br>(₹)</label><input type="number" class="modal-input" value="700"></div>
+                <div class="modal-field align-top">
+                    <label style="margin-top:12px;">Specialities</label>
+                    <div class="specialities-box">
+                        <label class="speciality-item"><input type="checkbox" checked> Pediatrics</label>
+                        <label class="speciality-item"><input type="checkbox"> Gynecology</label>
+                        <label class="speciality-item"><input type="checkbox"> Dentistry</label>
+                        <label class="speciality-item"><input type="checkbox"> Orthopedics</label>
+                        <label class="speciality-item"><input type="checkbox"> Neurology</label>
+                        <label class="speciality-item"><input type="checkbox"> Cardiology</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="teal-icon-btn" onclick="closeModal('modal-doctor')" style="padding: 10px 24px;">Update</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-add-slot">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title">Add Slot</div>
+                    <div class="modal-subtitle">Fill in the details to add a new availability slot.</div>
+                </div>
+                <button class="close-modal" onclick="closeModal('modal-add-slot')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-field">
+                    <label>Doctor</label>
+                    <select class="modal-input"><option>Select a doctor</option></select>
+                </div>
+                <div class="modal-field">
+                    <label>Date</label>
+                    <div style="position:relative; flex:1;">
+                        <input type="text" class="modal-input" placeholder="mm/dd/yyyy">
+                        <svg style="position:absolute; right:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; fill:var(--slate-400)" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                    </div>
+                </div>
+                <div class="modal-field">
+                    <label>Start Time</label>
+                    <div class="time-select-group">
+                        <select><option>Hr</option></select> :
+                        <select><option>Min</option></select>
+                        <select><option>AM</option><option>PM</option></select>
+                    </div>
+                </div>
+                <div class="modal-field">
+                    <label>End Time</label>
+                    <div class="time-select-group">
+                        <select><option>Hr</option></select> :
+                        <select><option>Min</option></select>
+                        <select><option>AM</option><option>PM</option></select>
+                    </div>
+                </div>
+                <div class="modal-field"><label>Location</label><input type="text" class="modal-input"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="teal-icon-btn" onclick="closeModal('modal-add-slot')" style="padding: 10px 24px;">Add Slot</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-generate-slots">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <div class="modal-title">Generate Slots</div>
+                    <div class="modal-subtitle">Fill in the details to generate new availability slots.</div>
+                </div>
+                <button class="close-modal" onclick="closeModal('modal-generate-slots')"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-field">
+                    <label>Doctor</label>
+                    <select class="modal-input"><option>Select a doctor</option></select>
+                </div>
+                <div class="modal-field">
+                    <label>Start Date</label>
+                    <div style="position:relative; flex:1;">
+                        <input type="text" class="modal-input" placeholder="mm/dd/yyyy">
+                        <svg style="position:absolute; right:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; fill:var(--slate-400)" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                    </div>
+                </div>
+                <div class="modal-field">
+                    <label>End Date</label>
+                    <div style="position:relative; flex:1;">
+                        <input type="text" class="modal-input" placeholder="mm/dd/yyyy">
+                        <svg style="position:absolute; right:12px; top:50%; transform:translateY(-50%); width:16px; height:16px; fill:var(--slate-400)" viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+                    </div>
+                </div>
+                <div class="modal-field">
+                    <label>Start Time</label>
+                    <div class="time-select-group"><select><option>Hr</option></select> : <select><option>Min</option></select> <select><option>AM</option></select></div>
+                </div>
+                <div class="modal-field">
+                    <label>End Time</label>
+                    <div class="time-select-group"><select><option>Hr</option></select> : <select><option>Min</option></select> <select><option>AM</option></select></div>
+                </div>
+                <div class="modal-field"><label>Location</label><input type="text" class="modal-input" value="Seegehalli, Whitefield, Bengaluru"></div>
+                <div class="modal-field"><label>Time Interval<br>(minutes)</label><input type="number" class="modal-input" value="10"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="teal-icon-btn" onclick="closeModal('modal-generate-slots')" style="padding: 10px 24px;">Generate Slots</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            let el = document.getElementById(id);
+            if(el) {
+                el.style.display = 'flex';
+                // Trigger reflow
+                void el.offsetWidth;
+                el.classList.add('active');
+            }
+        }
+        function closeModal(id) {
+            let el = document.getElementById(id);
+            if(el) {
+                el.classList.remove('active');
+                setTimeout(() => el.style.display = 'none', 300);
+            }
+        }
+
+        function toggleRow(icon) {
+            icon.classList.toggle('open');
+            let nextRow = icon.closest('tr').nextElementSibling;
+            if (nextRow && nextRow.classList.contains('nested-row')) {
+                nextRow.classList.toggle('show');
+            }
+        }
+
+        function switchTab(viewId, btn) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            btn.classList.add('active');
+        }
+    </script>
+</body>
+</html>

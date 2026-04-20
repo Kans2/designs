@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Serenity - Dashboard &amp; Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#00201e",
+                        "surface-tint": "#316763",
+                        "inverse-on-surface": "#eaf1ff",
+                        "inverse-surface": "#213145",
+                        "outline": "#707977",
+                        "on-primary-fixed-variant": "#144f4b",
+                        "on-tertiary-fixed-variant": "#004c6e",
+                        "tertiary-container": "#004b6d",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "background": "#f8f9ff",
+                        "surface-variant": "#d3e4fe",
+                        "on-secondary-fixed-variant": "#004d66",
+                        "on-surface": "#0b1c30",
+                        "primary-container": "#134e4a",
+                        "on-background": "#0b1c30",
+                        "on-tertiary-container": "#51beff",
+                        "surface": "#f8f9ff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container-low": "#eff4ff",
+                        "secondary": "#006686",
+                        "on-surface-variant": "#404847",
+                        "surface-container": "#e5eeff",
+                        "secondary-container": "#7ed4fd",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary-fixed": "#001e2f",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#00334c",
+                        "primary": "#003633",
+                        "outline-variant": "#bfc8c6",
+                        "inverse-primary": "#9ad1cb",
+                        "secondary-fixed": "#c0e8ff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#c9e6ff",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-fixed": "#b5ede7",
+                        "on-error-container": "#93000a",
+                        "on-secondary-container": "#005b78",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#7bd1fa",
+                        "tertiary-fixed-dim": "#89ceff",
+                        "on-primary-container": "#87beb8",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#001e2b",
+                        "primary-fixed-dim": "#9ad1cb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "md": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="flex flex-col p-6 gap-y-2 fixed left-0 top-0 h-full z-50 bg-[#134e4a] dark:bg-[#002d2a] text-white w-72 shadow-2xl shadow-teal-900/20">
+<div class="mb-10 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center backdrop-blur-md">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h1 class="text-lg font-black tracking-widest text-white uppercase">MedCore Central</h1>
+<p class="text-[10px] text-teal-100/60 uppercase tracking-tighter">Clinical Serenity System</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Tab: Dashboard -->
+<a class="bg-white/10 backdrop-blur-md text-white rounded-xl shadow-inner flex items-center gap-3 px-4 py-3 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="text-teal-100/70 hover:text-white hover:bg-white/5 flex items-center gap-3 px-4 py-3 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person_filled">person_filled</span>
+<span class="font-medium text-sm">Patient Records</span>
+</a>
+<a class="text-teal-100/70 hover:text-white hover:bg-white/5 flex items-center gap-3 px-4 py-3 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-medium text-sm">Schedules</span>
+</a>
+<a class="text-teal-100/70 hover:text-white hover:bg-white/5 flex items-center gap-3 px-4 py-3 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-medium text-sm">Clinical Analytics</span>
+</a>
+<a class="text-teal-100/70 hover:text-white hover:bg-white/5 flex items-center gap-3 px-4 py-3 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-medium text-sm">Department Reports</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/10 space-y-1">
+<button class="w-full bg-white text-[#134e4a] py-3 rounded-xl font-bold text-sm mb-4 flex items-center justify-center gap-2 shadow-lg shadow-black/20 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'wght' 600;">add</span>
+                New Admission
+            </button>
+<a class="text-teal-100/70 hover:text-white hover:bg-white/5 flex items-center gap-3 px-4 py-3 rounded-xl transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-medium text-sm">Support</span>
+</a>
+<a class="text-teal-100/70 hover:text-white hover:bg-white/5 flex items-center gap-3 px-4 py-3 rounded-xl transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-72">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 h-20 bg-[#f8f9ff] dark:bg-slate-950/50 backdrop-blur-xl sticky top-0 z-40 shadow-[0_12px_40px_rgba(11,28,48,0.04)]">
+<div class="flex items-center gap-6">
+<h2 class="text-xl font-bold tracking-tighter text-[#134e4a] dark:text-teal-400">Clinical Serenity</h2>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center bg-surface-container-low px-4 py-2 rounded-full gap-3">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder:text-outline-variant" placeholder="Search patient, records, or doctor..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-full">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+</div>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant/30">
+<div class="text-right">
+<p class="text-sm font-bold leading-none">Dr. Sarah Mitchell</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Head of Cardiology</p>
+</div>
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/10" data-alt="Professional portrait of a female doctor in medical uniform, smiling warmly in a clinical setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnv-fkxNVt-J99MOBoNsEn4u0K3e7a3Ud7Dihwv5a68kPLRDWcFpiu9Ntb4rwB46O-qkZwRa7GRZfSL3H4nIWzsYcrllaAr5LrRV0l5ust29UEezu9KNM3W-kfNdCp1xUKVlK4Hm10Cc8VYQRFVrkZmVt3Lce4ota6p_9BFCmI2COERSbv0K_nYnjiD_ehH6s4W90vpYcYKMd0wM-hHVCyM5jWZIkcAKyvR616YSPDmFOJBPnxZn3l5-i8CFTVr7IaQwIyub9vRLlR"/>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div>
+<h3 class="text-display-md font-bold text-on-surface tracking-tight -mb-1">Dashboard &amp; Analytics</h3>
+<p class="text-on-surface-variant">Comprehensive overview of clinic performance and patient flows.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest text-on-surface rounded-xl shadow-sm hover:shadow-md transition-shadow font-medium text-sm">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+                        Aug 01, 2024 - Aug 31, 2024
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-xl shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform font-medium text-sm">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export PDF
+                    </button>
+</div>
+</div>
+<!-- Summary Cards: Appointments -->
+<div class="grid grid-cols-4 gap-6">
+<!-- Total Appointments -->
+<div class="bg-surface-container-lowest p-6 rounded-md shadow-sm relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-primary-fixed rounded-xl text-primary">
+<span class="material-symbols-outlined">event_available</span>
+</div>
+<span class="text-xs font-bold text-primary px-2 py-1 bg-primary-fixed rounded-full">+12%</span>
+</div>
+<p class="text-label-md text-on-surface-variant font-medium">Total Appointments</p>
+<h4 class="text-3xl font-black text-on-surface">1,284</h4>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-primary-fixed opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Scheduled -->
+<div class="bg-surface-container-lowest p-6 rounded-md shadow-sm relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-secondary-fixed rounded-xl text-secondary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<span class="text-xs font-bold text-secondary px-2 py-1 bg-secondary-fixed rounded-full">Active</span>
+</div>
+<p class="text-label-md text-on-surface-variant font-medium">Scheduled</p>
+<h4 class="text-3xl font-black text-on-surface">432</h4>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-secondary-fixed opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Confirmed -->
+<div class="bg-surface-container-lowest p-6 rounded-md shadow-sm relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-tertiary-fixed rounded-xl text-tertiary">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<span class="text-xs font-bold text-tertiary px-2 py-1 bg-tertiary-fixed rounded-full">94%</span>
+</div>
+<p class="text-label-md text-on-surface-variant font-medium">Confirmed</p>
+<h4 class="text-3xl font-black text-on-surface">789</h4>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-tertiary-fixed opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<!-- Completed -->
+<div class="bg-surface-container-lowest p-6 rounded-md shadow-sm relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div class="p-3 bg-green-100 rounded-xl text-green-700">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<span class="text-xs font-bold text-green-700 px-2 py-1 bg-green-50 rounded-full">Done</span>
+</div>
+<p class="text-label-md text-on-surface-variant font-medium">Completed</p>
+<h4 class="text-3xl font-black text-on-surface">1,063</h4>
+<div class="absolute bottom-0 left-0 w-full h-1 bg-green-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<!-- Main Analytics Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Clinic Trends Line Chart -->
+<div class="col-span-8 bg-surface-container-lowest p-8 rounded-md shadow-sm">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h4 class="text-title-lg font-bold text-on-surface">Clinic Trends</h4>
+<p class="text-label-md text-on-surface-variant">Patient volume analysis over the last 30 days</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-xs font-medium">Appointments</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary-fixed-dim"></span>
+<span class="text-xs font-medium">Inquiries</span>
+</div>
+</div>
+<div class="flex items-center bg-surface-container rounded-lg p-1">
+<button class="px-3 py-1 bg-surface-container-lowest shadow-sm rounded-md text-xs font-bold text-on-surface">Line</button>
+<button class="px-3 py-1 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">Bar</button>
+<button class="px-3 py-1 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">Area</button>
+</div>
+</div>
+</div>
+<!-- Fake Chart Visualization -->
+<div class="h-64 relative flex items-end gap-1">
+<!-- Chart Lines (Simulated with div paths/elements) -->
+<div class="absolute inset-0 flex items-end justify-between px-2 pb-6">
+<div class="w-[2px] h-[10%] bg-outline-variant/20 rounded-full"></div>
+<div class="w-[2px] h-[30%] bg-outline-variant/20 rounded-full"></div>
+<div class="w-[2px] h-[20%] bg-outline-variant/20 rounded-full"></div>
+<div class="w-[2px] h-[50%] bg-outline-variant/20 rounded-full"></div>
+<div class="w-[2px] h-[40%] bg-outline-variant/20 rounded-full"></div>
+<div class="w-[2px] h-[70%] bg-outline-variant/20 rounded-full"></div>
+<div class="w-[2px] h-[60%] bg-outline-variant/20 rounded-full"></div>
+<div class="w-[2px] h-[90%] bg-outline-variant/20 rounded-full"></div>
+</div>
+<!-- Gradient Area SVG -->
+<svg class="absolute inset-0 w-full h-full" preserveaspectratio="none">
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="var(--primary)" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="var(--primary)" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+<path d="M0,200 Q100,150 200,180 T400,100 T600,140 T800,40 L800,256 L0,256 Z" fill="url(#chartGradient)" stroke="none"></path>
+<path d="M0,200 Q100,150 200,180 T400,100 T600,140 T800,40" fill="none" stroke="#134e4a" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<!-- Labels -->
+<div class="absolute bottom-0 w-full flex justify-between text-[10px] text-on-surface-variant font-bold px-2 uppercase tracking-widest">
+<span>Aug 01</span>
+<span>Aug 08</span>
+<span>Aug 15</span>
+<span>Aug 22</span>
+<span>Aug 31</span>
+</div>
+</div>
+</div>
+<!-- By Specialty Donut -->
+<div class="col-span-4 bg-surface-container-lowest p-8 rounded-md shadow-sm flex flex-col">
+<h4 class="text-title-lg font-bold text-on-surface mb-2">By Specialty</h4>
+<p class="text-label-md text-on-surface-variant mb-8">Appointment distribution</p>
+<div class="flex-1 flex flex-col items-center justify-center relative">
+<!-- Fake Donut Chart -->
+<div class="w-48 h-48 rounded-full border-[18px] border-surface-container flex items-center justify-center relative">
+<div class="absolute inset-0 rounded-full border-[18px] border-primary" style="clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%);"></div>
+<div class="text-center">
+<span class="text-3xl font-black text-on-surface">12</span>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest leading-none">Departments</p>
+</div>
+</div>
+<div class="mt-8 w-full space-y-3">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Cardiology</span>
+</div>
+<span class="font-bold">45%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim"></span>
+<span>Neurology</span>
+</div>
+<span class="font-bold">28%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></span>
+<span>Pediatrics</span>
+</div>
+<span class="font-bold">17%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Bottom Section -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Left Column: Doctor Utilization & Patient Breakdown -->
+<div class="col-span-7 space-y-6">
+<!-- Doctor Utilization Table -->
+<div class="bg-surface-container-lowest p-8 rounded-md shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-title-lg font-bold text-on-surface">Doctor Utilization</h4>
+<button class="text-primary text-xs font-bold uppercase tracking-widest hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold border-b border-outline-variant/10">
+<th class="pb-4 font-bold">Practitioner</th>
+<th class="pb-4 font-bold">Department</th>
+<th class="pb-4 font-bold text-center">Load</th>
+<th class="pb-4 font-bold text-right">Efficiency</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-4 flex items-center gap-3">
+<img alt="Dr. Anaghaa" class="w-10 h-10 rounded-lg object-cover bg-surface-container shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqewERiFbuy9eO1r8A2EKkJCW0ehpT-VuyJYmr1pIQ9GY2Xcjtynvi6_3t9YXpeT7ZKio81r7Hm3j0FwBYLWqdx5ps4oz9hWC5DpvGlcFu_StG6p77LXogPdO5bK5BN6wQvhMz7iW_k2Jdg-VEt1cHVOPmo3ZyPmzsTZg5HR2RYoY2TLNG1DGEvhwfnZUHHSnvpzyyvH6A-bxiZVWRPdJZBBO5S0sttoH1zVxU7w8lG6BQjHUftdS3gUmsHLi_EC08PGt0PjU1FZui"/>
+<div>
+<p class="text-sm font-bold">Dr. Anaghaa S.</p>
+<p class="text-xs text-on-surface-variant">Senior Consultant</p>
+</div>
+</td>
+<td class="py-4 text-sm font-medium">Oncology</td>
+<td class="py-4">
+<div class="w-24 h-1.5 bg-surface-container rounded-full mx-auto overflow-hidden">
+<div class="w-[85%] h-full bg-primary"></div>
+</div>
+</td>
+<td class="py-4 text-right text-sm font-bold text-primary">94.2%</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-4 flex items-center gap-3">
+<img alt="Dr. Bala Krishna" class="w-10 h-10 rounded-lg object-cover bg-surface-container shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcv6hRITP9zmYyn_u50qaQduMYNAs1uxcLlBQP_xvLNoPIMz_pCyxBgIP7mHX6s1Vg0y3GYVu_ECwUZD5AT8mZy2LfUhuHmeBNYKzQ76Y2hGxGyWExB9BbWK3exe7VLDnhlsrFX0G0ZF7GVggO0LHEiZhNQlzrLmodwZtXXOHMpGsx5V8hTcXAwtObjqJyPkLP8O1pUnYwEUGH7Oyzcgp6sxmskgqwa4ClJpgu1OdrbrZHDTLgoFyV1QN0V2wrA_Q29sHMDcsrHXoG"/>
+<div>
+<p class="text-sm font-bold">Dr. Bala Krishna</p>
+<p class="text-xs text-on-surface-variant">Junior Resident</p>
+</div>
+</td>
+<td class="py-4 text-sm font-medium">Emergency</td>
+<td class="py-4">
+<div class="w-24 h-1.5 bg-surface-container rounded-full mx-auto overflow-hidden">
+<div class="w-[62%] h-full bg-secondary"></div>
+</div>
+</td>
+<td class="py-4 text-right text-sm font-bold text-primary">78.5%</td>
+</tr>
+<tr class="group hover:bg-surface-container-low transition-colors">
+<td class="py-4 flex items-center gap-3">
+<img alt="Dr. Chandini M." class="w-10 h-10 rounded-lg object-cover bg-surface-container shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEnNuvedGdzOaTs3X2smOIAc4bb3bxQnC0IJHrg95axm1HEGO5lhMa4Pa5rC9Rkcwn2PhNp6zmg46fJT5zv7Gw5ve4tDYHF6f3JP-6d71sOPrs06DnEai_PrgEaWIPIbOC-iRCbilrMMghkv5akdoBARumaxRZr_pXphPgajY52OC4E9_fcuUpz1tnHwidNhZV0irWy3ir3fSFzJ2_75_OXAfclcZp905yKZ86Acrsry9bSHMIydRhLfSWPeJF-4rGu-67-47k4iSO"/>
+<div>
+<p class="text-sm font-bold">Dr. Chandini M.</p>
+<p class="text-xs text-on-surface-variant">Surgeon</p>
+</div>
+</td>
+<td class="py-4 text-sm font-medium">Orthopedics</td>
+<td class="py-4">
+<div class="w-24 h-1.5 bg-surface-container rounded-full mx-auto overflow-hidden">
+<div class="w-[92%] h-full bg-primary"></div>
+</div>
+</td>
+<td class="py-4 text-right text-sm font-bold text-primary">98.1%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Patient Breakdown -->
+<div class="bg-surface-container-lowest p-8 rounded-md shadow-sm">
+<h4 class="text-title-lg font-bold text-on-surface mb-6">Patient Breakdown</h4>
+<div class="flex gap-8 items-center mb-6">
+<div class="w-24 h-24 rounded-full border-[8px] border-surface-container flex items-center justify-center relative">
+<div class="absolute inset-0 rounded-full border-[8px] border-primary" style="clip-path: polygon(50% 50%, 50% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%);"></div>
+<span class="text-xl font-black text-on-surface">50%</span>
+</div>
+<div class="flex-1 flex justify-around">
+<div class="text-center">
+<p class="text-sm font-medium text-on-surface-variant mb-1">New Patients</p>
+<p class="text-3xl font-black text-on-surface">0</p>
+</div>
+<div class="text-center">
+<p class="text-sm font-medium text-on-surface-variant mb-1">Repeat Patients</p>
+<p class="text-3xl font-black text-on-surface">2</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-4 rounded-lg">
+<div class="flex justify-between items-center text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">
+<span>Retention Rate</span>
+</div>
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden mb-2">
+<div class="w-full h-full bg-primary"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant">
+<span>100% repeat rate today</span>
+<span>2/2 returning</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Stats & Lists -->
+<div class="col-span-5 space-y-6">
+<!-- Today's Appointments List -->
+<div class="bg-surface-container-lowest p-6 rounded-md shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h4 class="text-title-lg font-bold text-on-surface">Today's Focus</h4>
+<span class="px-2 py-1 bg-primary-fixed text-primary text-[10px] font-bold rounded-full">6 REMAINING</span>
+</div>
+<div class="space-y-4">
+<!-- Appointment Item -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer border border-transparent hover:border-outline-variant/10">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed-dim/20 flex items-center justify-center flex-shrink-0 shadow-sm">
+<img alt="Patient Avatar" class="w-full h-full rounded-full object-cover" data-alt="Close-up portrait of a middle-aged man with a friendly expression in a modern professional setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8PeXnyrvv02-vjh2LHXxBmXGY1dZxm6a6Z_e1xE0jB6R2yGJYpaVvtMhpF6kNycl72gCg4fOnyJc0DjAn3NTNnv9tMRxAmBO3tJMNTmNELARvDc4vyXyH7CNK_7JxS6ViuWhylQfgGt3bcWdTuGOYOc1Bm-SseGw47YccyXjViAEyJxQ0zyRZXIWAu9VpIC254cGjQhg-7BeA8oIYFx3S6wLyz-l-elXGqTN0O3sSygcCgXppgxZ_ColsfZRL79QxfImNplhBcRje"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-sm font-bold">David Chen</p>
+<span class="text-[10px] font-bold text-on-surface-variant">10:30 AM</span>
+</div>
+<p class="text-xs text-on-surface-variant">Follow-up: Hypertension</p>
+</div>
+<div class="p-2 bg-green-50 rounded-lg text-green-600">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<!-- Appointment Item 2 -->
+<div class="flex items-center gap-4 p-3 rounded-xl hover:bg-surface-container-low transition-colors cursor-pointer border border-transparent hover:border-outline-variant/10">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed-dim/20 flex items-center justify-center flex-shrink-0 shadow-sm">
+<img alt="Patient Avatar" class="w-full h-full rounded-full object-cover" data-alt="Natural portrait of a young woman with a calm expression, soft window lighting, clinical professional vibe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg3FdMkyyDXfLD5FBzF0RAyqglFOTAIHLS6k4A1n8PE11WdR9BSKKx6akCARc_vfHOE7meO3wf_HSECl70MIsL-stPV11kv2RphVHIbGo1DK-vV-u75ODbVfXRhU9Nk647TcxJpDYfRd99dr1gEBwqg43d0e1IT7H1hHsWjGzViMNWrpafPETU0Cy2ShNSGTkLdklz2bss9vKZGpujKFEAjOWRB68HLA6GLLbSMLcjeoNd60K_YJHst8JytDQJ2kHVkisURo6wha-5"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between">
+<p class="text-sm font-bold">Elena Rodriguez</p>
+<span class="text-[10px] font-bold text-on-surface-variant">11:15 AM</span>
+</div>
+<p class="text-xs text-on-surface-variant">Consultation: Cardiology</p>
+</div>
+<div class="p-2 bg-secondary-fixed text-secondary rounded-lg">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Miracle AI Activity -->
+<div class="bg-primary text-white p-6 rounded-md shadow-xl shadow-primary/20">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary-fixed-dim">auto_awesome</span>
+<h4 class="text-sm font-bold uppercase tracking-widest">Miracle AI Activity</h4>
+</div>
+<div class="space-y-3">
+<div class="bg-white/10 rounded-lg p-3 backdrop-blur-sm border border-white/5">
+<p class="text-xs font-medium">Successfully rescheduled 12 appointments due to Dr. Sarah's delay.</p>
+<p class="text-[9px] text-white/50 mt-1 uppercase font-bold">2 mins ago</p>
+</div>
+<div class="bg-white/10 rounded-lg p-3 backdrop-blur-sm border border-white/5">
+<p class="text-xs font-medium">Identified 3 high-risk patient follow-ups needing immediate attention.</p>
+<p class="text-[9px] text-white/50 mt-1 uppercase font-bold">15 mins ago</p>
+</div>
+</div>
+</div>
+<!-- Key Performance Indicators -->
+<div class="bg-surface-container-lowest p-6 rounded-md shadow-sm">
+<h4 class="text-title-lg font-bold text-on-surface mb-6">Key Performance Indicators</h4>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between items-center mb-2 text-sm">
+<span class="font-medium text-on-surface-variant">AI Resolution Rate</span>
+<span class="font-bold text-primary">98%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="w-[98%] h-full bg-primary"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2 text-sm">
+<span class="font-medium text-on-surface-variant">No-show Rate</span>
+<span class="font-bold text-error">0%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="w-0 h-full bg-error"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2 text-sm">
+<span class="font-medium text-on-surface-variant">Doctor Utilization</span>
+<span class="font-bold text-secondary">1.67%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="w-[2%] h-full bg-secondary"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="p-8 mt-auto flex justify-between items-center text-[10px] font-bold text-on-surface-variant uppercase tracking-[0.2em] border-t border-outline-variant/10">
+<div>© 2024 Clinical Serenity • Patient Management v4.2</div>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Security Standards</a>
+<a class="hover:text-primary transition-colors" href="#">HIPAA Compliance</a>
+</div>
+</footer>
+</main>
+</body></html>

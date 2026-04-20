@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings — Medignite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --teal-50: #E1F5EE;
+            --teal-100: #9FE1CB;
+            --teal-200: #5DCAA5;
+            --teal-400: #1D9E75;
+            --teal-600: #0F6E56;
+            --teal-800: #085041;
+            --teal-900: #04342C;
+
+            --slate-50: #F8FAFB;
+            --slate-100: #EEF2F6;
+            --slate-200: #DCE4EE;
+            --slate-300: #CBD5E1;
+            --slate-400: #8FA3B8;
+            --slate-600: #4A6580;
+            --slate-800: #1E2E42;
+            --slate-900: #0D1B2A;
+
+            --accent: #1D9E75;
+            --accent-light: #E1F5EE;
+            --accent-dark: #0F6E56;
+
+            --warm: #F9F6F2;
+            --warm-border: #EBE5DC;
+
+            --text-primary: #0D1B2A;
+            --text-secondary: #4A6580;
+            --text-muted: #8FA3B8;
+
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+
+            --shadow-card: 0 2px 24px rgba(13, 27, 42, 0.07), 0 1px 4px rgba(13, 27, 42, 0.05);
+            --shadow-hero: 0 24px 80px rgba(15,110,86,0.12), 0 8px 32px rgba(13,27,42,0.08);
+            --shadow-btn: 0 10px 28px rgba(29, 158, 117, 0.28);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--warm);
+            color: var(--text-primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar {
+            width: 260px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--warm-border);
+            z-index: 100;
+        }
+
+        .logo-area {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(29, 158, 117, 0.2);
+        }
+
+        .logo-icon svg { width: 16px; height: 16px; fill: white; }
+
+        .logo-text { display: flex; flex-direction: column; }
+        .brand-miracle { font-family: var(--font-display); font-size: 24px; color: var(--text-primary); line-height: 1; letter-spacing: -0.3px; }
+        .brand-sub { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; font-weight: 600; }
+
+        .sidebar-nav { padding: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius-sm); color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: all 0.2s; font-size: 14px;}
+        .nav-item:hover { background: var(--slate-50); color: var(--text-primary); }
+        .nav-item.active { background: var(--accent-light); color: var(--accent-dark); font-weight: 600;}
+        .nav-item i { width: 20px; font-size: 18px; text-align: center; }
+
+        /* ─── MAIN CONTENT ─── */
+        .content-area { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-y: auto; scroll-behavior: smooth; }
+        
+        .topbar {
+            height: 72px;
+            background: rgba(249, 246, 242, 0.75);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--warm-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .topbar-search {
+            display: flex; align-items: center; gap: 10px;
+            background: white; border: 1.5px solid var(--slate-200); border-radius: 10px;
+            padding: 8px 16px; width: 300px; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .topbar-search:focus-within {
+            border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1);
+        }
+        .topbar-search input { border: none; outline: none; background: transparent; width: 100%; font-family: var(--font-body); font-size: 13px; }
+        .topbar-search i { color: var(--text-muted); font-size: 14px; }
+
+        .main-content { padding: 40px; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+        .page-header { margin-bottom: 40px; }
+        .page-header h1 { font-family: var(--font-display); font-size: 42px; color: var(--text-primary); margin-bottom: 6px; letter-spacing: -1px; }
+        .page-header h1 em { color: var(--accent); font-style: italic; }
+        .page-header p { color: var(--text-secondary); font-size: 15px; font-weight: 300; }
+
+        /* ─── SETTINGS SECTIONS ─── */
+        .settings-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--slate-100);
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .form-eyebrow {
+            display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600;
+            letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+        }
+        .form-eyebrow::before { content: ''; display: block; width: 18px; height: 2px; background: var(--accent); border-radius: 1px; }
+
+        .section-header { margin-bottom: 32px; border-bottom: 1px solid var(--slate-100); padding-bottom: 24px; }
+        .section-header h2 { font-family: var(--font-display); font-size: 32px; color: var(--text-primary); margin-bottom: 6px; letter-spacing: -0.5px; }
+        .section-header h2 em { font-style: italic; color: var(--accent); }
+        .section-header p { color: var(--text-secondary); font-size: 14px; font-weight: 300; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .form-full { grid-column: span 2; }
+
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 13px; font-weight: 500; color: var(--text-primary); letter-spacing: 0.1px; }
+        .input-wrap { position: relative; width: 100%; }
+        
+        .form-field {
+            width: 100%; padding: 12px 16px;
+            border: 1.5px solid var(--slate-200); border-radius: var(--radius-sm);
+            font-size: 14px; font-family: var(--font-body); color: var(--text-primary);
+            background: white; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-field::placeholder { color: var(--text-muted); }
+        .form-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1); }
+        .form-field[readonly] { background: var(--slate-50); color: var(--text-secondary); cursor: not-allowed; }
+
+        textarea.form-field { resize: vertical; min-height: 80px; }
+
+        .input-action {
+            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; cursor: pointer; color: var(--text-muted);
+            display: flex; align-items: center; justify-content: center; padding: 4px; transition: color 0.2s;
+        }
+        .input-action:hover { color: var(--accent); }
+        .input-action i { font-size: 16px; }
+
+        /* Branding Section Specifics */
+        .branding-row { display: flex; gap: 40px; align-items: flex-start; }
+        .logo-upload-box {
+            width: 160px; height: 160px; border-radius: 20px;
+            border: 2px dashed var(--slate-200);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: var(--slate-50); position: relative; cursor: pointer; transition: 0.2s;
+        }
+        .logo-upload-box:hover { border-color: var(--accent); background: var(--accent-light); }
+        .logo-preview { width: 100%; height: 100%; object-fit: contain; padding: 16px; }
+        .logo-upload-box i { font-size: 28px; color: var(--slate-300); margin-bottom: 12px; }
+        .logo-upload-box span { font-size: 12px; color: var(--text-secondary); font-weight: 500; text-align: center; padding: 0 12px; }
+
+        .btn-mini {
+            padding: 8px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; font-family: var(--font-body);
+            border: 1.5px solid var(--slate-200); background: white; color: var(--text-primary); cursor: pointer; transition: 0.2s;
+            box-shadow: var(--shadow-card);
+        }
+        .btn-mini:hover { border-color: var(--slate-400); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(13,27,42,0.08); }
+
+        /* Payment QR Area */
+        .qr-upload-area {
+            border: 2px dashed var(--slate-200); border-radius: 16px; padding: 40px; text-align: center;
+            background: var(--slate-50); transition: 0.2s; cursor: pointer;
+        }
+        .qr-upload-area:hover { border-color: var(--accent); background: var(--accent-light); }
+
+        /* Buttons */
+        .action-footer {
+            position: sticky; bottom: 0; background: rgba(249, 246, 242, 0.85); backdrop-filter: blur(16px);
+            padding: 24px 40px; border-top: 1px solid var(--warm-border);
+            display: flex; justify-content: flex-end; z-index: 100;
+        }
+        .btn-save {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            background: var(--accent); color: white; border: none; padding: 14px 28px;
+            border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 15px; font-weight: 500;
+            cursor: pointer; transition: all 0.22s; box-shadow: var(--shadow-btn); position: relative; overflow: hidden;
+        }
+        .btn-save::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent); pointer-events: none; }
+        .btn-save:hover { background: var(--accent-dark); transform: translateY(-1px); }
+        .btn-save:active { transform: translateY(0); box-shadow: none; }
+        .btn-save i { font-size: 14px; }
+
+        /* Integrations */
+        .integration-strip {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 24px; background: white; border: 1.5px solid var(--slate-200); border-radius: 16px;
+            box-shadow: var(--shadow-card); transition: all 0.2s;
+        }
+        .integration-strip:hover { border-color: var(--slate-300); }
+        .integration-info { display: flex; align-items: center; gap: 16px; }
+        .google-icon { width: 44px; height: 44px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--slate-100); }
+        .google-icon svg { width: 22px; height: 22px; }
+
+        /* Branches Table */
+        .branches-container { margin-top: 40px; }
+        .table-responsive { width: 100%; border-radius: var(--radius-md); overflow: hidden; border: 1.5px solid var(--slate-200); background: white; box-shadow: var(--shadow-card); }
+        .branch-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+        .branch-table th { padding: 16px 20px; background: var(--slate-50); color: var(--text-secondary); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1.5px solid var(--slate-200); }
+        .branch-table td { padding: 16px 20px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; color: var(--text-primary); }
+        .branch-table tr:last-child td { border-bottom: none; }
+        
+        /* Toggle Switch */
+        .switch { position: relative; display: inline-block; width: 40px; height: 22px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--slate-200); transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(18px); }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(13, 27, 42, 0.4); backdrop-filter: blur(8px);
+            display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        
+        .modal-container {
+            background: white; width: 100%; max-width: 520px; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-hero); overflow: hidden;
+            transform: translateY(20px) scale(0.98); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+        }
+        .modal-overlay.active .modal-container { transform: translateY(0) scale(1); opacity: 1; }
+        
+        .modal-header { padding: 32px 32px 24px; border-bottom: 1px solid var(--slate-100); display: flex; justify-content: space-between; align-items: center; }
+        .modal-header h2 { font-family: var(--font-display); font-size: 32px; color: var(--text-primary); margin-bottom: 2px; }
+        .close-modal { background: none; border: none; font-size: 24px; color: var(--slate-400); cursor: pointer; transition: color 0.2s; }
+        .close-modal:hover { color: var(--text-primary); }
+        
+        .modal-body { padding: 32px; max-height: 70vh; overflow-y: auto; }
+        .modal-footer { padding: 24px 32px; background: var(--warm); display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid var(--warm-border); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Focus states */
+        a:focus-visible, button:focus-visible, input:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="../signin/sigin.html" class="logo-area">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+            </div>
+            <div class="logo-text">
+                <span class="brand-miracle">Medignite</span>
+                <span class="brand-sub">Healthcare OS</span>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="#" class="nav-item"><i class="far fa-calendar-alt"></i> Appointments</a>
+            <a href="#" class="nav-item"><i class="fas fa-file-invoice-dollar"></i> Invoices</a>
+            <a href="#" class="nav-item"><i class="fas fa-stethoscope"></i> Consultation</a>
+            <a href="#" class="nav-item"><i class="fas fa-exclamation-triangle"></i> Emergency</a>
+            <a href="#" class="nav-item"><i class="fas fa-users"></i> Patients</a>
+            <a href="#" class="nav-item"><i class="fas fa-bell"></i> Notifications</a>
+            <a href="#" class="nav-item"><i class="fas fa-question-circle"></i> Help Center</a>
+            <div style="margin-top: auto;">
+                <a href="#" class="nav-item active"><i class="fas fa-cog"></i> Settings</a>
+            </div>
+        </nav>
+    </aside>
+
+    <div class="content-area">
+        <header class="topbar">
+            <div class="topbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search settings...">
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <div style="text-align: right;">
+                    <p style="font-size: 13px; font-weight: 500; color: var(--text-primary);">Dr. Sarah Bennett</p>
+                    <p style="font-size: 12px; color: var(--text-muted);">Admin</p>
+                </div>
+                <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--teal-50); border: 1.5px solid var(--teal-100); display: flex; align-items: center; justify-content: center; color: var(--teal-800); font-weight: bold; font-size: 16px;">SB</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Clinic <em>Settings</em></h1>
+                <p>Manage your clinic profile, integrations, and operational preferences.</p>
+            </div>
+
+            <!-- Details & Branding -->
+            <section class="settings-card">
+                <div class="form-eyebrow">Identity</div>
+                <div class="section-header">
+                    <h2>Details &amp; <em>Branding</em></h2>
+                    <p>Basic information about your clinic and visual identity.</p>
+                </div>
+                <div class="branding-row">
+                    <div class="logo-upload-box">
+                        <i class="fas fa-clinic-medical" style="color: var(--teal-400);"></i>
+                        <span>Upload Custom Logo</span>
+                        <div style="position: absolute; bottom: -16px;"><button class="btn-mini">Change Logo</button></div>
+                    </div>
+                    <div class="form-grid" style="flex: 1;">
+                        <div class="form-group">
+                            <label>Clinic Name</label>
+                            <input type="text" class="form-field" value="Medignite Main Clinic">
+                        </div>
+                        <div class="form-group">
+                            <label>Contact Number</label>
+                            <input type="tel" class="form-field" value="+91 8066116611">
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Address</label>
+                            <input type="text" class="form-field" value="Seegehalli, Whitefield, Bengaluru - 560115">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configuration -->
+            <section class="settings-card">
+                <div class="form-eyebrow">System</div>
+                <div class="section-header">
+                    <h2>Core <em>Configuration</em></h2>
+                    <p>Configure external integrations and clinical parameters.</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>WhatsApp Phone ID</label>
+                        <input type="text" class="form-field" value="853727847061450">
+                    </div>
+                    <div class="form-group">
+                        <label>Clinic AI Phone Number</label>
+                        <input type="tel" class="form-field" value="+91 88669875555">
+                    </div>
+                    <div class="form-group">
+                        <label>Google Map Link</label>
+                        <input type="url" class="form-field" value="https://maps.google.com/hxfz...">
+                    </div>
+                    <div class="form-group">
+                        <label>Website</label>
+                        <input type="url" class="form-field" value="https://medignite.care">
+                    </div>
+                    <div class="form-group form-full">
+                        <label>GST Number</label>
+                        <input type="text" class="form-field" value="29AABFG8655J1ZF">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Patient Self-Registration -->
+            <section class="settings-card">
+                <div class="form-eyebrow">Patient Experience</div>
+                <div class="section-header">
+                    <h2>Self <em>Registration</em></h2>
+                    <p>Settings for patient onboarding via WhatsApp and website bot.</p>
+                </div>
+                <div class="form-group">
+                    <label>UPI VPA / ID (For manual registration payments)</label>
+                    <input type="text" class="form-field" value="medignite@hdfcbank">
+                </div>
+            </section>
+
+            <!-- Payment Configuration -->
+            <section class="settings-card">
+                <div class="form-eyebrow">Billing</div>
+                <div class="section-header">
+                    <h2>Payment <em>Configuration</em></h2>
+                    <p>Configure payment settings for bot-booked appointments and consultations.</p>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Payment Mode</label>
+                        <select class="form-field" style="appearance: none; padding-right: 36px; background-image: url('data:image/svg+xml;utf8,<svg fill=%238FA3B8 viewBox=0 0 24 24 xmlns=http://www.w3.org/2000/svg><path d=M7 10l5 5 5-5z/></svg>'); background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;">
+                            <option>Without Payment</option>
+                            <option>Partial Payment</option>
+                            <option selected>Full Payment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Partial Payment Amount (₹)</label>
+                        <input type="number" class="form-field" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Platform Fee (₹)</label>
+                        <input type="number" class="form-field" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Online Consultation Fee (₹)</label>
+                        <input type="number" class="form-field" value="500">
+                    </div>
+                    
+                    <div class="form-group form-full">
+                        <label>Razorpay Key ID</label>
+                        <div class="input-wrap">
+                            <input type="password" class="form-field" value="rzp_live_12345ABCD">
+                            <button class="input-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="form-group form-full">
+                        <label>Razorpay Key Secret</label>
+                        <div class="input-wrap">
+                            <input type="password" class="form-field" value="secret_12345ABCD">
+                            <button class="input-action"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="form-group form-full">
+                        <label>Payment QR Code</label>
+                        <div class="qr-upload-area">
+                            <i class="fas fa-qrcode" style="font-size: 40px; color: var(--slate-300); margin-bottom: 16px;"></i>
+                            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Upload a UPI QR code image for direct payments at the front desk.</p>
+                            <button class="btn-mini"><i class="fas fa-cloud-upload-alt" style="margin-right: 6px;"></i> Browse Files</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Integrations Section -->
+            <section class="settings-card">
+                <div class="form-eyebrow">Apps</div>
+                <div class="section-header" style="border-bottom: none; margin-bottom: 24px; padding-bottom: 0;">
+                    <h2>Partner <em>Integrations</em></h2>
+                    <p>Connect your clinic's external services.</p>
+                </div>
+                <div class="integration-strip">
+                    <div class="integration-info">
+                        <div class="google-icon">
+                            <svg viewBox="0 0 48 48">
+                                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p style="font-weight: 600; color: var(--text-primary); font-size: 15px;">Google Calendar</p>
+                            <p style="font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
+                                <span style="display: inline-block; width: 6px; height: 6px; background: var(--accent); border-radius: 50%;"></span>
+                                Connected as admin@medignite.care
+                            </p>
+                        </div>
+                    </div>
+                    <button class="btn-mini" style="color: #E24B4A; border-color: #fca5a5;">Disconnect</button>
+                </div>
+            </section>
+
+            <!-- Branch Management -->
+            <section class="branches-container">
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24px;">
+                    <div style="flex: 1;">
+                        <div class="form-eyebrow">Locations</div>
+                        <h2 style="font-family: var(--font-display); font-size: 32px; color: var(--text-primary); margin-bottom: 6px; letter-spacing: -0.5px;">Clinic <em>Branches</em></h2>
+                        <p style="color: var(--text-secondary); font-size: 14px; font-weight: 300;">Manage your physical clinic locations and operational settings.</p>
+                    </div>
+                    <button class="btn-save" style="padding: 12px 24px; font-size: 14px; box-shadow: 0 4px 16px rgba(29, 158, 117, 0.2);" onclick="openAddBranch()">
+                        <i class="fas fa-plus"></i> Add Branch
+                    </button>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="branch-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Code</th>
+                                <th>Follow-Up</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="font-weight: 600; font-size: 14px;">Medignite Main Center</div>
+                                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Seegehalli, Whitefield</div>
+                                </td>
+                                <td><span style="font-family: monospace; background: var(--slate-50); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--slate-100); color: var(--slate-600);">MD-WF-1</span></td>
+                                <td style="color: var(--text-secondary);">7 Days</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <span style="font-size: 10px; padding: 4px 10px; border-radius: 100px; background: var(--teal-50); color: var(--teal-800); font-weight: 700; letter-spacing: 0.5px;">DEFAULT</span>
+                                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                                    </div>
+                                </td>
+                                <td style="text-align: right;"><button class="btn-mini"><i class="fas fa-edit"></i> Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="font-weight: 600; font-size: 14px;">Medignite Town Clinic</div>
+                                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">AECS Layout, Marathahalli</div>
+                                </td>
+                                <td><span style="font-family: monospace; background: var(--slate-50); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--slate-100); color: var(--slate-600);">MD-MR-2</span></td>
+                                <td style="color: var(--text-secondary);">7 Days</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <button class="btn-mini" style="font-size: 10px; padding: 4px 10px; font-weight: 600;">Make Default</button>
+                                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                                    </div>
+                                </td>
+                                <td style="text-align: right;"><button class="btn-mini"><i class="fas fa-edit"></i> Edit</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div style="height: 60px;"></div> <!-- Spacer -->
+        </main>
+
+        <div class="action-footer">
+            <button class="btn-save">
+                <i class="fas fa-check"></i> Save All Changes
+            </button>
+        </div>
+    </div>
+
+    <!-- Add Branch Modal -->
+    <div class="modal-overlay" id="branchModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>Add <em>Branch</em></h2>
+                <button class="close-modal" onclick="closeModal()" aria-label="Close modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Branch Name</label>
+                    <input type="text" class="form-field" placeholder="e.g. Downtown Clinic">
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Branch Code</label>
+                    <input type="text" class="form-field" placeholder="e.g. DT01">
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Short unique identifier. Cannot be modified later.</p>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label>Address</label>
+                    <textarea class="form-field" placeholder="Full branch address..."></textarea>
+                </div>
+                <div class="form-grid" style="gap: 20px;">
+                    <div class="form-group">
+                        <label>Contact Phone</label>
+                        <input type="text" class="form-field" placeholder="+91...">
+                    </div>
+                    <div class="form-group">
+                        <label>WhatsApp Phone ID</label>
+                        <input type="text" class="form-field" placeholder="Meta API ID">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-mini" style="padding: 12px 24px; font-size: 14px;" onclick="closeModal()">Cancel</button>
+                <button class="btn-save" style="padding: 12px 28px; box-shadow: 0 4px 16px rgba(29, 158, 117, 0.2);">Create Branch</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Handlers
+        function openAddBranch() {
+            document.getElementById('branchModal').classList.add('active');
+            document.body.style.overflow = 'hidden'; // prevent background scrolling
+        }
+
+        function closeModal() {
+            document.getElementById('branchModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Handle Escape key to close modal
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Close when clicking outside
+        document.getElementById('branchModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('branchModal')) closeModal();
+        });
+
+        // Toggle password visibility
+        document.querySelectorAll('.input-action').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const input = this.parentElement.querySelector('input');
+                const i = this.querySelector('i');
+                if (input && input.type === 'password') {
+                    input.type = 'text';
+                    i.classList.replace('fa-eye', 'fa-eye-slash');
+                    i.style.color = 'var(--accent)';
+                } else if (input) {
+                    input.type = 'password';
+                    i.classList.replace('fa-eye-slash', 'fa-eye');
+                    i.style.color = 'var(--slate-400)';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

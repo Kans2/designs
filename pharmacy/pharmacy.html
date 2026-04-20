@@ -1,0 +1,4203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pharmacy — Miracle W&amp;C Hospital</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --ph-50: #E6F4F1;
+            --ph-100: #BCDFD9;
+            --ph-200: #8EC9BF;
+            --ph-300: #5FB4A5;
+            --ph-400: #1B8B77;
+            --ph-500: #147A68;
+            --ph-600: #0D6A59;
+            --ph-700: #085949;
+            --ph-800: #054739;
+            --ph-900: #02352A;
+            --accent: #1B8B77;
+            --accent-mid: #147A68;
+            --accent-dark: #0D6A59;
+            --accent-glow: rgba(27, 139, 119, 0.22);
+            --accent-light: #E6F4F1;
+            --bl-400: #2563EB;
+            --bl-50: #EFF6FF;
+            --amb-400: #D97706;
+            --amb-50: #FFFBEB;
+            --re-400: #DC2626;
+            --re-50: #FEF2F2;
+            --pu-400: #7C3AED;
+            --pu-50: #F5F3FF;
+            --slate-50: #F7FAF9;
+            --slate-100: #EDF3F1;
+            --slate-200: #D4E8E3;
+            --slate-300: #AECEC8;
+            --slate-400: #7AA39D;
+            --slate-600: #3A6B65;
+            --slate-700: #274D48;
+            --slate-800: #183028;
+            --slate-900: #0C1F1B;
+            --warm: #F4FAF8;
+            --warm-border: #D8EDE8;
+            --warm-border2: #C2DDD7;
+            --text-primary: #0C1F1B;
+            --text-secondary: #3A6B65;
+            --text-muted: #7AA39D;
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --sidebar-w: 220px;
+            --topbar-h: 64px;
+            --shadow-sm: 0 1px 4px rgba(12, 31, 27, 0.07);
+            --shadow-card: 0 2px 20px rgba(12, 31, 27, 0.08), 0 1px 4px rgba(12, 31, 27, 0.05);
+            --shadow-hover: 0 8px 32px rgba(12, 31, 27, 0.13);
+            --shadow-glow: 0 4px 20px rgba(27, 139, 119, 0.28);
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: var(--font-body);
+            background: var(--warm);
+            color: var(--text-primary);
+        }
+
+        /* ── SHELL ── */
+        .shell {
+            display: grid;
+            grid-template-columns: var(--sidebar-w) 1fr;
+            grid-template-rows: var(--topbar-h) 1fr;
+            min-height: 100vh;
+        }
+
+        /* ══════════════ SIDEBAR ══════════════ */
+        .sidebar {
+            grid-row: 1/3;
+            background: linear-gradient(180deg, var(--slate-800) 0%, var(--slate-900) 100%);
+            border-right: 1px solid rgba(27, 139, 119, 0.22);
+            display: flex;
+            flex-direction: column;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* Logo */
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 18px;
+            height: var(--topbar-h);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            text-decoration: none;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .logo-badge {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--ph-300), var(--ph-600));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(27, 139, 119, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-badge svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .logo-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.15;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.42);
+            margin-top: 2px;
+        }
+
+        /* CTA */
+        .sidebar-cta {
+            padding: 14px 12px 6px;
+            flex-shrink: 0;
+        }
+
+        .btn-new-sale {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+            background: linear-gradient(135deg, var(--ph-400), var(--ph-700));
+            color: white;
+            font-family: var(--font-body);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+            transition: all 0.22s;
+            box-shadow: var(--shadow-glow);
+            letter-spacing: 0.1px;
+        }
+
+        .btn-new-sale:hover {
+            background: linear-gradient(135deg, var(--ph-300), var(--ph-500));
+            box-shadow: 0 6px 24px rgba(27, 139, 119, 0.45);
+            transform: translateY(-1px);
+        }
+
+        .btn-new-sale svg {
+            width: 14px;
+            height: 14px;
+            fill: white;
+        }
+
+        /* Nav */
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            scrollbar-width: none;
+            padding: 4px 8px;
+        }
+
+        .sidebar-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-section-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.25);
+            padding: 12px 8px 5px;
+        }
+
+        /* Nav group (collapsible) */
+        .nav-group {}
+
+        .nav-group-header {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.52);
+            cursor: pointer;
+            transition: all 0.18s;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            position: relative;
+        }
+
+        .nav-group-header svg.icon {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .nav-group-header .chevron {
+            width: 11px;
+            height: 11px;
+            fill: currentColor;
+            margin-left: auto;
+            transition: transform 0.22s;
+            opacity: 0.5;
+        }
+
+        .nav-group-header:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-group-header.active-mod {
+            color: white;
+            font-weight: 500;
+        }
+
+        .nav-group-header.active-mod .icon {
+            fill: var(--ph-200);
+        }
+
+        .nav-group.open .nav-group-header .chevron {
+            transform: rotate(90deg);
+        }
+
+        .nav-group-header .mod-badge {
+            margin-left: auto;
+            background: rgba(27, 139, 119, 0.35);
+            color: var(--ph-100);
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 20px;
+            margin-right: 4px;
+        }
+
+        /* Sub-items */
+        .nav-sub {
+            display: none;
+            padding-left: 14px;
+        }
+
+        .nav-group.open .nav-sub {
+            display: block;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 12.5px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-item svg {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(90deg, rgba(27, 139, 119, 0.45), rgba(27, 139, 119, 0.15));
+            color: white;
+            font-weight: 500;
+            border-left: 2px solid var(--ph-300);
+            padding-left: 8px;
+        }
+
+        .nav-item.active svg {
+            fill: var(--ph-200);
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--ph-700);
+            color: var(--ph-100);
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 20px;
+        }
+
+        /* Top-level nav items (no group) */
+        .nav-flat {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.52);
+            cursor: pointer;
+            transition: all 0.18s;
+            text-decoration: none;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-flat svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .nav-flat:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .nav-flat.active {
+            background: linear-gradient(90deg, rgba(27, 139, 119, 0.5), rgba(27, 139, 119, 0.18));
+            color: white;
+            font-weight: 500;
+            border-left: 3px solid var(--ph-300);
+            padding-left: 7px;
+        }
+
+        .nav-flat.active svg {
+            fill: var(--ph-200);
+        }
+
+        .nav-flat .nav-badge {
+            margin-left: auto;
+        }
+
+        /* Module highlight bar */
+        .mod-highlight {
+            background: rgba(27, 139, 119, 0.12);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(27, 139, 119, 0.2);
+            margin: 2px 0;
+        }
+
+        /* Sidebar bottom */
+        .sidebar-bottom {
+            padding: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            flex-shrink: 0;
+        }
+
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: background 0.18s;
+        }
+
+        .sidebar-user:hover {
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .user-avatar-ph {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ph-400), var(--ph-700));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 2px solid rgba(95, 180, 165, 0.35);
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .sidebar-user-name {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .sidebar-user-role {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.38);
+        }
+
+        /* ══════════════ TOPBAR ══════════════ */
+        .topbar {
+            background: white;
+            border-bottom: 1px solid var(--warm-border);
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+            height: var(--topbar-h);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 1px 0 var(--warm-border), 0 2px 8px rgba(12, 31, 27, 0.04);
+        }
+
+        .topbar-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .topbar-breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .topbar-breadcrumb a:hover {
+            color: var(--accent);
+        }
+
+        .topbar-breadcrumb span {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .bc-sep {
+            font-size: 11px;
+        }
+
+        .ph-live-chip {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--ph-50);
+            border: 1.5px solid rgba(27, 139, 119, 0.25);
+            border-radius: 20px;
+            padding: 5px 12px;
+            margin-left: 14px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--ph-500);
+            letter-spacing: 0.3px;
+        }
+
+        .ph-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 3px rgba(27, 139, 119, 0.2);
+            animation: ph-pulse 2s ease infinite;
+        }
+
+        @keyframes ph-pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 3px rgba(27, 139, 119, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 0 7px rgba(27, 139, 119, 0.06);
+            }
+        }
+
+        .topbar-search {
+            position: relative;
+            flex-shrink: 0;
+            margin-left: 24px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            fill: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            background: var(--warm);
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-sm);
+            padding: 8px 14px 8px 34px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: var(--text-primary);
+            width: 220px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(27, 139, 119, 0.12);
+            background: white;
+            width: 260px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.18s;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background: var(--warm);
+            color: var(--text-primary);
+        }
+
+        .icon-btn svg {
+            width: 19px;
+            height: 19px;
+            fill: currentColor;
+        }
+
+        .notif-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #EF4444;
+            border: 2px solid white;
+        }
+
+        .topbar-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--warm-border);
+            margin: 0 4px;
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 5px 12px 5px 5px;
+            border-radius: 30px;
+            border: 1.5px solid var(--warm-border);
+            background: var(--warm);
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .user-chip:hover {
+            border-color: var(--accent);
+            background: white;
+            box-shadow: 0 2px 8px rgba(27, 139, 119, 0.1);
+        }
+
+        .user-chip-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ph-400), var(--ph-700));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .user-chip-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .user-chip-branch {
+            font-size: 10.5px;
+            color: var(--text-muted);
+        }
+
+        /* ══════════════ MAIN ══════════════ */
+        .main {
+            padding: 26px 30px 56px;
+            overflow-y: auto;
+            animation: fadeUp 0.45s ease both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Page header */
+        .page-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .page-title {
+            font-family: var(--font-display);
+            font-size: 30px;
+            letter-spacing: -0.6px;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .page-title em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .page-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .page-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Section tabs */
+        .section-tabs {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            border-bottom: 1.5px solid var(--warm-border);
+            margin-bottom: 22px;
+            overflow-x: auto;
+        }
+
+        .sec-tab {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: var(--font-body);
+            border-bottom: 2.5px solid transparent;
+            margin-bottom: -1.5px;
+            transition: all 0.18s;
+            white-space: nowrap;
+        }
+
+        .sec-tab svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .sec-tab .tc {
+            background: var(--slate-100);
+            color: var(--text-muted);
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+        }
+
+        .sec-tab:hover {
+            color: var(--text-primary);
+        }
+
+        .sec-tab.active {
+            color: var(--accent);
+            font-weight: 600;
+            border-bottom-color: var(--accent);
+        }
+
+        .sec-tab.active .tc {
+            background: var(--ph-50);
+            color: var(--accent);
+        }
+
+        .sec-tab.active svg {
+            fill: var(--accent);
+        }
+
+        /* Views */
+        .view {
+            display: none;
+            animation: fadeUp 0.35s ease both;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            box-shadow: var(--shadow-card);
+            transition: all 0.22s;
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+
+        .stat-card.teal::after {
+            background: linear-gradient(90deg, var(--ph-400), var(--ph-200));
+        }
+
+        .stat-card.blue::after {
+            background: linear-gradient(90deg, var(--bl-400), #60A5FA);
+        }
+
+        .stat-card.amber::after {
+            background: linear-gradient(90deg, var(--amb-400), #FCD34D);
+        }
+
+        .stat-card.purple::after {
+            background: linear-gradient(90deg, var(--pu-400), #A78BFA);
+        }
+
+        .stat-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .stat-icon.teal {
+            background: var(--ph-50);
+        }
+
+        .stat-icon.teal svg {
+            fill: var(--accent);
+        }
+
+        .stat-icon.blue {
+            background: var(--bl-50);
+        }
+
+        .stat-icon.blue svg {
+            fill: var(--bl-400);
+        }
+
+        .stat-icon.amber {
+            background: var(--amb-50);
+        }
+
+        .stat-icon.amber svg {
+            fill: var(--amb-400);
+        }
+
+        .stat-icon.purple {
+            background: var(--pu-50);
+        }
+
+        .stat-icon.purple svg {
+            fill: var(--pu-400);
+        }
+
+        .stat-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .stat-badge.up {
+            background: var(--ph-50);
+            color: var(--accent);
+        }
+
+        .stat-badge.down {
+            background: var(--re-50);
+            color: var(--re-400);
+        }
+
+        .stat-badge.neu {
+            background: var(--slate-100);
+            color: var(--text-muted);
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 34px;
+            color: var(--text-primary);
+            letter-spacing: -1.5px;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .stat-sub svg {
+            width: 11px;
+            height: 11px;
+            fill: currentColor;
+        }
+
+        /* Store ops */
+        .store-ops-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 26px;
+        }
+
+        .store-op-card {
+            background: white;
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px;
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
+            transition: all 0.22s;
+        }
+
+        .store-op-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .store-op-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .store-op-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .sop-teal {
+            background: linear-gradient(135deg, var(--ph-400), var(--ph-700));
+            box-shadow: 0 4px 12px rgba(27, 139, 119, 0.35);
+        }
+
+        .sop-blue {
+            background: linear-gradient(135deg, var(--bl-400), #1D4ED8);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        .sop-amber {
+            background: linear-gradient(135deg, var(--amb-400), #B45309);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+        }
+
+        .sop-purple {
+            background: linear-gradient(135deg, var(--pu-400), #5B21B6);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+        }
+
+        .store-op-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .store-op-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .store-op-row strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .store-op-total {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--warm-border);
+        }
+
+        /* Filter bar */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .filter-search {
+            position: relative;
+            flex: 1;
+            min-width: 180px;
+            max-width: 340px;
+        }
+
+        .fi-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 13px;
+            height: 13px;
+            fill: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .filter-input {
+            width: 100%;
+            background: white;
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-sm);
+            padding: 8px 12px 8px 32px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .filter-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(27, 139, 119, 0.1);
+        }
+
+        .btn-filter {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 12.5px;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1.5px solid var(--warm-border);
+            background: white;
+            color: var(--text-secondary);
+            box-shadow: var(--shadow-sm);
+            transition: all 0.18s;
+            white-space: nowrap;
+        }
+
+        .btn-filter:hover {
+            border-color: var(--accent);
+            background: var(--ph-50);
+            color: var(--accent);
+        }
+
+        .btn-filter svg {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+        }
+
+        .icon-btn-sm {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            background: white;
+            border: 1.5px solid var(--warm-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.18s;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .icon-btn-sm:hover {
+            background: var(--ph-50);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .icon-btn-sm svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .btn-primary-sm {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 16px;
+            background: linear-gradient(135deg, var(--ph-400), var(--ph-600));
+            color: white;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-glow);
+            transition: all 0.22s;
+            white-space: nowrap;
+        }
+
+        .btn-primary-sm:hover {
+            background: linear-gradient(135deg, var(--ph-300), var(--ph-500));
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(27, 139, 119, 0.4);
+        }
+
+        .btn-primary-sm svg {
+            width: 13px;
+            height: 13px;
+            fill: white;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid var(--warm-border);
+            background: linear-gradient(180deg, white 0%, var(--slate-50) 100%);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
+        }
+
+        .card-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-sub-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+            box-shadow: 0 0 0 3px rgba(27, 139, 119, 0.15);
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 3px rgba(27, 139, 119, 0.15);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(27, 139, 119, 0.05);
+            }
+        }
+
+        /* Tables */
+        .ph-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .ph-table thead tr {
+            border-bottom: 1px solid var(--warm-border);
+            background: linear-gradient(180deg, var(--slate-50) 0%, white 100%);
+        }
+
+        .ph-table th {
+            padding: 9px 16px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--text-muted);
+            text-align: left;
+            white-space: nowrap;
+            user-select: none;
+        }
+
+        .ph-table th:last-child {
+            text-align: center;
+        }
+
+        .ph-table tbody tr {
+            border-bottom: 1px solid var(--warm-border);
+            transition: background 0.15s;
+            cursor: pointer;
+        }
+
+        .ph-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .ph-table tbody tr:hover {
+            background: linear-gradient(90deg, var(--ph-50), rgba(230, 244, 241, 0.3));
+        }
+
+        .ph-table td {
+            padding: 12px 16px;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .cb {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .med-name-cell .med-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 13.5px;
+        }
+
+        .med-name-cell .med-category {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 1px;
+        }
+
+        .generic-cell .generic {
+            font-size: 13px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .generic-cell .mfg {
+            font-size: 11px;
+            color: var(--ph-500);
+            margin-top: 2px;
+        }
+
+        .batch-cell .batch {
+            font-size: 12.5px;
+            color: var(--text-primary);
+            font-family: monospace;
+        }
+
+        .batch-cell .expiry {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .batch-cell .expiry.soon {
+            color: var(--amb-400);
+            font-weight: 600;
+        }
+
+        .price-cell {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 13.5px;
+        }
+
+        .tax-cell {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Stock badges */
+        .stock-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 800;
+        }
+
+        .stock-ok {
+            background: var(--ph-50);
+            color: var(--accent);
+        }
+
+        .stock-low {
+            background: var(--amb-50);
+            color: var(--amb-400);
+        }
+
+        .stock-out {
+            background: var(--re-50);
+            color: var(--re-400);
+        }
+
+        /* Action buttons */
+        .actions-cell {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .action-btn {
+            width: 29px;
+            height: 29px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--warm-border);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.15s;
+        }
+
+        .action-btn:hover {
+            border-color: var(--accent);
+            background: var(--ph-50);
+            color: var(--accent);
+        }
+
+        .action-btn svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 18px;
+            border-top: 1px solid var(--warm-border);
+            background: var(--slate-50);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .rows-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rows-select {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--text-primary);
+            border: 1.5px solid var(--warm-border);
+            border-radius: 6px;
+            padding: 3px 7px;
+            background: white;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .page-btns {
+            display: flex;
+            gap: 4px;
+        }
+
+        .page-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid var(--warm-border);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.15s;
+            font-size: 12px;
+        }
+
+        .page-btn:hover {
+            background: var(--ph-50);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, var(--ph-400), var(--ph-600));
+            border-color: var(--ph-400);
+            color: white;
+        }
+
+        .page-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .page-btn svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        /* Billing */
+        .billing-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .bill-form-card {
+            background: white;
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .bill-form-header {
+            padding: 18px 22px 14px;
+            border-bottom: 1px solid var(--warm-border);
+            background: linear-gradient(180deg, white 0%, var(--slate-50) 100%);
+        }
+
+        .bill-form-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+        }
+
+        .bill-form-sub {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .bill-form-body {
+            padding: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--warm);
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(27, 139, 119, 0.1);
+            background: white;
+        }
+
+        .med-add-row {
+            display: grid;
+            grid-template-columns: 1fr 90px auto;
+            gap: 10px;
+            align-items: flex-end;
+            margin-bottom: 16px;
+        }
+
+        .qty-input {
+            width: 100%;
+            background: var(--warm);
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-sm);
+            padding: 10px 10px;
+            font-family: var(--font-body);
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            outline: none;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .qty-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(27, 139, 119, 0.1);
+            background: white;
+        }
+
+        .btn-add-med {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 16px;
+            background: linear-gradient(135deg, var(--ph-400), var(--ph-600));
+            color: white;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            transition: all 0.22s;
+            white-space: nowrap;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-add-med:hover {
+            background: linear-gradient(135deg, var(--ph-300), var(--ph-500));
+            transform: translateY(-1px);
+        }
+
+        .btn-add-med svg {
+            width: 13px;
+            height: 13px;
+            fill: white;
+        }
+
+        .cart-table-wrap {
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-table thead tr {
+            background: var(--slate-50);
+            border-bottom: 1px solid var(--warm-border);
+        }
+
+        .cart-table th {
+            padding: 8px 13px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            text-align: left;
+        }
+
+        .cart-table tbody tr {
+            border-bottom: 1px solid var(--warm-border);
+            transition: background 0.15s;
+        }
+
+        .cart-table tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .cart-table tbody tr:hover {
+            background: var(--ph-50);
+        }
+
+        .cart-table td {
+            padding: 10px 13px;
+            font-size: 13px;
+            color: var(--text-primary);
+            vertical-align: middle;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 36px 20px;
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+
+        .cart-empty svg {
+            width: 38px;
+            height: 38px;
+            fill: var(--slate-200);
+            margin-bottom: 10px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .remove-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 6px;
+            border: 1.5px solid var(--re-50);
+            background: var(--re-50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--re-400);
+            transition: all 0.15s;
+            margin: 0 auto;
+        }
+
+        .remove-btn:hover {
+            background: #FFD5D5;
+            border-color: var(--re-400);
+        }
+
+        .remove-btn svg {
+            width: 11px;
+            height: 11px;
+            fill: currentColor;
+        }
+
+        .bill-summary-card {
+            background: white;
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .bill-summary-header {
+            padding: 16px 20px 12px;
+            border-bottom: 1px solid var(--warm-border);
+            background: linear-gradient(180deg, white 0%, var(--slate-50) 100%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .bill-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            background: var(--ph-50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bill-icon svg {
+            width: 17px;
+            height: 17px;
+            fill: var(--accent);
+        }
+
+        .bill-summary-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .bill-summary-body {
+            padding: 18px 20px;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--warm-border);
+            font-size: 13px;
+        }
+
+        .bill-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .bill-row .label {
+            color: var(--text-secondary);
+        }
+
+        .bill-row .val {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .bill-net {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 0 0;
+            border-top: 2px solid var(--warm-border);
+            margin-top: 4px;
+        }
+
+        .bill-net .net-label {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .bill-net .net-val {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: var(--font-display);
+            letter-spacing: -0.5px;
+        }
+
+        .btn-generate {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 18px;
+            margin-top: 16px;
+            background: linear-gradient(135deg, var(--ph-400), var(--ph-700));
+            color: white;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: var(--radius-md);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(27, 139, 119, 0.35);
+            transition: all 0.22s;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-generate:hover {
+            background: linear-gradient(135deg, var(--ph-300), var(--ph-600));
+            transform: translateY(-1px);
+            box-shadow: 0 10px 30px rgba(27, 139, 119, 0.45);
+        }
+
+        .btn-generate svg {
+            width: 15px;
+            height: 15px;
+            fill: white;
+        }
+
+        .btn-print-outline {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 18px;
+            margin-top: 9px;
+            background: white;
+            color: var(--text-secondary);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--warm-border);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-print-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: var(--ph-50);
+        }
+
+        .btn-print-outline svg {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+        }
+
+        /* Prescriptions */
+        .rx-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .rx-card {
+            background: white;
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: all 0.22s;
+        }
+
+        .rx-card:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .rx-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 18px;
+            background: linear-gradient(180deg, var(--slate-50) 0%, white 100%);
+            border-bottom: 1px solid var(--warm-border);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .rx-pat-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .rx-pat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ph-300), var(--ph-600));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+            border: 2px solid var(--warm-border2);
+        }
+
+        .rx-pat-name {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .rx-pat-meta {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .rx-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-review {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: linear-gradient(135deg, var(--ph-400), var(--ph-600));
+            color: white;
+            font-family: var(--font-body);
+            font-size: 12.5px;
+            font-weight: 600;
+            border-radius: var(--radius-sm);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-glow);
+            transition: all 0.22s;
+        }
+
+        .btn-review:hover {
+            background: linear-gradient(135deg, var(--ph-300), var(--ph-500));
+            transform: translateY(-1px);
+        }
+
+        .btn-review svg {
+            width: 12px;
+            height: 12px;
+            fill: white;
+        }
+
+        .rx-meds-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .rx-meds-table thead tr {
+            background: var(--slate-50);
+            border-bottom: 1px solid var(--warm-border);
+        }
+
+        .rx-meds-table th {
+            padding: 8px 16px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--text-muted);
+            text-align: left;
+        }
+
+        .rx-meds-table td {
+            padding: 10px 16px;
+            font-size: 13px;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--warm-border);
+            vertical-align: middle;
+        }
+
+        .rx-meds-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .rx-med-name {
+            font-weight: 600;
+        }
+
+        .stock-chip {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+        }
+
+        .in-stock {
+            background: var(--ph-50);
+            color: var(--accent);
+        }
+
+        .low-stock {
+            background: var(--amb-50);
+            color: var(--amb-400);
+        }
+
+        .rx-doctor-notes {
+            padding: 12px 18px;
+            background: linear-gradient(90deg, var(--ph-50), rgba(230, 244, 241, 0.3));
+            border-top: 1px solid var(--warm-border);
+        }
+
+        .rx-notes-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        .rx-notes-text {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Status pills */
+        .urgency-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 10.5px;
+            font-weight: 700;
+            background: #FF4B4B;
+            color: white;
+            letter-spacing: 0.1px;
+            white-space: nowrap;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 11px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.1px;
+            white-space: nowrap;
+        }
+
+        .status-pill.approved {
+            background: #E6F9F0;
+            color: #1A8B55;
+            border: 1px solid rgba(26, 139, 85, 0.25);
+        }
+
+        .status-pill.pending {
+            background: var(--amb-50);
+            color: var(--amb-400);
+            border: 1px solid rgba(217, 119, 6, 0.2);
+        }
+
+        .status-pill.rejected {
+            background: var(--re-50);
+            color: var(--re-400);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+        }
+
+        /* Store operations */
+        .store-shell {
+            display: grid;
+            grid-template-columns: 210px 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+
+        .store-subnav {
+            background: white;
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            padding: 12px 8px 14px;
+            position: sticky;
+            top: calc(var(--topbar-h) + 18px);
+        }
+
+        .store-subnav-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--accent);
+            padding: 0 8px 9px;
+            border-bottom: 1px solid var(--warm-border);
+            margin-bottom: 5px;
+            letter-spacing: -0.1px;
+        }
+
+        .store-nav-section-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            padding: 10px 8px 5px;
+        }
+
+        .store-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 12.5px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.18s;
+            text-decoration: none;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 1px;
+        }
+
+        .store-nav-item svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .store-nav-item:hover {
+            background: var(--ph-50);
+            color: var(--accent);
+        }
+
+        .store-nav-item.active {
+            background: linear-gradient(90deg, rgba(27, 139, 119, 0.15), rgba(27, 139, 119, 0.04));
+            color: var(--accent);
+            font-weight: 600;
+            border-left: 3px solid var(--accent);
+            padding-left: 7px;
+        }
+
+        .store-nav-item.active svg {
+            fill: var(--accent);
+        }
+
+        .snav-badge {
+            margin-left: auto;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 20px;
+        }
+
+        .snav-badge.teal {
+            background: var(--ph-50);
+            color: var(--accent);
+        }
+
+        .snav-badge.grey {
+            background: var(--slate-100);
+            color: var(--text-muted);
+        }
+
+        .snav-badge.amber {
+            background: var(--amb-50);
+            color: var(--amb-400);
+        }
+
+        .snav-badge.purple {
+            background: var(--pu-50);
+            color: var(--pu-400);
+        }
+
+        .store-content {
+            min-width: 0;
+        }
+
+        .store-subview {
+            animation: fadeUp 0.3s ease both;
+        }
+
+        .sv-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .sv-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            letter-spacing: -0.4px;
+            color: var(--text-primary);
+            font-weight: 400;
+        }
+
+        .sv-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sv-card {
+            background: white;
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .sv-empty {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+
+        .sv-empty svg {
+            width: 38px;
+            height: 38px;
+            fill: var(--slate-200);
+            margin-bottom: 11px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .dr-summary-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .dr-sum-card {
+            background: white;
+            border: 1.5px solid var(--warm-border);
+            border-radius: var(--radius-md);
+            padding: 14px 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 120px;
+        }
+
+        .dr-sum-num {
+            font-family: var(--font-display);
+            font-size: 28px;
+            letter-spacing: -0.8px;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .dr-sum-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 56px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state svg {
+            width: 48px;
+            height: 48px;
+            fill: var(--slate-200);
+            margin-bottom: 14px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .empty-state h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* Coming soon placeholder */
+        .coming-soon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .coming-soon .cs-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .coming-soon .cs-icon svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .coming-soon h2 {
+            font-family: var(--font-display);
+            font-size: 26px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .coming-soon p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            max-width: 380px;
+            line-height: 1.7;
+        }
+
+        .cs-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--ph-50);
+            border: 1px solid rgba(27, 139, 119, 0.2);
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 16px;
+        }
+
+        @media(max-width:1080px) {
+            .billing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row,
+            .store-ops-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:860px) {
+            .shell {
+                grid-template-columns: 1fr;
+                grid-template-rows: var(--topbar-h) auto 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                padding: 18px 14px 40px;
+            }
+
+            .store-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .store-subnav {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shell">
+
+        <!-- ═══════════ SIDEBAR ═══════════ -->
+        <aside class="sidebar">
+            <a href="#" class="sidebar-logo">
+                <div class="logo-badge">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z" />
+                    </svg>
+                </div>
+                <div class="logo-meta">
+                    <span class="logo-name">Miracle W&amp;C</span>
+                    <span class="logo-sub">Women &amp; Children's Hospital</span>
+                </div>
+            </a>
+
+            <div class="sidebar-cta">
+                <button class="btn-new-sale" onclick="showModule('pharmacy');setView('billing')">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                    </svg>
+                    + New Sale
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- Dashboard -->
+                <button class="nav-flat" onclick="showModule('dashboard')" id="mod-dashboard">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                    </svg>
+                    Dashboard &amp; Analytics
+                </button>
+
+                <!-- Appointments -->
+                <button class="nav-flat" onclick="showModule('appointments')" id="mod-appointments">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path
+                            d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" />
+                    </svg>
+                    Appointments
+                </button>
+
+                <!-- Invoices -->
+                <button class="nav-flat" onclick="showModule('invoices')" id="mod-invoices">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path
+                            d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z" />
+                    </svg>
+                    Invoices
+                </button>
+
+                <!-- Consultation -->
+                <button class="nav-flat" onclick="showModule('consultation')" id="mod-consultation">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+                    </svg>
+                    Consultation
+                </button>
+
+                <!-- Emergency -->
+                <button class="nav-flat" onclick="showModule('emergency')" id="mod-emergency">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                    </svg>
+                    Emergency
+                </button>
+
+                <div class="nav-section-label">Clinical Modules</div>
+
+                <!-- Pharmacy (expanded by default) -->
+                <div class="nav-group open mod-highlight" id="group-pharmacy">
+                    <button class="nav-group-header active-mod" onclick="toggleGroup('pharmacy')">
+                        <svg viewBox="0 0 24 24" class="icon">
+                            <path
+                                d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z" />
+                        </svg>
+                        Pharmacy
+                        <span class="mod-badge">9</span>
+                        <svg viewBox="0 0 24 24" class="chevron">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                        </svg>
+                    </button>
+                    <div class="nav-sub">
+                        <button class="nav-item active" onclick="showModule('pharmacy');setView('dashboard')"
+                            id="sub-ph-dash">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                            </svg>
+                            Dashboard
+                        </button>
+                        <button class="nav-item" onclick="showModule('pharmacy');setView('prescriptions')"
+                            id="sub-ph-rx">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6z" />
+                            </svg>
+                            Prescriptions
+                            <span class="nav-badge">8</span>
+                        </button>
+                        <button class="nav-item" onclick="showModule('pharmacy');setView('inventory')" id="sub-ph-inv">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                            </svg>
+                            Inventory
+                        </button>
+                        <button class="nav-item" onclick="showModule('pharmacy');setView('billing')" id="sub-ph-bill">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-4 8H8v-2h7v2zm3-4H8V5h10v2z" />
+                            </svg>
+                            Billing
+                        </button>
+                        <button class="nav-item" onclick="showModule('pharmacy');setView('store');setStoreView('grn')"
+                            id="sub-ph-grn">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M20 6h-2.18c.07-.44.18-.88.18-1.33C18 2.54 15.46 0 12.33 0c-1.74 0-3.41.81-4.5 2.09L6 4 4.17 2.17A2.5 2.5 0 0 0 0 4v14c0 2.21 1.79 4 4 4s4-1.79 4-4v-2.61l4.33-3.12c1.09 1.28 2.66 2.09 4.33 2.09C19.46 14.36 22 11.82 22 8.67 22 7.32 21.43 6.13 20.6 5.3L20 6z" />
+                            </svg>
+                            GRN
+                            <span class="nav-badge" style="background:rgba(27,139,119,0.25);">1</span>
+                        </button>
+                        <button class="nav-item" onclick="showModule('pharmacy');setView('store');setStoreView('pi')"
+                            id="sub-ph-pi">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z" />
+                            </svg>
+                            Purchase Indent
+                            <span class="nav-badge" style="background:rgba(217,119,6,0.2);color:#D97706;">3</span>
+                        </button>
+                        <button class="nav-item" onclick="showModule('pharmacy');setView('store');setStoreView('dr')"
+                            id="sub-ph-dr">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M9.5 13H7v-2h2.5V8.5h2V11H14v2h-2.5v2.5h-2V13zM19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" />
+                            </svg>
+                            Drug Request
+                            <span class="nav-badge">5</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Lab -->
+                <div class="nav-group" id="group-lab">
+                    <button class="nav-group-header" onclick="toggleGroup('lab');showModule('lab')">
+                        <svg viewBox="0 0 24 24" class="icon">
+                            <path
+                                d="M7 2v2h1v14c0 2.21 1.79 4 4 4s4-1.79 4-4V4h1V2H7zm5 16c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm2-6h-4V4h4v8z" />
+                        </svg>
+                        Lab
+                        <svg viewBox="0 0 24 24" class="chevron">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                        </svg>
+                    </button>
+                    <div class="nav-sub">
+                        <button class="nav-item" onclick="showModule('lab')"><svg viewBox="0 0 24 24">
+                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                            </svg>Dashboard</button>
+                        <button class="nav-item" onclick="showModule('lab')"><svg viewBox="0 0 24 24">
+                                <path d="M17 12h-5v5h5v-5z" />
+                            </svg>Test Orders<span class="nav-badge">4</span></button>
+                        <button class="nav-item" onclick="showModule('lab')"><svg viewBox="0 0 24 24">
+                                <path d="M14 2H6c-1.1 0-2 .9-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" />
+                            </svg>Reports</button>
+                        <button class="nav-item" onclick="showModule('lab')"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z" />
+                            </svg>Equipment</button>
+                    </div>
+                </div>
+
+                <!-- Doctors & Schedules -->
+                <div class="nav-group" id="group-doctors">
+                    <button class="nav-group-header" onclick="toggleGroup('doctors');showModule('doctors')">
+                        <svg viewBox="0 0 24 24" class="icon">
+                            <path
+                                d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z" />
+                        </svg>
+                        Doctors &amp; Schedules
+                        <svg viewBox="0 0 24 24" class="chevron">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                        </svg>
+                    </button>
+                    <div class="nav-sub">
+                        <button class="nav-item" onclick="showModule('doctors')"><svg viewBox="0 0 24 24">
+                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                            </svg>Overview</button>
+                        <button class="nav-item" onclick="showModule('doctors')"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" />
+                            </svg>Schedules</button>
+                        <button class="nav-item" onclick="showModule('doctors')"><svg viewBox="0 0 24 24">
+                                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3z" />
+                            </svg>On Duty</button>
+                    </div>
+                </div>
+
+                <!-- Patients -->
+                <button class="nav-flat" onclick="showModule('patients')" id="mod-patients">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path
+                            d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                    </svg>
+                    Patients
+                    <span class="nav-badge">248</span>
+                </button>
+
+                <div class="nav-section-label">System</div>
+
+                <!-- Staff Management -->
+                <div class="nav-group" id="group-staff">
+                    <button class="nav-group-header" onclick="toggleGroup('staff');showModule('staff')">
+                        <svg viewBox="0 0 24 24" class="icon">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
+                        </svg>
+                        Staff Management
+                        <svg viewBox="0 0 24 24" class="chevron">
+                            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                        </svg>
+                    </button>
+                    <div class="nav-sub">
+                        <button class="nav-item" onclick="showModule('staff')"><svg viewBox="0 0 24 24">
+                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                            </svg>Overview</button>
+                        <button class="nav-item" onclick="showModule('staff')"><svg viewBox="0 0 24 24">
+                                <path d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2z" />
+                            </svg>Roster</button>
+                        <button class="nav-item" onclick="showModule('staff')"><svg viewBox="0 0 24 24">
+                                <path d="M17 12h-5v5h5v-5z" />
+                            </svg>Attendance</button>
+                        <button class="nav-item" onclick="showModule('staff')"><svg viewBox="0 0 24 24">
+                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" />
+                            </svg>Payroll</button>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <button class="nav-flat" onclick="showModule('notifications')" id="mod-notifications">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path
+                            d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                    </svg>
+                    Notifications &amp; Comms
+                </button>
+
+                <!-- Settings -->
+                <button class="nav-flat" onclick="showModule('settings')" id="mod-settings">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path
+                            d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                    </svg>
+                    Settings
+                </button>
+
+                <!-- Voice AI -->
+                <button class="nav-flat" onclick="showModule('voiceai')" id="mod-voiceai">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path
+                            d="M12 15c1.66 0 2.99-1.34 2.99-3L15 6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 15 6.7 12H5c0 3.42 2.72 6.23 6 6.72V22h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" />
+                    </svg>
+                    Voice AI Settings
+                </button>
+
+                <!-- Token Display -->
+                <button class="nav-flat" onclick="showModule('token')" id="mod-token">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path
+                            d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z" />
+                    </svg>
+                    Token Display
+                </button>
+
+                <!-- Support -->
+                <button class="nav-flat" onclick="showModule('support')" id="mod-support">
+                    <svg viewBox="0 0 24 24" class="icon">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" />
+                    </svg>
+                    Support / Help
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-user">
+                    <div class="user-avatar-ph">SP</div>
+                    <div>
+                        <div class="sidebar-user-name">S. Priya</div>
+                        <div class="sidebar-user-role">Pharmacist · Whitefield</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ═══════════ TOPBAR ═══════════ -->
+        <header class="topbar">
+            <div class="topbar-breadcrumb">
+                <a href="#">Miracle W&amp;C</a>
+                <span class="bc-sep">›</span>
+                <span id="breadcrumb-module">Pharmacy</span>
+            </div>
+            <div class="ph-live-chip">
+                <div class="ph-live-dot"></div>LIVE
+            </div>
+            <div class="topbar-search">
+                <svg class="search-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                </svg>
+                <input class="search-input" type="search" placeholder="Search medicines, patients…"
+                    id="topbar-search" />
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-divider"></div>
+                <button class="icon-btn" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                    </svg>
+                    <div class="notif-dot"></div>
+                </button>
+                <div class="user-chip">
+                    <div class="user-chip-avatar">SP</div>
+                    <div>
+                        <div class="user-chip-name">S. Priya</div>
+                        <div class="user-chip-branch">Whitefield Branch</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ═══════════ MAIN ═══════════ -->
+        <main class="main" id="main-content">
+
+            <!-- ═══ PHARMACY MODULE ═══ -->
+            <div id="module-pharmacy">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Pharmacy <em>Module</em></h1>
+                        <p class="page-sub">Manage prescriptions, inventory, billing, and store operations.</p>
+                    </div>
+                    <div class="page-actions">
+                        <button class="btn-primary-sm" onclick="setView('billing')">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                            </svg>
+                            New Sale
+                        </button>
+                    </div>
+                </div>
+
+                <nav class="section-tabs">
+                    <button class="sec-tab active" onclick="setView('dashboard')" id="tab-dashboard">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                        </svg>
+                        Dashboard
+                    </button>
+                    <button class="sec-tab" onclick="setView('prescriptions')" id="tab-prescriptions">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z" />
+                        </svg>
+                        Prescriptions <span class="tc">8</span>
+                    </button>
+                    <button class="sec-tab" onclick="setView('inventory')" id="tab-inventory">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M20 8h-3L15 6H5c-1.1 0-2 .9-2 2v3H1v4h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-2z" />
+                        </svg>
+                        Inventory
+                    </button>
+                    <button class="sec-tab" onclick="setView('billing')" id="tab-billing">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
+                        </svg>
+                        Billing
+                    </button>
+                    <button class="sec-tab" onclick="setView('store')" id="tab-store">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2z" />
+                        </svg>
+                        Store Operations <span class="tc">9</span>
+                    </button>
+                </nav>
+
+                <!-- DASHBOARD VIEW -->
+                <section class="view active" id="view-dashboard">
+                    <div class="stats-row">
+                        <div class="stat-card teal">
+                            <div class="stat-top">
+                                <div class="stat-icon teal"><svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z" />
+                                    </svg></div><span class="stat-badge up">+12%</span>
+                            </div>
+                            <div class="stat-value">142</div>
+                            <div class="stat-label">Sales Today</div>
+                            <div class="stat-sub"><svg viewBox="0 0 24 24">
+                                    <path d="M7 14l5-5 5 5z" />
+                                </svg>18 more than yesterday</div>
+                        </div>
+                        <div class="stat-card blue">
+                            <div class="stat-top">
+                                <div class="stat-icon blue"><svg viewBox="0 0 24 24">
+                                        <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z" />
+                                    </svg></div><span class="stat-badge up">+5</span>
+                            </div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Pending Rx</div>
+                            <div class="stat-sub">Awaiting dispensing</div>
+                        </div>
+                        <div class="stat-card amber">
+                            <div class="stat-top">
+                                <div class="stat-icon amber"><svg viewBox="0 0 24 24">
+                                        <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+                                    </svg></div><span class="stat-badge down">Critical</span>
+                            </div>
+                            <div class="stat-value">7</div>
+                            <div class="stat-label">Low Stock</div>
+                            <div class="stat-sub">2 items out of stock</div>
+                        </div>
+                        <div class="stat-card purple">
+                            <div class="stat-top">
+                                <div class="stat-icon purple"><svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
+                                    </svg></div><span class="stat-badge neu">Today</span>
+                            </div>
+                            <div class="stat-value">₹28.4k</div>
+                            <div class="stat-label">Revenue</div>
+                            <div class="stat-sub"><svg viewBox="0 0 24 24">
+                                    <path d="M7 14l5-5 5 5z" />
+                                </svg>vs ₹24.1k yesterday</div>
+                        </div>
+                    </div>
+
+                    <h2
+                        style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:11px;">
+                        Store Operations</h2>
+                    <div class="store-ops-grid">
+                        <div class="store-op-card" onclick="setView('store');setStoreView('grn')">
+                            <div class="store-op-top">
+                                <div class="store-op-badge sop-teal">1</div><svg
+                                    style="width:15px;height:15px;fill:var(--text-muted);" viewBox="0 0 24 24">
+                                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                                </svg>
+                            </div>
+                            <div class="store-op-title">Goods Receipt Note</div>
+                            <div class="store-op-row"><span>Approved</span><strong>0</strong></div>
+                            <div class="store-op-row"><span>Cancelled</span><strong>0</strong></div>
+                            <div class="store-op-total">Total: 1 pending</div>
+                        </div>
+                        <div class="store-op-card" onclick="setView('store');setStoreView('its')">
+                            <div class="store-op-top">
+                                <div class="store-op-badge sop-blue">0</div><svg
+                                    style="width:15px;height:15px;fill:var(--text-muted);" viewBox="0 0 24 24">
+                                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                                </svg>
+                            </div>
+                            <div class="store-op-title">Indent to Store</div>
+                            <div class="store-op-row"><span>Created</span><strong>0</strong></div>
+                            <div class="store-op-row"><span>Approved</span><strong>0</strong></div>
+                            <div class="store-op-total">Total: 0</div>
+                        </div>
+                        <div class="store-op-card" onclick="setView('store');setStoreView('pi')">
+                            <div class="store-op-top">
+                                <div class="store-op-badge sop-amber">3</div><svg
+                                    style="width:15px;height:15px;fill:var(--text-muted);" viewBox="0 0 24 24">
+                                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                                </svg>
+                            </div>
+                            <div class="store-op-title">Purchase Indent</div>
+                            <div class="store-op-row"><span>Approved</span><strong>3</strong></div>
+                            <div class="store-op-row"><span>Rejected</span><strong>0</strong></div>
+                            <div class="store-op-total">Total: 3</div>
+                        </div>
+                        <div class="store-op-card" onclick="setView('store');setStoreView('dr')">
+                            <div class="store-op-top">
+                                <div class="store-op-badge sop-purple">5</div><svg
+                                    style="width:15px;height:15px;fill:var(--text-muted);" viewBox="0 0 24 24">
+                                    <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" />
+                                </svg>
+                            </div>
+                            <div class="store-op-title">Drug Request</div>
+                            <div class="store-op-row"><span>Drug Request</span><strong>5</strong></div>
+                            <div class="store-op-row"><span>Drug Return</span><strong>0</strong></div>
+                            <div class="store-op-total">Total: 5</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Recent Transactions</div>
+                                <div class="card-sub">
+                                    <div class="card-sub-dot"></div>Last 10 sales today
+                                </div>
+                            </div>
+                            <button class="btn-filter"><svg viewBox="0 0 24 24">
+                                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+                                </svg>Export</button>
+                        </div>
+                        <table class="ph-table">
+                            <thead>
+                                <tr>
+                                    <th>Bill No.</th>
+                                    <th>Patient</th>
+                                    <th>Items</th>
+                                    <th>Subtotal</th>
+                                    <th>Tax</th>
+                                    <th>Net Amount</th>
+                                    <th>Time</th>
+                                    <th style="text-align:center;">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span
+                                            style="font-weight:700;color:var(--accent);font-family:monospace;">#PH-2024</span>
+                                    </td>
+                                    <td>Ananya K.</td>
+                                    <td>3</td>
+                                    <td>₹148.00</td>
+                                    <td>₹8.88</td>
+                                    <td style="font-weight:700;">₹156.88</td>
+                                    <td style="color:var(--text-muted);font-size:12px;">10:34 AM</td>
+                                    <td style="text-align:center;"><span class="stock-badge stock-ok">Paid</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span
+                                            style="font-weight:700;color:var(--accent);font-family:monospace;">#PH-2023</span>
+                                    </td>
+                                    <td>Walk-in</td>
+                                    <td>1</td>
+                                    <td>₹40.00</td>
+                                    <td>₹2.00</td>
+                                    <td style="font-weight:700;">₹42.00</td>
+                                    <td style="color:var(--text-muted);font-size:12px;">10:21 AM</td>
+                                    <td style="text-align:center;"><span class="stock-badge stock-ok">Paid</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span
+                                            style="font-weight:700;color:var(--accent);font-family:monospace;">#PH-2022</span>
+                                    </td>
+                                    <td>Liya Thomas</td>
+                                    <td>5</td>
+                                    <td>₹325.00</td>
+                                    <td>₹32.50</td>
+                                    <td style="font-weight:700;">₹357.50</td>
+                                    <td style="color:var(--text-muted);font-size:12px;">09:57 AM</td>
+                                    <td style="text-align:center;"><span class="stock-badge stock-ok">Paid</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span
+                                            style="font-weight:700;color:var(--accent);font-family:monospace;">#PH-2021</span>
+                                    </td>
+                                    <td>Raman B.</td>
+                                    <td>2</td>
+                                    <td>₹95.00</td>
+                                    <td>₹4.75</td>
+                                    <td style="font-weight:700;">₹99.75</td>
+                                    <td style="color:var(--text-muted);font-size:12px;">09:42 AM</td>
+                                    <td style="text-align:center;"><span class="stock-badge stock-low">Pending</span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><span
+                                            style="font-weight:700;color:var(--accent);font-family:monospace;">#PH-2020</span>
+                                    </td>
+                                    <td>Walk-in</td>
+                                    <td>4</td>
+                                    <td>₹210.00</td>
+                                    <td>₹21.00</td>
+                                    <td style="font-weight:700;">₹231.00</td>
+                                    <td style="color:var(--text-muted);font-size:12px;">09:18 AM</td>
+                                    <td style="text-align:center;"><span class="stock-badge stock-ok">Paid</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- PRESCRIPTIONS VIEW -->
+                <section class="view" id="view-prescriptions">
+                    <div class="filter-bar">
+                        <div class="filter-search"><svg class="fi-icon" viewBox="0 0 24 24">
+                                <path
+                                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                            </svg><input class="filter-input" type="search" placeholder="Search patient or Rx ID…"
+                                id="rx-search" /></div>
+                        <button class="btn-filter"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" />
+                            </svg>Filter</button>
+                        <div style="margin-left:auto;"><button class="icon-btn-sm" id="rx-refresh"><svg
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+                                </svg></button></div>
+                    </div>
+                    <div class="rx-list" id="rx-list">
+                        <div class="rx-card">
+                            <div class="rx-card-header">
+                                <div class="rx-pat-info">
+                                    <div class="rx-pat-avatar">AK</div>
+                                    <div>
+                                        <div class="rx-pat-name">Ananya Krishnan</div>
+                                        <div class="rx-pat-meta">PRN: 10001242 · Dr. Consultation · Apr 20, 2026 10:23
+                                            AM</div>
+                                    </div>
+                                </div>
+                                <div class="rx-actions"><button class="btn-review" onclick="setView('billing')"><svg
+                                            viewBox="0 0 24 24">
+                                            <path d="M21 6.5l-4-4-9.5 9.5-1 4.5 4.5-1L21 6.5z" />
+                                        </svg>Review &amp; Bill</button></div>
+                            </div>
+                            <table class="rx-meds-table">
+                                <thead>
+                                    <tr>
+                                        <th>Medicine</th>
+                                        <th>Dosage</th>
+                                        <th>Instructions</th>
+                                        <th>Qty</th>
+                                        <th>Stock</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="rx-med-name">Amoxylin 500mg</td>
+                                        <td>1 Tab, Twice a day for 7 days</td>
+                                        <td>After food</td>
+                                        <td>14</td>
+                                        <td><span class="stock-chip in-stock">In Stock (30)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="rx-med-name">Paracetamol 500mg</td>
+                                        <td>1 Tab, Three times a day</td>
+                                        <td>After food</td>
+                                        <td>21</td>
+                                        <td><span class="stock-chip in-stock">In Stock (198)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="rx-doctor-notes">
+                                <div class="rx-notes-label">Doctor Notes</div>
+                                <div class="rx-notes-text">Patient presents with fever for 2 days. Take Paracetamol for
+                                    fever management. Re-evaluate in 2 days if no improvement.</div>
+                            </div>
+                        </div>
+                        <div class="rx-card">
+                            <div class="rx-card-header">
+                                <div class="rx-pat-info">
+                                    <div class="rx-pat-avatar"
+                                        style="background:linear-gradient(135deg,#3B82F6,#1D4ED8);">LT</div>
+                                    <div>
+                                        <div class="rx-pat-name">Liya Thomas</div>
+                                        <div class="rx-pat-meta">PRN: 10001358 · Dr. Rahul · Apr 20, 2026 09:45 AM</div>
+                                    </div>
+                                </div>
+                                <div class="rx-actions"><button class="btn-review" onclick="setView('billing')"><svg
+                                            viewBox="0 0 24 24">
+                                            <path d="M21 6.5l-4-4-9.5 9.5-1 4.5 4.5-1L21 6.5z" />
+                                        </svg>Review &amp; Bill</button></div>
+                            </div>
+                            <table class="rx-meds-table">
+                                <thead>
+                                    <tr>
+                                        <th>Medicine</th>
+                                        <th>Dosage</th>
+                                        <th>Instructions</th>
+                                        <th>Qty</th>
+                                        <th>Stock</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="rx-med-name">Metformin 500mg</td>
+                                        <td>1 Tab, Twice a day</td>
+                                        <td>After meals</td>
+                                        <td>60</td>
+                                        <td><span class="stock-chip in-stock">In Stock (113)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="rx-med-name">Cetirizine 10mg</td>
+                                        <td>1 Tab, Once at night</td>
+                                        <td>Before sleep</td>
+                                        <td>30</td>
+                                        <td><span class="stock-chip in-stock">In Stock (198)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="rx-med-name">Colpal 250mg Syrup</td>
+                                        <td>5ml, Twice a day for 5 days</td>
+                                        <td>Shake well</td>
+                                        <td>1</td>
+                                        <td><span class="stock-chip low-stock">Low Stock (0)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="rx-doctor-notes">
+                                <div class="rx-notes-label">Doctor Notes</div>
+                                <div class="rx-notes-text">Patient is diabetic. Maintain blood sugar logs. Colpal 250mg
+                                    — confirm stock before dispensing. Follow-up in 2 weeks.</div>
+                            </div>
+                        </div>
+                        <div class="rx-card">
+                            <div class="rx-card-header">
+                                <div class="rx-pat-info">
+                                    <div class="rx-pat-avatar"
+                                        style="background:linear-gradient(135deg,#7C3AED,#5B21B6);">WI</div>
+                                    <div>
+                                        <div class="rx-pat-name">Walk-in Patient</div>
+                                        <div class="rx-pat-meta">Walk-in · Apr 20, 2026 09:18 AM</div>
+                                    </div>
+                                </div>
+                                <div class="rx-actions"><button class="btn-review" onclick="setView('billing')"><svg
+                                            viewBox="0 0 24 24">
+                                            <path d="M21 6.5l-4-4-9.5 9.5-1 4.5 4.5-1L21 6.5z" />
+                                        </svg>Review &amp; Bill</button></div>
+                            </div>
+                            <table class="rx-meds-table">
+                                <thead>
+                                    <tr>
+                                        <th>Medicine</th>
+                                        <th>Dosage</th>
+                                        <th>Instructions</th>
+                                        <th>Qty</th>
+                                        <th>Stock</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="rx-med-name">Azithromycin 500mg</td>
+                                        <td>1 Tab, Once a day for 5 days</td>
+                                        <td>After food</td>
+                                        <td>5</td>
+                                        <td><span class="stock-chip in-stock">In Stock (59)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="rx-doctor-notes">
+                                <div class="rx-notes-label">Doctor Notes</div>
+                                <div class="rx-notes-text">—</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- INVENTORY VIEW -->
+                <section class="view" id="view-inventory">
+                    <div class="filter-bar">
+                        <div class="filter-search"><svg class="fi-icon" viewBox="0 0 24 24">
+                                <path
+                                    d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+                            </svg><input class="filter-input" type="search" placeholder="Search medicines…"
+                                id="inv-search" /></div>
+                        <button class="btn-filter"><svg viewBox="0 0 24 24">
+                                <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2z" />
+                            </svg>All Medicines</button>
+                        <button class="icon-btn-sm" id="inv-refresh"><svg viewBox="0 0 24 24">
+                                <path
+                                    d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z" />
+                            </svg></button>
+                        <div style="margin-left:auto;"><button class="btn-primary-sm"><svg viewBox="0 0 24 24">
+                                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                </svg>Add Medicine</button></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <div class="card-title">Medicine Inventory</div>
+                                <div class="card-sub">
+                                    <div class="card-sub-dot"></div>10 items · Updated just now
+                                </div>
+                            </div><button class="btn-filter"><svg viewBox="0 0 24 24">
+                                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+                                </svg>Export</button>
+                        </div>
+                        <div style="overflow-x:auto;">
+                            <table class="ph-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:36px;"><input type="checkbox" class="cb" /></th>
+                                        <th>Medicine Name</th>
+                                        <th>Generic / Mfg</th>
+                                        <th>Batch &amp; Expiry</th>
+                                        <th>Price (₹)</th>
+                                        <th>Tax (%)</th>
+                                        <th>Stock</th>
+                                        <th style="text-align:center;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inv-tbody">
+                                    <tr>
+                                        <td><input type="checkbox" class="cb" /></td>
+                                        <td class="med-name-cell">
+                                            <div class="med-name">Amoxylin</div>
+                                            <div class="med-category">Antibiotic</div>
+                                        </td>
+                                        <td class="generic-cell">
+                                            <div class="generic">Amoxylin</div>
+                                            <div class="mfg">SUN Pharma</div>
+                                        </td>
+                                        <td class="batch-cell">
+                                            <div class="batch">123132</div>
+                                            <div class="expiry">2026-12-31</div>
+                                        </td>
+                                        <td class="price-cell">₹10.00</td>
+                                        <td class="tax-cell">2%</td>
+                                        <td><span class="stock-badge stock-ok">30</span></td>
+                                        <td>
+                                            <div class="actions-cell"><button class="action-btn"><svg
+                                                        viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM21.41 6.34l-3.75-3.75-2.53 2.54 3.75 3.75 2.53-2.54z" />
+                                                    </svg></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="cb" /></td>
+                                        <td class="med-name-cell">
+                                            <div class="med-name">Azithromycin</div>
+                                            <div class="med-category">Antibiotic</div>
+                                        </td>
+                                        <td class="generic-cell">
+                                            <div class="generic">Azithromycin</div>
+                                            <div class="mfg">Sun Pharma</div>
+                                        </td>
+                                        <td class="batch-cell">
+                                            <div class="batch">AZM2031</div>
+                                            <div class="expiry">2026-11-25</div>
+                                        </td>
+                                        <td class="price-cell">₹85.00</td>
+                                        <td class="tax-cell">12%</td>
+                                        <td><span class="stock-badge stock-ok">59</span></td>
+                                        <td>
+                                            <div class="actions-cell"><button class="action-btn"><svg
+                                                        viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM21.41 6.34l-3.75-3.75-2.53 2.54 3.75 3.75 2.53-2.54z" />
+                                                    </svg></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="cb" /></td>
+                                        <td class="med-name-cell">
+                                            <div class="med-name">Cetirizine 10mg</div>
+                                            <div class="med-category">Antihistamine</div>
+                                        </td>
+                                        <td class="generic-cell">
+                                            <div class="generic">Cetirizine</div>
+                                            <div class="mfg">Zydus</div>
+                                        </td>
+                                        <td class="batch-cell">
+                                            <div class="batch">CET1120</div>
+                                            <div class="expiry">2027-06-01</div>
+                                        </td>
+                                        <td class="price-cell">₹12.00</td>
+                                        <td class="tax-cell">5%</td>
+                                        <td><span class="stock-badge stock-ok">198</span></td>
+                                        <td>
+                                            <div class="actions-cell"><button class="action-btn"><svg
+                                                        viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM21.41 6.34l-3.75-3.75-2.53 2.54 3.75 3.75 2.53-2.54z" />
+                                                    </svg></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="cb" /></td>
+                                        <td class="med-name-cell">
+                                            <div class="med-name">Colpal 250mg Syrup</div>
+                                            <div class="med-category">Analgesic</div>
+                                        </td>
+                                        <td class="generic-cell">
+                                            <div class="generic">Paracetamol</div>
+                                            <div class="mfg">Cipla</div>
+                                        </td>
+                                        <td class="batch-cell">
+                                            <div class="batch">2026-04-01</div>
+                                            <div class="expiry soon">2026-12-31 ⚡</div>
+                                        </td>
+                                        <td class="price-cell">₹150.00</td>
+                                        <td class="tax-cell">2%</td>
+                                        <td><span class="stock-badge stock-out">0</span></td>
+                                        <td>
+                                            <div class="actions-cell"><button class="action-btn"><svg
+                                                        viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM21.41 6.34l-3.75-3.75-2.53 2.54 3.75 3.75 2.53-2.54z" />
+                                                    </svg></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="cb" /></td>
+                                        <td class="med-name-cell">
+                                            <div class="med-name">Dola</div>
+                                            <div class="med-category">Analgesic</div>
+                                        </td>
+                                        <td class="generic-cell">
+                                            <div class="generic">Paracetamol</div>
+                                            <div class="mfg">SUN Pharma</div>
+                                        </td>
+                                        <td class="batch-cell">
+                                            <div class="batch">12313213</div>
+                                            <div class="expiry soon">2026-12-31 ⚡</div>
+                                        </td>
+                                        <td class="price-cell">₹10.00</td>
+                                        <td class="tax-cell">2%</td>
+                                        <td><span class="stock-badge stock-out">0</span></td>
+                                        <td>
+                                            <div class="actions-cell"><button class="action-btn"><svg
+                                                        viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM21.41 6.34l-3.75-3.75-2.53 2.54 3.75 3.75 2.53-2.54z" />
+                                                    </svg></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="cb" /></td>
+                                        <td class="med-name-cell">
+                                            <div class="med-name">Metformin 500mg</div>
+                                            <div class="med-category">Antidiabetic</div>
+                                        </td>
+                                        <td class="generic-cell">
+                                            <div class="generic">Metformin</div>
+                                            <div class="mfg">Lupin</div>
+                                        </td>
+                                        <td class="batch-cell">
+                                            <div class="batch">MET5541</div>
+                                            <div class="expiry">2027-01-10</div>
+                                        </td>
+                                        <td class="price-cell">₹35.00</td>
+                                        <td class="tax-cell">5%</td>
+                                        <td><span class="stock-badge stock-ok">113</span></td>
+                                        <td>
+                                            <div class="actions-cell"><button class="action-btn"><svg
+                                                        viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM21.41 6.34l-3.75-3.75-2.53 2.54 3.75 3.75 2.53-2.54z" />
+                                                    </svg></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="cb" /></td>
+                                        <td class="med-name-cell">
+                                            <div class="med-name">Omeprazole 20mg</div>
+                                            <div class="med-category">Antacid</div>
+                                        </td>
+                                        <td class="generic-cell">
+                                            <div class="generic">Omeprazole</div>
+                                            <div class="mfg">Dr Reddy's</div>
+                                        </td>
+                                        <td class="batch-cell">
+                                            <div class="batch">OMP7782</div>
+                                            <div class="expiry">2028-03-15</div>
+                                        </td>
+                                        <td class="price-cell">₹40.00</td>
+                                        <td class="tax-cell">5%</td>
+                                        <td><span class="stock-badge stock-ok">88</span></td>
+                                        <td>
+                                            <div class="actions-cell"><button class="action-btn"><svg
+                                                        viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM21.41 6.34l-3.75-3.75-2.53 2.54 3.75 3.75 2.53-2.54z" />
+                                                    </svg></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="cb" /></td>
+                                        <td class="med-name-cell">
+                                            <div class="med-name">Paracetamol 500mg</div>
+                                            <div class="med-category">Analgesic</div>
+                                        </td>
+                                        <td class="generic-cell">
+                                            <div class="generic">Acetaminophen</div>
+                                            <div class="mfg">GlaxoSmithKline</div>
+                                        </td>
+                                        <td class="batch-cell">
+                                            <div class="batch">PL12345</div>
+                                            <div class="expiry">2027-04-10</div>
+                                        </td>
+                                        <td class="price-cell">₹5.00</td>
+                                        <td class="tax-cell">12%</td>
+                                        <td><span class="stock-badge stock-ok">198</span></td>
+                                        <td>
+                                            <div class="actions-cell"><button class="action-btn"><svg
+                                                        viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM21.41 6.34l-3.75-3.75-2.53 2.54 3.75 3.75 2.53-2.54z" />
+                                                    </svg></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="cb" /></td>
+                                        <td class="med-name-cell">
+                                            <div class="med-name">Paracetamol 650mg</div>
+                                            <div class="med-category">Analgesic</div>
+                                        </td>
+                                        <td class="generic-cell">
+                                            <div class="generic">Acetaminophen</div>
+                                            <div class="mfg">GlaxoSmithKline</div>
+                                        </td>
+                                        <td class="batch-cell">
+                                            <div class="batch">PL12347</div>
+                                            <div class="expiry">2027-04-10</div>
+                                        </td>
+                                        <td class="price-cell">₹5.00</td>
+                                        <td class="tax-cell">12%</td>
+                                        <td><span class="stock-badge stock-low">12</span></td>
+                                        <td>
+                                            <div class="actions-cell"><button class="action-btn"><svg
+                                                        viewBox="0 0 24 24">
+                                                        <path
+                                                            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM21.41 6.34l-3.75-3.75-2.53 2.54 3.75 3.75 2.53-2.54z" />
+                                                    </svg></button></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="pagination">
+                            <div class="rows-label">Rows per page: <select class="rows-select">
+                                    <option>10</option>
+                                    <option>25</option>
+                                    <option>50</option>
+                                </select> · Showing 1–9 of 47</div>
+                            <div class="page-btns"><button class="page-btn" disabled><svg viewBox="0 0 24 24">
+                                        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                                    </svg></button><button class="page-btn active">1</button><button
+                                    class="page-btn">2</button><button class="page-btn">3</button><button
+                                    class="page-btn"><svg viewBox="0 0 24 24">
+                                        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                                    </svg></button></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BILLING VIEW -->
+                <section class="view" id="view-billing">
+                    <div class="billing-grid">
+                        <div class="bill-form-card">
+                            <div class="bill-form-header">
+                                <div class="bill-form-title">New Sale</div>
+                                <div class="bill-form-sub">Walk-in or prescription-linked billing</div>
+                            </div>
+                            <div class="bill-form-body">
+                                <div class="form-group"><label class="form-label">Patient (Optional for
+                                        Walk-in)</label><input type="search" class="form-control"
+                                        placeholder="Search patient by name or PRN…" id="patient-search" /></div>
+                                <div class="med-add-row">
+                                    <div class="form-group" style="margin-bottom:0;"><label
+                                            class="form-label">Medicine</label><input type="search" class="form-control"
+                                            placeholder="Search medicine…" id="med-search" /></div>
+                                    <div class="form-group" style="margin-bottom:0;"><label
+                                            class="form-label">Qty</label><input type="number" class="qty-input"
+                                            value="1" min="1" id="med-qty" /></div>
+                                    <div style="padding-top:22px;"><button class="btn-add-med"
+                                            onclick="addToCart()"><svg viewBox="0 0 24 24">
+                                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                            </svg>Add</button></div>
+                                </div>
+                                <div class="cart-table-wrap">
+                                    <table class="cart-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Item</th>
+                                                <th>Price</th>
+                                                <th>Qty</th>
+                                                <th>Tax</th>
+                                                <th>Total</th>
+                                                <th>–</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="cart-tbody">
+                                            <tr>
+                                                <td colspan="6">
+                                                    <div class="cart-empty"><svg viewBox="0 0 24 24">
+                                                            <path
+                                                                d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.1 17 7.22 17H19v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H15c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 19.5 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
+                                                        </svg>Cart is empty</div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bill-summary-card">
+                            <div class="bill-summary-header">
+                                <div class="bill-icon"><svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" />
+                                    </svg></div>
+                                <div class="bill-summary-title">Bill Summary</div>
+                            </div>
+                            <div class="bill-summary-body">
+                                <div class="bill-row"><span class="label">Subtotal</span><span class="val"
+                                        id="bill-subtotal">₹0.00</span></div>
+                                <div class="bill-row"><span class="label">Tax Amount</span><span class="val"
+                                        id="bill-tax">₹0.00</span></div>
+                                <div class="bill-row"><span class="label">Discount</span><span class="val">₹0.00</span>
+                                </div>
+                                <div class="bill-net"><span class="net-label">Net Amount:</span><span class="net-val"
+                                        id="bill-net">₹0.00</span></div>
+                                <button class="btn-generate" id="generate-bill-btn"><svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z" />
+                                    </svg>Generate Bill</button>
+                                <button class="btn-print-outline"><svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z" />
+                                    </svg>Print Receipt</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STORE OPERATIONS VIEW -->
+                <section class="view" id="view-store">
+                    <div class="store-shell">
+                        <div class="store-subnav">
+                            <div class="store-subnav-title">Pharmacy Module</div>
+                            <a class="store-nav-item" onclick="setView('dashboard')"><svg viewBox="0 0 24 24">
+                                    <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                                </svg>Dashboard</a>
+                            <a class="store-nav-item" onclick="setView('prescriptions')"><svg viewBox="0 0 24 24">
+                                    <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z" />
+                                </svg>Prescriptions</a>
+                            <a class="store-nav-item" onclick="setView('inventory')"><svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                </svg>Inventory</a>
+                            <a class="store-nav-item" onclick="setView('billing')"><svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
+                                </svg>Billing</a>
+                            <div class="store-nav-section-label">Store Operations</div>
+                            <a class="store-nav-item" onclick="setStoreView('grn')" id="snav-grn-link"><svg
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
+                                </svg>Goods Receipt Note<span class="snav-badge teal">1</span></a>
+                            <a class="store-nav-item" onclick="setStoreView('its')" id="snav-its-link"><svg
+                                    viewBox="0 0 24 24">
+                                    <path d="M6 2v6l2-2 2 2V2H6zm14 9H4c-1.1 0-2 .9-2 2v9h20v-9c0-1.1-.9-2-2-2z" />
+                                </svg>Indent to Store<span class="snav-badge grey">0</span></a>
+                            <a class="store-nav-item active" onclick="setStoreView('pi')" id="snav-pi-link"><svg
+                                    viewBox="0 0 24 24">
+                                    <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z" />
+                                </svg>Purchase Indent<span class="snav-badge amber">3</span></a>
+                            <a class="store-nav-item" onclick="setStoreView('dr')" id="snav-dr-link"><svg
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M9.5 13H7v-2h2.5V8.5h2V11H14v2h-2.5v2.5h-2V13zM19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V5h14v14z" />
+                                </svg>Drug Request<span class="snav-badge purple">5</span></a>
+                        </div>
+                        <div class="store-content">
+                            <!-- GRN -->
+                            <div class="store-subview" id="sv-grn" style="display:none;">
+                                <div class="sv-header">
+                                    <div class="sv-title">Goods Receipt Notes</div>
+                                    <div class="sv-actions"><button class="btn-filter">Refresh</button><button
+                                            class="btn-primary-sm"><svg viewBox="0 0 24 24">
+                                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                            </svg>New GRN</button></div>
+                                </div>
+                                <div class="sv-card">
+                                    <table class="ph-table">
+                                        <thead>
+                                            <tr>
+                                                <th>GRN #</th>
+                                                <th>Purchase Indent</th>
+                                                <th>Supplier</th>
+                                                <th>Invoice</th>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Net Amt</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="9">
+                                                    <div class="sv-empty"><svg viewBox="0 0 24 24">
+                                                            <path
+                                                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" />
+                                                        </svg>No GRNs found</div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- ITS -->
+                            <div class="store-subview" id="sv-its" style="display:none;">
+                                <div class="sv-header">
+                                    <div class="sv-title">Indent to Store</div>
+                                    <div class="sv-actions"><button class="btn-filter">Refresh</button><button
+                                            class="btn-primary-sm"><svg viewBox="0 0 24 24">
+                                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                            </svg>New Indent</button></div>
+                                </div>
+                                <div class="sv-card">
+                                    <table class="ph-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Indent #</th>
+                                                <th>From Store</th>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td colspan="5">
+                                                    <div class="sv-empty"><svg viewBox="0 0 24 24">
+                                                            <path d="M6 2v6l2-2 2 2V2H6z" />
+                                                        </svg>No indents found</div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- PI -->
+                            <div class="store-subview" id="sv-pi">
+                                <div class="sv-header">
+                                    <div class="sv-title">Purchase Indents</div>
+                                    <div class="sv-actions"><button class="btn-filter">Refresh</button><button
+                                            class="btn-primary-sm"><svg viewBox="0 0 24 24">
+                                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                            </svg>New Indent</button></div>
+                                </div>
+                                <div class="sv-card">
+                                    <table class="ph-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Indent #</th>
+                                                <th>Department</th>
+                                                <th>Date</th>
+                                                <th>Required By</th>
+                                                <th>Status</th>
+                                                <th style="text-align:center;">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <div style="display:flex;align-items:center;gap:8px;"><span
+                                                            style="font-weight:700;font-family:monospace;">PI-0003</span><span
+                                                            class="urgency-badge">Urgent</span></div>
+                                                </td>
+                                                <td>Purchase Medical</td>
+                                                <td style="color:var(--text-secondary);">2026-04-18</td>
+                                                <td style="color:var(--text-muted);">—</td>
+                                                <td><span class="status-pill approved">Approved</span></td>
+                                                <td>
+                                                    <div class="actions-cell"><button class="action-btn"><svg
+                                                                viewBox="0 0 24 24">
+                                                                <path
+                                                                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                                                            </svg></button></div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div style="display:flex;align-items:center;gap:8px;"><span
+                                                            style="font-weight:700;font-family:monospace;">PI-0002</span><span
+                                                            class="urgency-badge">Urgent</span></div>
+                                                </td>
+                                                <td>Purchase Medical</td>
+                                                <td style="color:var(--text-secondary);">2026-04-18</td>
+                                                <td style="color:var(--text-muted);">—</td>
+                                                <td><span class="status-pill approved">Approved</span></td>
+                                                <td>
+                                                    <div class="actions-cell"><button class="action-btn"><svg
+                                                                viewBox="0 0 24 24">
+                                                                <path
+                                                                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                                                            </svg></button></div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div style="display:flex;align-items:center;gap:8px;"><span
+                                                            style="font-weight:700;font-family:monospace;">PI-0001</span><span
+                                                            class="urgency-badge">Urgent</span></div>
+                                                </td>
+                                                <td>Purchase Medical</td>
+                                                <td style="color:var(--text-secondary);">2026-04-17</td>
+                                                <td style="color:var(--text-secondary);">2026-04-17</td>
+                                                <td><span class="status-pill approved">Approved</span></td>
+                                                <td>
+                                                    <div class="actions-cell"><button class="action-btn"><svg
+                                                                viewBox="0 0 24 24">
+                                                                <path
+                                                                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                                                            </svg></button></div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <!-- DR -->
+                            <div class="store-subview" id="sv-dr" style="display:none;">
+                                <div class="sv-header">
+                                    <div class="sv-title">Drug Requests</div>
+                                    <div class="sv-actions"><button class="btn-filter">Refresh</button><button
+                                            class="btn-primary-sm"><svg viewBox="0 0 24 24">
+                                                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                                            </svg>New Request</button></div>
+                                </div>
+                                <div class="dr-summary-row">
+                                    <div class="dr-sum-card">
+                                        <div class="dr-sum-num">5</div>
+                                        <div class="dr-sum-label">Drug Request</div>
+                                    </div>
+                                    <div class="dr-sum-card">
+                                        <div class="dr-sum-num" style="color:var(--text-muted);">0</div>
+                                        <div class="dr-sum-label">Drug Return</div>
+                                    </div>
+                                </div>
+                                <div class="sv-card">
+                                    <table class="ph-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Request #</th>
+                                                <th>Ward / Dept.</th>
+                                                <th>Requested By</th>
+                                                <th>Date</th>
+                                                <th>Items</th>
+                                                <th>Type</th>
+                                                <th>Status</th>
+                                                <th style="text-align:center;">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td style="font-weight:700;font-family:monospace;color:var(--accent);">
+                                                    #DR-005</td>
+                                                <td>OBG Ward</td>
+                                                <td>Nurse Lakshmi</td>
+                                                <td style="color:var(--text-muted);font-size:12px;">Apr 20, 2026</td>
+                                                <td>5</td>
+                                                <td><span class="urgency-badge">Urgent</span></td>
+                                                <td><span class="status-pill pending">Pending</span></td>
+                                                <td>
+                                                    <div class="actions-cell"><button class="action-btn"><svg
+                                                                viewBox="0 0 24 24">
+                                                                <path
+                                                                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                                                            </svg></button><button class="action-btn"
+                                                            style="background:var(--ph-50);border-color:var(--accent);color:var(--accent);"><svg
+                                                                viewBox="0 0 24 24">
+                                                                <path
+                                                                    d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                                            </svg></button></div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight:700;font-family:monospace;color:var(--accent);">
+                                                    #DR-004</td>
+                                                <td>General Ward</td>
+                                                <td>Nurse Kavya</td>
+                                                <td style="color:var(--text-muted);font-size:12px;">Apr 19, 2026</td>
+                                                <td>2</td>
+                                                <td>—</td>
+                                                <td><span class="status-pill approved">Fulfilled</span></td>
+                                                <td>
+                                                    <div class="actions-cell"><button class="action-btn"><svg
+                                                                viewBox="0 0 24 24">
+                                                                <path
+                                                                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                                                            </svg></button></div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight:700;font-family:monospace;color:var(--accent);">
+                                                    #DR-003</td>
+                                                <td>NICU</td>
+                                                <td>Nurse Radha</td>
+                                                <td style="color:var(--text-muted);font-size:12px;">Apr 19, 2026</td>
+                                                <td>3</td>
+                                                <td><span class="urgency-badge">Urgent</span></td>
+                                                <td><span class="status-pill approved">Fulfilled</span></td>
+                                                <td>
+                                                    <div class="actions-cell"><button class="action-btn"><svg
+                                                                viewBox="0 0 24 24">
+                                                                <path
+                                                                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                                                            </svg></button></div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight:700;font-family:monospace;color:var(--accent);">
+                                                    #DR-002</td>
+                                                <td>Pediatrics</td>
+                                                <td>Dr. Anand</td>
+                                                <td style="color:var(--text-muted);font-size:12px;">Apr 18, 2026</td>
+                                                <td>4</td>
+                                                <td>—</td>
+                                                <td><span class="status-pill pending">Pending</span></td>
+                                                <td>
+                                                    <div class="actions-cell"><button class="action-btn"><svg
+                                                                viewBox="0 0 24 24">
+                                                                <path
+                                                                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                                                            </svg></button><button class="action-btn"
+                                                            style="background:var(--ph-50);border-color:var(--accent);color:var(--accent);"><svg
+                                                                viewBox="0 0 24 24">
+                                                                <path
+                                                                    d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+                                                            </svg></button></div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="font-weight:700;font-family:monospace;color:var(--accent);">
+                                                    #DR-001</td>
+                                                <td>OBG Ward</td>
+                                                <td>Nurse Lakshmi</td>
+                                                <td style="color:var(--text-muted);font-size:12px;">Apr 17, 2026</td>
+                                                <td>2</td>
+                                                <td>—</td>
+                                                <td><span class="status-pill approved">Fulfilled</span></td>
+                                                <td>
+                                                    <div class="actions-cell"><button class="action-btn"><svg
+                                                                viewBox="0 0 24 24">
+                                                                <path
+                                                                    d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" />
+                                                            </svg></button></div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div class="pagination">
+                                        <div class="rows-label">Showing 1–5 of 5 requests</div>
+                                        <div class="page-btns"><button class="page-btn" disabled><svg
+                                                    viewBox="0 0 24 24">
+                                                    <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                                                </svg></button><button class="page-btn active">1</button><button
+                                                class="page-btn" disabled><svg viewBox="0 0 24 24">
+                                                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                                                </svg></button></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div><!-- /module-pharmacy -->
+
+            <!-- ═══ OTHER MODULES (coming soon) ═══ -->
+            <div id="module-dashboard" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--ph-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--accent);">
+                            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+                        </svg></div>
+                    <h2>Dashboard &amp; <em style="font-style:italic;color:var(--accent);">Analytics</em></h2>
+                    <p>Hospital-wide analytics, KPIs, and operational insights across all departments.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-appointments" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--bl-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--bl-400);">
+                            <path
+                                d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z" />
+                        </svg></div>
+                    <h2>Appointments</h2>
+                    <p>Manage OPD appointments, schedule consultations, and track patient queues.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-invoices" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:#FEF9EC;"><svg viewBox="0 0 24 24" style="fill:#CA8A04;">
+                            <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6z" />
+                        </svg></div>
+                    <h2>Invoices</h2>
+                    <p>Generate, manage, and track all hospital billing invoices and payments.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-consultation" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--ph-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--accent);">
+                            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+                        </svg></div>
+                    <h2>Consultation</h2>
+                    <p>Doctor consultation records, Voice AI notes, and SOAP documentation.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-emergency" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--re-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--re-400);">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+                        </svg></div>
+                    <h2>Emergency</h2>
+                    <p>Emergency triage, critical alerts, and rapid response coordination.</p>
+                    <div class="cs-tag"
+                        style="background:var(--re-50);color:var(--re-400);border-color:rgba(220,38,38,0.2);">🚨
+                        Priority module</div>
+                </div>
+            </div>
+            <div id="module-lab" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--pu-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--pu-400);">
+                            <path
+                                d="M7 2v2h1v14c0 2.21 1.79 4 4 4s4-1.79 4-4V4h1V2H7zm5 16c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm2-6h-4V4h4v8z" />
+                        </svg></div>
+                    <h2>Laboratory</h2>
+                    <p>Lab test orders, results, sample tracking, and equipment management.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-doctors" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--ph-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--accent);">
+                            <path
+                                d="M12 2a5 5 0 1 0 0 10A5 5 0 0 0 12 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z" />
+                        </svg></div>
+                    <h2>Doctors &amp; Schedules</h2>
+                    <p>Doctor roster, shift scheduling, on-call management, and availability tracking.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-patients" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--ph-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--accent);">
+                            <path
+                                d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                        </svg></div>
+                    <h2>Patients</h2>
+                    <p>Patient records, history, demographics, and visit management for 248 active patients.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-staff" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--amb-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--amb-400);">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" />
+                        </svg></div>
+                    <h2>Staff Management</h2>
+                    <p>Staff records, roles, attendance, payroll, and HR operations across departments.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-notifications" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--ph-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--accent);">
+                            <path
+                                d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
+                        </svg></div>
+                    <h2>Notifications &amp; Comms</h2>
+                    <p>Hospital-wide alerts, SMS/email communications, and internal messaging.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-settings" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--slate-100);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--text-secondary);">
+                            <path
+                                d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+                        </svg></div>
+                    <h2>Settings</h2>
+                    <p>System configuration, user roles, integrations, and hospital preferences.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-voiceai" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--ph-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--accent);">
+                            <path
+                                d="M12 15c1.66 0 2.99-1.34 2.99-3L15 6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 15 6.7 12H5c0 3.42 2.72 6.23 6 6.72V22h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z" />
+                        </svg></div>
+                    <h2>Voice AI Settings</h2>
+                    <p>Configure AI-powered voice transcription, consultation notes, and smart prompts.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-token" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--ph-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--accent);">
+                            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" />
+                        </svg></div>
+                    <h2>Token Display</h2>
+                    <p>Digital token management and queue display for OPD and pharmacy counters.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+            <div id="module-support" style="display:none;">
+                <div class="coming-soon">
+                    <div class="cs-icon" style="background:var(--ph-50);"><svg viewBox="0 0 24 24"
+                            style="fill:var(--accent);">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z" />
+                        </svg></div>
+                    <h2>Support / Help</h2>
+                    <p>Help documentation, raise support tickets, and contact the Miracle W&amp;C tech team.</p>
+                    <div class="cs-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
+                        </svg>Available in full build</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        /* ── PHARMACY TAB SWITCHING ── */
+        const phViews = ['dashboard', 'prescriptions', 'inventory', 'billing', 'store'];
+        function setView(name) {
+            phViews.forEach(v => {
+                document.getElementById('view-' + v).classList.remove('active');
+                const t = document.getElementById('tab-' + v);
+                if (t) t.classList.remove('active');
+            });
+            document.getElementById('view-' + name).classList.add('active');
+            const t = document.getElementById('tab-' + name);
+            if (t) t.classList.add('active');
+            document.getElementById('main-content').scrollTo({ top: 0, behavior: 'smooth' });
+            if (name === 'store') setStoreView('pi');
+            // Update sidebar sub-items
+            document.querySelectorAll('.nav-sub .nav-item').forEach(el => el.classList.remove('active'));
+            const map = { dashboard: 'sub-ph-dash', prescriptions: 'sub-ph-rx', inventory: 'sub-ph-inv', billing: 'sub-ph-bill' };
+            if (map[name]) document.getElementById(map[name])?.classList.add('active');
+        }
+
+        /* ── STORE SUB-VIEWS ── */
+        const storeViews = ['grn', 'its', 'pi', 'dr'];
+        const storeLinks = { grn: 'snav-grn-link', its: 'snav-its-link', pi: 'snav-pi-link', dr: 'snav-dr-link' };
+        function setStoreView(name) {
+            storeViews.forEach(v => {
+                const el = document.getElementById('sv-' + v);
+                if (el) el.style.display = 'none';
+                const lk = document.getElementById(storeLinks[v]);
+                if (lk) lk.classList.remove('active');
+            });
+            const el = document.getElementById('sv-' + name);
+            if (el) el.style.display = '';
+            const lk = document.getElementById(storeLinks[name]);
+            if (lk) lk.classList.add('active');
+        }
+
+        /* ── MODULE SWITCHING ── */
+        const allModules = ['pharmacy', 'dashboard', 'appointments', 'invoices', 'consultation', 'emergency',
+            'lab', 'doctors', 'patients', 'staff', 'notifications', 'settings', 'voiceai', 'token', 'support'];
+        const moduleTitles = {
+            pharmacy: 'Pharmacy', dashboard: 'Dashboard & Analytics', appointments: 'Appointments',
+            invoices: 'Invoices', consultation: 'Consultation', emergency: 'Emergency', lab: 'Laboratory',
+            doctors: 'Doctors & Schedules', patients: 'Patients', staff: 'Staff Management',
+            notifications: 'Notifications & Comms', settings: 'Settings', voiceai: 'Voice AI Settings',
+            token: 'Token Display', support: 'Support / Help'
+        };
+
+        function showModule(name) {
+            allModules.forEach(m => {
+                const el = document.getElementById('module-' + m);
+                if (el) el.style.display = 'none';
+            });
+            const el = document.getElementById('module-' + name);
+            if (el) el.style.display = '';
+            // breadcrumb
+            document.getElementById('breadcrumb-module').textContent = moduleTitles[name] || name;
+            // sidebar flat items
+            document.querySelectorAll('.nav-flat').forEach(el => el.classList.remove('active'));
+            const flatId = 'mod-' + name;
+            const flatEl = document.getElementById(flatId);
+            if (flatEl) flatEl.classList.add('active');
+            // group highlight
+            document.querySelectorAll('.nav-group-header').forEach(el => el.classList.remove('active-mod'));
+            if (name === 'pharmacy') {
+                document.querySelector('#group-pharmacy .nav-group-header')?.classList.add('active-mod');
+            }
+            document.getElementById('main-content').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ── GROUP TOGGLE ── */
+        function toggleGroup(name) {
+            const group = document.getElementById('group-' + name);
+            if (group) group.classList.toggle('open');
+        }
+
+        /* ── BILLING CART ── */
+        const sampleMeds = {
+            'amoxylin': { name: 'Amoxylin 500mg', price: 10, tax: 2 },
+            'azithromycin': { name: 'Azithromycin 500mg', price: 85, tax: 12 },
+            'cetirizine': { name: 'Cetirizine 10mg', price: 12, tax: 5 },
+            'colpal': { name: 'Colpal 250mg Syrup', price: 150, tax: 2 },
+            'metformin': { name: 'Metformin 500mg', price: 35, tax: 5 },
+            'omeprazole': { name: 'Omeprazole 20mg', price: 40, tax: 5 },
+            'paracetamol': { name: 'Paracetamol 500mg', price: 5, tax: 12 },
+        };
+        let cart = [];
+        function addToCart() {
+            const sv = document.getElementById('med-search').value.trim().toLowerCase();
+            const qty = parseInt(document.getElementById('med-qty').value) || 1;
+            let med = null;
+            for (const k of Object.keys(sampleMeds)) { if (sampleMeds[k].name.toLowerCase().includes(sv) || k.includes(sv)) { med = { ...sampleMeds[k] }; break; } }
+            if (!med && sv) med = { name: sv.charAt(0).toUpperCase() + sv.slice(1), price: 0, tax: 0 };
+            if (!med) { alert('Please enter a medicine name.'); return; }
+            const ex = cart.find(i => i.name === med.name);
+            if (ex) { ex.qty += qty; } else { cart.push({ ...med, qty }); }
+            document.getElementById('med-search').value = '';
+            document.getElementById('med-qty').value = 1;
+            renderCart();
+        }
+        function removeFromCart(idx) { cart.splice(idx, 1); renderCart(); }
+        function renderCart() {
+            const tbody = document.getElementById('cart-tbody');
+            let sub = 0, tax = 0;
+            if (!cart.length) {
+                tbody.innerHTML = '<tr><td colspan="6"><div class="cart-empty"><svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.1 17 7.22 17H19v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H15c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 19.5 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>Cart is empty</div></td></tr>';
+            } else {
+                tbody.innerHTML = cart.map((item, idx) => {
+                    const lt = item.price * item.qty, lx = lt * item.tax / 100;
+                    sub += lt; tax += lx;
+                    return `<tr><td style="font-weight:600;">${item.name}</td><td>₹${item.price.toFixed(2)}</td><td>${item.qty}</td><td>${item.tax}%</td><td style="font-weight:700;">₹${(lt + lx).toFixed(2)}</td><td><button class="remove-btn" onclick="removeFromCart(${idx})"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button></td></tr>`;
+                }).join('');
+            }
+            document.getElementById('bill-subtotal').textContent = '₹' + sub.toFixed(2);
+            document.getElementById('bill-tax').textContent = '₹' + tax.toFixed(2);
+            document.getElementById('bill-net').textContent = '₹' + (sub + tax).toFixed(2);
+        }
+        document.getElementById('generate-bill-btn').addEventListener('click', function () {
+            if (!cart.length) { alert('Please add at least one item.'); return; }
+            alert('✅ Bill generated!\n\nNet Amount: ' + document.getElementById('bill-net').textContent + '\nBill No: #PH-' + (2024 + Math.floor(Math.random() * 10)));
+            cart = []; renderCart();
+        });
+        document.getElementById('med-search').addEventListener('keydown', e => { if (e.key === 'Enter') addToCart(); });
+
+        /* ── INVENTORY SEARCH ── */
+        document.getElementById('inv-search').addEventListener('input', function () {
+            const q = this.value.toLowerCase();
+            document.querySelectorAll('#inv-tbody tr').forEach(row => { row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+        });
+
+        /* ── RX SEARCH ── */
+        document.getElementById('rx-search').addEventListener('input', function () {
+            const q = this.value.toLowerCase();
+            document.querySelectorAll('#rx-list .rx-card').forEach(card => { card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none'; });
+        });
+
+        /* ── REFRESH SPIN ── */
+        function spinRefresh(btn) {
+            const svg = btn.querySelector('svg');
+            if (!svg) return;
+            svg.style.transition = 'transform 0.55s cubic-bezier(.4,2,.5,1)';
+            svg.style.transform = 'rotate(360deg)';
+            setTimeout(() => { svg.style.transform = ''; svg.style.transition = ''; }, 560);
+        }
+        document.getElementById('inv-refresh').addEventListener('click', function () { spinRefresh(this); });
+        document.getElementById('rx-refresh').addEventListener('click', function () { spinRefresh(this); });
+
+        /* ── STORE TAB ── */
+        document.getElementById('tab-store').addEventListener('click', () => setStoreView('pi'));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Display — Medignite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --teal-50: #E1F5EE;
+            --teal-100: #9FE1CB;
+            --teal-200: #5DCAA5;
+            --teal-400: #1D9E75;
+            --teal-600: #0F6E56;
+            --teal-800: #085041;
+            --teal-900: #04342C;
+
+            --slate-50: #F8FAFB;
+            --slate-100: #EEF2F6;
+            --slate-200: #DCE4EE;
+            --slate-300: #CBD5E1;
+            --slate-400: #8FA3B8;
+            --slate-600: #4A6580;
+            --slate-800: #1E2E42;
+            --slate-900: #0D1B2A;
+
+            --accent: #1D9E75;
+            --accent-light: #E1F5EE;
+            --accent-dark: #0F6E56;
+
+            --warm: #F9F6F2;
+            --warm-border: #EBE5DC;
+
+            --text-primary: #0D1B2A;
+            --text-secondary: #4A6580;
+            --text-muted: #8FA3B8;
+
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+
+            --shadow-card: 0 2px 24px rgba(13, 27, 42, 0.07), 0 1px 4px rgba(13, 27, 42, 0.05);
+            --shadow-hero: 0 24px 80px rgba(15,110,86,0.12), 0 8px 32px rgba(13,27,42,0.08);
+            --shadow-btn: 0 10px 28px rgba(29, 158, 117, 0.28);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--warm);
+            color: var(--text-primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar {
+            width: 260px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--warm-border);
+            z-index: 100;
+        }
+
+        .logo-area {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(29, 158, 117, 0.2);
+        }
+
+        .logo-icon svg { width: 16px; height: 16px; fill: white; }
+
+        .logo-text { display: flex; flex-direction: column; }
+        .brand-miracle { font-family: var(--font-display); font-size: 24px; color: var(--text-primary); line-height: 1; letter-spacing: -0.3px; }
+        .brand-sub { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; font-weight: 600; }
+
+        .sidebar-nav { padding: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius-sm); color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: all 0.2s; font-size: 14px;}
+        .nav-item:hover { background: var(--slate-50); color: var(--text-primary); }
+        .nav-item.active { background: var(--accent-light); color: var(--accent-dark); font-weight: 600;}
+        .nav-item i { width: 20px; font-size: 18px; text-align: center; }
+
+        /* ─── MAIN CONTENT ─── */
+        .content-area { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-y: auto; scroll-behavior: smooth; }
+        
+        .topbar {
+            height: 72px;
+            background: rgba(249, 246, 242, 0.75);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--warm-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .topbar-search {
+            display: flex; align-items: center; gap: 10px;
+            background: white; border: 1.5px solid var(--slate-200); border-radius: 10px;
+            padding: 8px 16px; width: 300px; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .topbar-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1); }
+        .topbar-search input { border: none; outline: none; background: transparent; width: 100%; font-family: var(--font-body); font-size: 13px; }
+        .topbar-search i { color: var(--text-muted); font-size: 14px; }
+
+        .topbar-actions { display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .branch-dropdown {
+            display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-primary);
+            cursor: pointer; padding: 6px 12px; border-radius: 8px; transition: background 0.2s;
+        }
+        .branch-dropdown:hover { background: rgba(13, 27, 42, 0.05); }
+
+        .btn-icon {
+            width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary); background: transparent; border: none; cursor: pointer; transition: 0.2s;
+        }
+        .btn-icon:hover { background: white; color: var(--text-primary); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+        .main-content { padding: 40px; max-width: 1300px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; flex: 1; }
+
+        /* ─── TOKEN HEADER ─── */
+        .token-header-row {
+            display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;
+        }
+
+        .token-title-area { display: flex; align-items: center; gap: 16px; }
+        .token-icon-block {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: var(--teal-50); border: 2px solid var(--teal-100);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--teal-600); font-size: 24px; font-weight: 600;
+        }
+        
+        .token-title h1 { font-family: var(--font-display); font-size: 32px; color: var(--text-primary); margin-bottom: 2px; letter-spacing: -0.5px; }
+        .token-title h1 em { color: var(--accent); font-style: italic; }
+        .token-title p { color: var(--text-secondary); font-size: 14px; font-weight: 400; }
+
+        .token-actions { display: flex; align-items: center; gap: 12px; }
+        
+        .action-select {
+            appearance: none; padding: 10px 36px 10px 16px;
+            background-color: white;
+            background-image: url('data:image/svg+xml;utf8,<svg fill=%238FA3B8 viewBox=0 0 24 24 xmlns=http://www.w3.org/2000/svg><path d=M7 10l5 5 5-5z/></svg>');
+            background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+            border: 1.5px solid var(--slate-200); border-radius: var(--radius-sm);
+            font-size: 14px; font-family: var(--font-body); font-weight: 500; color: var(--text-primary);
+            cursor: pointer; box-shadow: 0 2px 4px rgba(13,27,42,0.02);
+            transition: all 0.2s;
+        }
+        .action-select:hover { border-color: var(--slate-300); }
+        .action-select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1); outline: none; }
+
+        .btn-refresh {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: white; border: 1.5px solid var(--slate-200);
+            padding: 10px 16px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500;
+            color: var(--text-primary); cursor: pointer; transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(13,27,42,0.02);
+        }
+        .btn-refresh:hover { background: var(--slate-50); border-color: var(--slate-300); transform: translateY(-1px); box-shadow: 0 4px 8px rgba(13,27,42,0.04); }
+        .btn-refresh:active { transform: translateY(0); }
+
+        /* ─── EMPTY STATE ─── */
+        .empty-state-card {
+            flex: 1; min-height: 400px;
+            background: linear-gradient(180deg, white 0%, rgba(255,255,255,0.4) 100%);
+            border: 1.5px dashed var(--slate-200); border-radius: var(--radius-lg);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 40px; position: relative; overflow: hidden;
+            box-shadow: inset 0 2px 24px rgba(13, 27, 42, 0.02);
+        }
+
+        /* Ambient Glow Behind Empty State */
+        .empty-state-card::before {
+            content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 400px; height: 400px; background: radial-gradient(circle, var(--teal-50) 0%, transparent 70%);
+            opacity: 0.5; z-index: 0; pointer-events: none;
+        }
+
+        .empty-icon {
+            font-size: 80px; color: var(--slate-200); margin-bottom: 24px;
+            position: relative; z-index: 1; line-height: 1; font-weight: 300; font-family: var(--font-display);
+        }
+        
+        .empty-state-card h2 {
+            font-family: var(--font-display); font-size: 32px; color: var(--slate-800);
+            margin-bottom: 8px; position: relative; z-index: 1; letter-spacing: -0.5px;
+        }
+        
+        .empty-state-card p {
+            font-size: 16px; color: var(--text-secondary); max-width: 400px;
+            position: relative; z-index: 1; line-height: 1.5; font-weight: 400;
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="#" class="logo-area">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+            </div>
+            <div class="logo-text">
+                <span class="brand-miracle">Medignite</span>
+                <span class="brand-sub">Healthcare OS</span>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="#" class="nav-item"><i class="far fa-calendar-alt"></i> Appointments</a>
+            <a href="#" class="nav-item"><i class="fas fa-file-invoice-dollar"></i> Invoices</a>
+            <a href="#" class="nav-item"><i class="fas fa-stethoscope"></i> Consultation</a>
+            <a href="#" class="nav-item"><i class="fas fa-exclamation-triangle"></i> Emergency</a>
+            <a href="#" class="nav-item"><i class="fas fa-pills"></i> Pharmacy</a>
+            <a href="#" class="nav-item"><i class="fas fa-microscope"></i> Lab</a>
+            <a href="#" class="nav-item"><i class="fas fa-user-md"></i> Doctors & Schedules</a>
+            <a href="#" class="nav-item"><i class="fas fa-users"></i> Patients</a>
+            <a href="#" class="nav-item"><i class="fas fa-bell"></i> Notifications</a>
+            <a href="#" class="nav-item"><i class="fas fa-question-circle"></i> Help Center</a>
+            <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            <div style="margin-top: auto;">
+                <a href="../staff/staff.html" class="nav-item"><i class="fas fa-user-tie"></i> Staff Management</a>
+                <a href="../voices/voice.html" class="nav-item"><i class="fas fa-microphone"></i> Voice AI Settings</a>
+                <a href="#" class="nav-item active"><i class="fas fa-hashtag"></i> Token Display</a>
+            </div>
+        </nav>
+    </aside>
+
+    <div class="content-area">
+        <header class="topbar">
+            <div class="topbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search tokens or patients...">
+            </div>
+            
+            <div class="topbar-actions">
+                <div class="branch-dropdown">
+                    <i class="fas fa-hospital" style="color: var(--slate-400);"></i>
+                    Seegehalli/Whitefield Branch
+                    <i class="fas fa-chevron-down" style="font-size: 10px; color: var(--slate-400);"></i>
+                </div>
+                <button class="btn-icon"><i class="far fa-bell"></i></button>
+                <button class="btn-icon" style="background: var(--teal-50); color: var(--teal-800);"><i class="far fa-user"></i></button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            
+            <div class="token-header-row">
+                <div class="token-title-area">
+                    <div class="token-icon-block">#</div>
+                    <div class="token-title">
+                        <h1>Current Appointments & <em>Token Numbers</em></h1>
+                        <p>Live patient queue for today</p>
+                    </div>
+                </div>
+
+                <div class="token-actions">
+                    <select class="action-select">
+                        <option>Check-in Order (FIFO)</option>
+                        <option>Token Number (Ascending)</option>
+                        <option>Urgency Level (Triage)</option>
+                    </select>
+                    <button class="btn-refresh">
+                        <i class="fas fa-sync-alt" style="color: var(--text-muted); font-size: 12px;"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="empty-state-card">
+                <div class="empty-icon">#</div>
+                <h2>No checked-in patients</h2>
+                <p>Patients will appear here once they complete the check-in process at the reception desk.</p>
+            </div>
+
+        </main>
+    </div>
+</body>
+
+</html>

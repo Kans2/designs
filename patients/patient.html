@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients — Medignite Miracle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        :root {
+            --teal-50: #E1F5EE;
+            --teal-100: #9FE1CB;
+            --teal-200: #5DCAA5;
+            --teal-400: #1D9E75;
+            --teal-600: #0F6E56;
+            --teal-800: #085041;
+            --teal-900: #04342C;
+
+            --slate-50: #F8FAFB;
+            --slate-100: #EEF2F6;
+            --slate-200: #DCE4EE;
+            --slate-300: #CBD5E1;
+            --slate-400: #8FA3B8;
+            --slate-600: #4A6580;
+            --slate-800: #1E2E42;
+            --slate-900: #0D1B2A;
+
+            --accent: #1D9E75;
+            --accent-light: #E1F5EE;
+            --accent-dark: #0F6E56;
+            --primary-orange: #C05621;
+
+            --warm: #F9F6F2;
+            --warm-border: #EBE5DC;
+
+            --text-primary: #020617;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --shadow-card: 0 2px 24px rgba(13, 27, 42, 0.07), 0 1px 4px rgba(13, 27, 42, 0.05);
+            --shadow-hero: 0 24px 80px rgba(15,110,86,0.12), 0 8px 32px rgba(13,27,42,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--warm);
+            color: var(--text-primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar {
+            width: 260px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--warm-border);
+            z-index: 100;
+            position: relative;
+        }
+
+        .logo-area {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .logo-text { 
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .brand-miracle {
+            font-family: var(--font-display);
+            font-size: 26px;
+            color: #C05621; /* Orange/Brown tone from logo */
+            line-height: 1;
+            font-weight: bold;
+        }
+        
+        .brand-sub {
+            font-size: 9px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+            font-weight: 600;
+        }
+
+        .sidebar-nav {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--slate-600);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background: var(--slate-50);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--accent-light);
+            color: var(--accent-dark);
+        }
+
+        .nav-item i { width: 20px; font-size: 18px; text-align: center; }
+
+        /* ─── MAIN CONTENT ─── */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            background: var(--warm);
+        }
+
+        .topbar {
+            height: 72px;
+            background: rgba(249, 246, 242, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--warm-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            z-index: 90;
+        }
+
+        .topbar-search {
+            position: relative;
+            width: 320px;
+        }
+
+        .topbar-search input {
+            width: 100%;
+            background: white;
+            border: 1px solid var(--warm-border);
+            padding: 10px 16px 10px 40px;
+            border-radius: 100px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .topbar-search input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1);
+        }
+
+        .topbar-search i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--slate-400);
+            pointer-events: none;
+        }
+
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .page-title h1 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .page-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* ─── BUTTONS ─── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(29,158,117,0.2); }
+
+        .btn-outline { background: white; border-color: var(--warm-border); color: var(--slate-600); }
+        .btn-outline:hover { background: var(--slate-50); border-color: var(--slate-300); }
+
+        .btn-icon { width: 40px; height: 40px; padding: 0; justify-content: center; border-radius: 10px; }
+
+        /* ─── TABLE ─── */
+        .card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            border: 1px solid var(--warm-border);
+            overflow: hidden;
+        }
+
+        .table-container { 
+            overflow-x: auto; 
+            scrollbar-width: thin; /* Show thin scrollbar for accessibility if needed, or keep hidden but ensure focus */
+            -ms-overflow-style: none;
+        }
+        
+        .table-container::-webkit-scrollbar {
+            height: 4px; /* Thin horizontal scrollbar */
+        }
+        
+        .table-container::-webkit-scrollbar-thumb {
+            background: var(--slate-200);
+            border-radius: 10px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 13px; /* Slightly smaller font */
+        }
+
+        .data-table th {
+            padding: 14px 12px; /* Tighter padding */
+            background: var(--slate-50);
+            color: var(--slate-600);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--slate-100);
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 12px 12px; /* Tighter padding */
+            border-bottom: 1px solid var(--slate-50);
+            vertical-align: middle;
+            color: var(--text-secondary);
+        }
+
+        .data-table tr:hover { background: #fafafa; }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .id-badge {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--teal-50);
+            color: var(--teal-800);
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 32px; height: 32px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 8px;
+            color: var(--slate-400);
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+        }
+
+        .action-btn:hover { color: var(--accent); background: var(--accent-light); }
+        .action-btn.delete:hover { color: #e53e3e; background: #fff5f5; }
+
+        /* ─── MODALS ─── */
+        .modal-backdrop {
+            position: fixed; inset: 0;
+            background: rgba(13, 27, 42, 0.4);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal-backdrop.active { display: flex; opacity: 1; }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s;
+            border: 1px solid var(--warm-border);
+            box-shadow: var(--shadow-hero);
+        }
+
+        .modal-backdrop.active .modal-content { transform: translateY(0); }
+
+        .modal-header {
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--slate-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .modal-title h2 { font-family: var(--font-display); font-size: 26px; color: var(--text-primary); }
+        .modal-title p { color: var(--text-muted); font-size: 13px; margin-top: 4px; }
+
+        .close-modal {
+            background: none; border: none; cursor: pointer; color: var(--slate-400); font-size: 20px;
+        }
+
+        .modal-body { padding: 32px; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-full { grid-column: span 2; }
+
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+        
+        .form-input {
+            width: 100%;
+            padding: 11px 16px;
+            border: 1.5px solid var(--slate-200);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1); }
+
+        .modal-footer {
+            padding: 20px 32px;
+            border-top: 1px solid var(--slate-100);
+            display: flex; justify-content: flex-end; gap: 12px;
+            background: var(--slate-50);
+        }
+
+        /* ─── REPORTS MODAL ─── */
+        .reports-modal { max-width: 800px; }
+        
+        .info-strip {
+            background: #10B981; /* Primary Green */
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+        
+        .info-strip table { width: 100%; border-collapse: collapse; }
+        .info-strip th { text-align: left; padding: 10px 15px; font-size: 12px; font-weight: 600; opacity: 0.9; }
+        .info-strip td { padding: 12px 15px; font-weight: 500; font-size: 14px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+        .table-sub-header {
+            background: #0D9488; /* Teal Header */
+            color: white;
+            padding: 8px 15px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 6px 6px 0 0;
+            display: grid;
+            grid-template-columns: 60px 1fr 120px 100px 80px 80px;
+            gap: 10px;
+        }
+
+        .report-row {
+            padding: 12px 15px;
+            border: 1px solid var(--slate-100);
+            border-top: none;
+            display: grid;
+            grid-template-columns: 60px 1fr 120px 100px 80px 80px;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .empty-reports {
+            padding: 40px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            border: 1px dashed var(--warm-border);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .upload-section {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid #10B981;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .btn-upload {
+            background: #2563EB;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="#" class="logo-area">
+            <div class="logo-text">
+                <span class="brand-miracle">miracle</span>
+                <span class="brand-sub">Women & Children's hospital</span>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item"><i class="fas fa-th-large"></i> Dashboard & Analytics</a>
+            <a href="#" class="nav-item"><i class="far fa-calendar-alt"></i> Appointments</a>
+            <a href="#" class="nav-item"><i class="fas fa-file-invoice-dollar"></i> Invoices</a>
+            <a href="#" class="nav-item"><i class="fas fa-stethoscope"></i> Consultation</a>
+            <a href="#" class="nav-item"><i class="fas fa-exclamation-triangle"></i> Emergency</a>
+            <a href="#" class="nav-item"><i class="fas fa-pills"></i> Pharmacy</a>
+            <a href="#" class="nav-item"><i class="fas fa-microscope"></i> Lab</a>
+            <a href="#" class="nav-item"><i class="fas fa-user-md"></i> Doctors & Schedules</a>
+            <a href="#" class="nav-item active"><i class="fas fa-users"></i> Patients</a>
+            <a href="#" class="nav-item"><i class="fas fa-bell"></i> Notifications & Communi...</a>
+            <a href="#" class="nav-item"><i class="fas fa-question-circle"></i> Support/Help</a>
+            <div style="margin-top: auto;">
+                <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Content Area -->
+    <div class="content-area">
+        <header class="topbar">
+            <div class="topbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search by name, email or phone...">
+            </div>
+            <div class="page-actions" style="margin-left: auto; gap: 16px;">
+                <button class="btn btn-icon btn-outline"><i class="fas fa-redo-alt"></i></button>
+                <button class="btn btn-icon btn-primary" onclick="openAddPatient()"><i class="fas fa-plus"></i></button>
+                <div style="display: flex; align-items: center; gap: 12px; margin-left: 12px; border-left: 1px solid var(--warm-border); padding-left: 20px;">
+                    <div style="text-align: right;">
+                        <p style="font-size: 13px; font-weight: 600;">Main Branch</p>
+                        <p style="font-size: 11px; color: var(--text-muted);">Seegehalli/Whitefield</p>
+                    </div>
+                    <div class="avatar" style="width: 40px; height: 40px; border-radius: 50%; background: #EEF2F6; color: #4A6580;">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Patients</h1>
+                </div>
+                <div class="page-actions">
+                    <button class="btn btn-outline"><i class="fas fa-filter"></i> Filters</button>
+                    <button class="btn btn-primary" onclick="openAddPatient()"><i class="fas fa-user-plus"></i> Add New Patient</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID <i class="fas fa-sort"></i></th>
+                                <th>Name <i class="fas fa-sort"></i></th>
+                                <th>Email <i class="fas fa-sort"></i></th>
+                                <th>Phone <i class="fas fa-sort"></i></th>
+                                <th>Age <i class="fas fa-sort"></i></th>
+                                <th>Gender <i class="fas fa-sort"></i></th>
+                                <th>DOB <i class="fas fa-sort"></i></th>
+                                <th>Primary <i class="fas fa-sort"></i></th>
+                                <th>Details <i class="fas fa-sort"></i></th>
+                                <th>Reports <i class="fas fa-sort"></i></th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Patient 4 -->
+                            <tr>
+                                <td class="id-badge">4</td>
+                                <td>
+                                    <div class="patient-info">
+                                        <div class="avatar">G</div>
+                                        <span>Gokul</span>
+                                    </div>
+                                </td>
+                                <td>-</td>
+                                <td>919080081094</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="status-badge">Primary</span></td>
+                                <td><button class="action-btn"><i class="fas fa-file-alt"></i></button></td>
+                                <td><button class="action-btn" onclick="openReports('Gokul')"><i class="fas fa-file-medical-alt"></i></button></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn" onclick="openEditPatient(4, 'Gokul', '', '919080081094')"><i class="fas fa-edit"></i></button>
+                                        <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Patient 7 -->
+                            <tr>
+                                <td class="id-badge">7</td>
+                                <td>
+                                    <div class="patient-info">
+                                        <div class="avatar" style="background:#E1F5EE; color:#0D9488;">P</div>
+                                        <span>Preethi</span>
+                                    </div>
+                                </td>
+                                <td>-</td>
+                                <td>919876543210</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="status-badge">Primary</span></td>
+                                <td><button class="action-btn"><i class="fas fa-file-alt"></i></button></td>
+                                <td><button class="action-btn" onclick="openReports('Preethi')"><i class="fas fa-file-medical-alt"></i></button></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Patient 8 -->
+                            <tr>
+                                <td class="id-badge">8</td>
+                                <td>
+                                    <div class="patient-info">
+                                        <div class="avatar" style="background:#FEF3C7; color:#D97706;">S</div>
+                                        <span>Srinaa</span>
+                                    </div>
+                                </td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="status-badge">Primary</span></td>
+                                <td><button class="action-btn"><i class="fas fa-file-alt"></i></button></td>
+                                <td><button class="action-btn" onclick="openReports('Srinaa')"><i class="fas fa-file-medical-alt"></i></button></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Patient 9 -->
+                            <tr>
+                                <td class="id-badge">9</td>
+                                <td>
+                                    <div class="patient-info">
+                                        <div class="avatar" style="background:#DBEAFE; color:#2563EB;">S</div>
+                                        <span>Srinaa</span>
+                                    </div>
+                                </td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="status-badge">Primary</span></td>
+                                <td><button class="action-btn"><i class="fas fa-file-alt"></i></button></td>
+                                <td><button class="action-btn" onclick="openReports('Srinaa')"><i class="fas fa-file-medical-alt"></i></button></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- Patient 10 -->
+                            <tr>
+                                <td class="id-badge">10</td>
+                                <td>
+                                    <div class="patient-info">
+                                        <div class="avatar" style="background:#FCE7F3; color:#DB2777;">R</div>
+                                        <span>Rithisha</span>
+                                    </div>
+                                </td>
+                                <td>-</td>
+                                <td>919361312898</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td><span class="status-badge">Primary</span></td>
+                                <td><button class="action-btn"><i class="fas fa-file-alt"></i></button></td>
+                                <td><button class="action-btn" onclick="openReports('Rithisha')"><i class="fas fa-file-medical-alt"></i></button></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <button class="action-btn"><i class="fas fa-edit"></i></button>
+                                        <button class="action-btn delete"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Patient Modal -->
+    <div id="patientModal" class="modal-backdrop">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <h2 id="modalHeadline">Add Patient</h2>
+                    <p id="modalSubheadline">Fill in the details to add a new patient.</p>
+                </div>
+                <button class="close-modal" onclick="closeModal('patientModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="patientForm">
+                    <div class="form-grid">
+                        <div class="form-group form-full">
+                            <label>Name</label>
+                            <input type="text" id="p_name" class="form-input" placeholder="Enter patient name">
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Email</label>
+                            <input type="email" id="p_email" class="form-input" placeholder="Enter email address">
+                        </div>
+                        <div class="form-group form-full">
+                            <label>Phone</label>
+                            <input type="tel" id="p_phone" class="form-input" placeholder="Enter phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Age (Years)</label>
+                            <input type="number" id="p_age_y" class="form-input" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Age (Months)</label>
+                            <input type="number" id="p_age_m" class="form-input" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label>DOB</label>
+                            <input type="date" id="p_dob" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select id="p_gender" class="form-input">
+                                <option value="">Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group form-full">
+                            <button type="button" class="btn btn-primary" style="width: auto; background: var(--teal-200); color: white; border-radius: 8px;">
+                                <i class="fas fa-plus"></i> Add Detail
+                            </button>
+                        </div>
+                        <div class="form-group form-full">
+                            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                <input type="checkbox" id="p_primary"> Is Primary Contact?
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('patientModal')">Cancel</button>
+                <button class="btn btn-primary" id="saveBtn">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scanned Reports Modal -->
+    <div id="reportsModal" class="modal-backdrop">
+        <div class="modal-content reports-modal">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <h2>Scanned Reports</h2>
+                    <p id="reportsSub">Manage reports for <span id="targetPatient">Srinaa</span></p>
+                </div>
+                <button class="close-modal" onclick="closeModal('reportsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="info-strip">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>S.No.</th>
+                                <th>Patient Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Mobile No.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td id="info_name">Srinaa</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td id="info_phone">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-sub-header">
+                    <span>S.No.</span>
+                    <span>Details</span>
+                    <span>Date</span>
+                    <span>Download</span>
+                    <span>View</span>
+                    <span>Delete</span>
+                </div>
+                
+                <div class="upload-section">
+                    <span style="width: 40px; text-align: center; color: var(--accent); font-weight: bold; font-size: 18px;">+</span>
+                    <input type="text" class="form-input" style="border: none; flex: 1;" placeholder="Enter document details here...">
+                    <span style="color: var(--text-muted); font-size: 13px; margin: 0 10px;">4/20/2026</span>
+                    <button class="btn-upload"><i class="fas fa-cloud-upload-alt"></i> Choose & Upload</button>
+                </div>
+
+                <div class="empty-reports">
+                    No reports found.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openAddPatient() {
+            document.getElementById('modalHeadline').innerText = "Add Patient";
+            document.getElementById('modalSubheadline').innerText = "Fill in the details to add a new patient.";
+            document.getElementById('saveBtn').innerText = "Add";
+            document.getElementById('patientForm').reset();
+            document.getElementById('patientModal').classList.add('active');
+        }
+
+        function openEditPatient(id, name, email, phone) {
+            document.getElementById('modalHeadline').innerText = "Edit Patient";
+            document.getElementById('modalSubheadline').innerText = "Update the details of the patient.";
+            document.getElementById('saveBtn').innerText = "Update";
+            
+            document.getElementById('p_name').value = name;
+            document.getElementById('p_email').value = email;
+            document.getElementById('p_phone').value = phone;
+            
+            document.getElementById('patientModal').classList.add('active');
+        }
+
+        function openReports(name) {
+            document.getElementById('targetPatient').innerText = name;
+            document.getElementById('info_name').innerText = name;
+            document.getElementById('reportsModal').classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        // Close on escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal('patientModal');
+                closeModal('reportsModal');
+            }
+        });
+    </script>
+</body>
+
+</html>

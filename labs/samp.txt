@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Management — Miracle W&amp;C Hospital</title>
+  <meta name="description" content="Laboratory management dashboard for Miracle Women & Children's Hospital, Seegehalli/Whitefield Branch." />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── TOKENS ── */
+    :root {
+      /* Lab Teal/Cyan Palette */
+      --lab-50:  #F0FDFA;
+      --lab-100: #CCFBF1;
+      --lab-200: #99F6E4;
+      --lab-300: #5EEAD4;
+      --lab-400: #14B8A6;
+      --lab-500: #0D9488;
+      --lab-600: #0F766E;
+      --lab-700: #115E59;
+      --lab-800: #134E4A;
+      --lab-900: #042F2E;
+
+      /* Accent: Indigo */
+      --ind-400: #6366F1;
+      --ind-50:  #EEF2FF;
+
+      /* Green */
+      --g-400: #16A34A;
+      --g-50:  #F0FDF4;
+
+      /* Warning amber */
+      --amb-400: #D97706;
+      --amb-50:  #FFFBEB;
+
+      /* Critical orange-red */
+      --crit-400: #EA580C;
+      --crit-50:  #FFF7ED;
+
+      /* Red */
+      --er-400: #E53E3E;
+      --er-50:  #FFF1F1;
+      --er-500: #C53030;
+
+      /* Blue */
+      --bl-400: #2563EB;
+      --bl-50:  #EFF6FF;
+
+      /* Purple */
+      --pu-400: #7C3AED;
+      --pu-50:  #F5F3FF;
+
+      /* Neutral / slate */
+      --slate-50:  #F8FAFB;
+      --slate-100: #EEF2F6;
+      --slate-200: #DCE4EE;
+      --slate-300: #B8CCDC;
+      --slate-400: #8FA3B8;
+      --slate-600: #4A6580;
+      --slate-700: #2E4560;
+      --slate-800: #1E2E42;
+      --slate-900: #0D1B2A;
+
+      --warm:        #F8F9FB;
+      --warm-border: #E4E9F0;
+
+      --text-primary:   #0D1B2A;
+      --text-secondary: #4A6580;
+      --text-muted:     #8FA3B8;
+
+      --font-display: 'Instrument Serif', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+
+      --sidebar-w: 232px;
+      --topbar-h:  64px;
+
+      --shadow-sm:   0 1px 4px rgba(13,27,42,0.06);
+      --shadow-card: 0 2px 20px rgba(13,27,42,0.08), 0 1px 4px rgba(13,27,42,0.05);
+      --shadow-lab:  0 4px 24px rgba(20,184,166,0.18);
+      --shadow-hover:0 8px 32px rgba(13,27,42,0.13);
+    }
+
+    html, body { height: 100%; font-family: var(--font-body); background: var(--warm); color: var(--text-primary); }
+
+    .shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) 1fr;
+      grid-template-rows: var(--topbar-h) 1fr;
+      min-height: 100vh;
+    }
+
+    /* ═══════════════ SIDEBAR ═══════════════ */
+    .sidebar {
+      grid-row: 1 / 3;
+      background: linear-gradient(180deg, #04201E 0%, #021a18 100%);
+      border-right: 1px solid rgba(20,184,166,0.15);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events:none;
+    }
+
+    .sidebar-logo {
+      display:flex; align-items:center; gap:12px;
+      padding:0 18px; height:var(--topbar-h);
+      border-bottom:1px solid rgba(255,255,255,0.07);
+      text-decoration:none; flex-shrink:0; position:relative;
+    }
+
+    .logo-badge {
+      width:38px; height:38px;
+      background:linear-gradient(135deg,var(--lab-400),var(--lab-700));
+      border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0;
+      box-shadow:0 4px 14px rgba(20,184,166,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+
+    .logo-badge svg { width:22px; height:22px; fill:white; }
+    .logo-meta { display:flex; flex-direction:column; }
+    .logo-name { font-size:14px; font-weight:700; color:#fff; line-height:1.15; letter-spacing:-0.1px; }
+    .logo-sub  { font-size:10px; color:rgba(255,255,255,0.38); margin-top:2px; letter-spacing:0.3px; }
+
+    .sidebar-cta { padding:16px 14px 8px; flex-shrink:0; }
+
+    .btn-new-test {
+      display:flex; align-items:center; justify-content:center; gap:7px;
+      width:100%;
+      background:linear-gradient(135deg,var(--lab-400),var(--lab-700));
+      color:white; font-family:var(--font-body); font-size:13px; font-weight:600;
+      padding:11px 16px; border-radius:var(--radius-sm);
+      border:1px solid rgba(255,255,255,0.15); cursor:pointer;
+      transition:all 0.22s; box-shadow:var(--shadow-lab);
+      letter-spacing:0.1px;
+    }
+
+    .btn-new-test:hover {
+      background:linear-gradient(135deg,var(--lab-300),var(--lab-500));
+      box-shadow:0 6px 24px rgba(20,184,166,0.4);
+      transform:translateY(-1px);
+    }
+
+    .btn-new-test svg { width:15px; height:15px; fill:white; }
+
+    .sidebar-nav { flex:1; padding:6px 10px; overflow-y:auto; }
+    .nav-section-label {
+      font-size:10px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase;
+      color:rgba(255,255,255,0.28); padding:14px 8px 6px;
+    }
+
+    .nav-item {
+      display:flex; align-items:center; gap:10px;
+      padding:9px 10px; border-radius:var(--radius-sm);
+      font-size:13.5px; font-weight:400; color:rgba(255,255,255,0.5);
+      cursor:pointer; transition:all 0.18s; text-decoration:none;
+      border:none; background:none; width:100%; text-align:left;
+    }
+
+    .nav-item svg { width:16px; height:16px; fill:currentColor; flex-shrink:0; }
+    .nav-item:hover { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.88); }
+
+    .nav-item.active {
+      background:linear-gradient(90deg,rgba(20,184,166,0.4),rgba(20,184,166,0.12));
+      color:white; font-weight:600;
+      border-left:3px solid var(--lab-300); padding-left:7px;
+    }
+
+    .nav-item.active svg { fill:var(--lab-300); }
+
+    .nav-badge {
+      margin-left:auto; background:var(--lab-700); color:var(--lab-200);
+      font-size:10px; font-weight:700; padding:2px 7px; border-radius:20px;
+    }
+
+    .sidebar-bottom { padding:10px; border-top:1px solid rgba(255,255,255,0.07); flex-shrink:0; }
+
+    .sidebar-user {
+      display:flex; align-items:center; gap:10px; padding:10px;
+      border-radius:var(--radius-sm); cursor:pointer; transition:background 0.18s;
+    }
+
+    .sidebar-user:hover { background:rgba(255,255,255,0.07); }
+
+    .user-avatar-initials {
+      width:34px; height:34px; border-radius:50%;
+      background:linear-gradient(135deg,var(--lab-400),var(--lab-700));
+      border:2px solid rgba(94,234,212,0.3);
+      display:flex; align-items:center; justify-content:center;
+      font-size:13px; font-weight:700; color:white; flex-shrink:0;
+    }
+
+    .sidebar-user-name { font-size:13px; font-weight:500; color:rgba(255,255,255,0.85); }
+    .sidebar-user-role { font-size:11px; color:rgba(255,255,255,0.38); }
+
+    /* ═══════════════ TOPBAR ═══════════════ */
+    .topbar {
+      background:white; border-bottom:1px solid var(--warm-border);
+      display:flex; align-items:center; padding:0 28px;
+      height:var(--topbar-h); position:sticky; top:0; z-index:10;
+      box-shadow:0 1px 0 var(--warm-border),0 2px 8px rgba(13,27,42,0.04);
+      gap: 12px;
+    }
+
+    .topbar-breadcrumb {
+      display:flex; align-items:center; gap:6px;
+      font-size:13px; color:var(--text-muted); white-space:nowrap;
+    }
+
+    .topbar-breadcrumb a { color:var(--text-muted); text-decoration:none; transition:color 0.15s; }
+    .topbar-breadcrumb a:hover { color:var(--lab-500); }
+    .topbar-breadcrumb span { color:var(--text-primary); font-weight:600; }
+
+    .lab-live-chip {
+      display:flex; align-items:center; gap:7px;
+      background:var(--lab-50); border:1.5px solid rgba(20,184,166,0.25);
+      border-radius:20px; padding:5px 12px; margin-left:10px;
+      font-size:12px; font-weight:700; color:var(--lab-600);
+      letter-spacing:0.3px; white-space:nowrap;
+    }
+
+    .lab-live-dot {
+      width:8px; height:8px; border-radius:50%;
+      background:var(--lab-400);
+      box-shadow:0 0 0 3px rgba(20,184,166,0.25);
+      animation:lab-pulse 1.6s ease infinite;
+    }
+
+    @keyframes lab-pulse {
+      0%,100%{ box-shadow:0 0 0 3px rgba(20,184,166,0.25); }
+      50%    { box-shadow:0 0 0 7px rgba(20,184,166,0.06); }
+    }
+
+    .topbar-search { position:relative; flex:1; max-width:340px; margin-left:8px; }
+    .search-icon {
+      position:absolute; left:11px; top:50%; transform:translateY(-50%);
+      width:14px; height:14px; fill:var(--text-muted); pointer-events:none;
+    }
+
+    .search-input {
+      background:var(--warm); border:1.5px solid var(--warm-border);
+      border-radius:var(--radius-sm); padding:8px 14px 8px 34px;
+      font-family:var(--font-body); font-size:13px; color:var(--text-primary);
+      width:100%; outline:none; transition:all 0.2s;
+    }
+
+    .search-input::placeholder { color:var(--text-muted); }
+    .search-input:focus { border-color:var(--lab-400); box-shadow:0 0 0 3px rgba(20,184,166,0.12); background:white; }
+
+    .topbar-right { display:flex; align-items:center; gap:8px; margin-left:auto; }
+
+    .icon-btn {
+      width:36px; height:36px; border-radius:var(--radius-sm);
+      background:none; border:none; display:flex; align-items:center; justify-content:center;
+      cursor:pointer; color:var(--text-secondary); transition:all 0.18s; position:relative;
+    }
+
+    .icon-btn:hover { background:var(--warm); color:var(--text-primary); }
+    .icon-btn svg { width:19px; height:19px; fill:currentColor; }
+
+    .notif-dot {
+      position:absolute; top:5px; right:5px; width:8px; height:8px;
+      border-radius:50%; background:#EF4444; border:2px solid white;
+    }
+
+    .topbar-divider { width:1px; height:24px; background:var(--warm-border); }
+
+    .branch-chip {
+      display:flex; align-items:center; gap:8px; padding:5px 12px 5px 8px;
+      border-radius:30px; border:1.5px solid var(--warm-border); background:var(--warm);
+      cursor:pointer; transition:all 0.18s; white-space:nowrap;
+    }
+
+    .branch-chip:hover { border-color:var(--lab-400); background:white; box-shadow:0 2px 8px rgba(20,184,166,0.1); }
+    .branch-icon { width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,var(--lab-400),var(--lab-700)); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .branch-icon svg { width:14px; height:14px; fill:white; }
+    .branch-name { font-size:12.5px; font-weight:600; color:var(--text-primary); line-height:1.1; }
+    .branch-sub  { font-size:10.5px; color:var(--text-muted); }
+
+    /* ═══════════════ MAIN ═══════════════ */
+    .main { padding:24px 24px 48px; overflow-y:auto; }
+
+    /* ── VIEWS ── */
+    .view { display:none; animation:fadeUp 0.35s ease both; }
+    .view.active { display:block; }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(14px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      display:flex; align-items:flex-end; justify-content:space-between;
+      margin-bottom:24px; flex-wrap:wrap; gap:14px;
+    }
+
+    .page-title {
+      font-family:var(--font-display); font-size:32px; letter-spacing:-0.6px;
+      color:var(--text-primary); line-height:1; margin-bottom:6px;
+    }
+
+    .page-title em { font-style:italic; color:var(--lab-500); }
+    .page-sub { font-size:13.5px; color:var(--text-muted); font-weight:300; }
+
+    .page-actions { display:flex; align-items:center; gap:10px; }
+
+    /* ── STAT CARDS ── */
+    .stats-row {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px;
+    }
+
+    .stat-card {
+      background:white; border:1.5px solid var(--warm-border);
+      border-radius:var(--radius-lg); padding:20px 22px;
+      box-shadow:var(--shadow-card); transition:all 0.22s;
+      position:relative; overflow:hidden; cursor:default;
+    }
+
+    .stat-card::after {
+      content:''; position:absolute; top:0; left:0; right:0;
+      height:3px; border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .stat-card.teal::after   { background:linear-gradient(90deg,var(--lab-400),var(--lab-300)); }
+    .stat-card.green::after  { background:linear-gradient(90deg,var(--g-400),#4ADE80); }
+    .stat-card.blue::after   { background:linear-gradient(90deg,var(--bl-400),#60A5FA); }
+    .stat-card.amber::after  { background:linear-gradient(90deg,var(--amb-400),#FCD34D); }
+    .stat-card.red::after    { background:linear-gradient(90deg,var(--er-400),#FC8181); }
+    .stat-card.purple::after { background:linear-gradient(90deg,var(--pu-400),#A78BFA); }
+
+    .stat-card:hover { box-shadow:var(--shadow-hover); transform:translateY(-3px); }
+
+    .stat-top { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:14px; }
+
+    .stat-icon {
+      width:46px; height:46px; border-radius:var(--radius-md);
+      display:flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+
+    .stat-icon svg { width:22px; height:22px; }
+    .stat-icon.teal   { background:var(--lab-50); }
+    .stat-icon.teal   svg { fill:var(--lab-500); }
+    .stat-icon.green  { background:var(--g-50); }
+    .stat-icon.green  svg { fill:var(--g-400); }
+    .stat-icon.blue   { background:var(--bl-50); }
+    .stat-icon.blue   svg { fill:var(--bl-400); }
+    .stat-icon.amber  { background:var(--amb-50); }
+    .stat-icon.amber  svg { fill:var(--amb-400); }
+    .stat-icon.red    { background:var(--er-50); }
+    .stat-icon.red    svg { fill:var(--er-400); }
+    .stat-icon.purple { background:var(--pu-50); }
+    .stat-icon.purple svg { fill:var(--pu-400); }
+
+    .stat-badge {
+      font-size:11.5px; font-weight:700; padding:3px 9px;
+      border-radius:20px; white-space:nowrap;
+    }
+
+    .stat-badge.teal   { background:var(--lab-50); color:var(--lab-600); }
+    .stat-badge.green  { background:var(--g-50);   color:var(--g-400); }
+    .stat-badge.blue   { background:var(--bl-50);  color:var(--bl-400); }
+    .stat-badge.amber  { background:var(--amb-50); color:var(--amb-400); }
+    .stat-badge.red    { background:var(--er-50);  color:var(--er-500); }
+
+    .stat-value { font-family:var(--font-display); font-size:40px; color:var(--text-primary); letter-spacing:-1.5px; line-height:1; margin-bottom:4px; }
+    .stat-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin-bottom:4px; }
+    .stat-sub   { font-size:12px; color:var(--text-muted); }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      display:flex; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap;
+    }
+
+    .filter-search { position:relative; flex:1; min-width:220px; max-width:380px; }
+
+    .fi-icon {
+      position:absolute; left:11px; top:50%; transform:translateY(-50%);
+      width:13px; height:13px; fill:var(--text-muted); pointer-events:none;
+    }
+
+    .filter-input {
+      width:100%; background:white; border:1.5px solid var(--warm-border);
+      border-radius:var(--radius-sm); padding:9px 14px 9px 34px;
+      font-family:var(--font-body); font-size:13px; color:var(--text-primary);
+      outline:none; transition:all 0.2s; box-shadow:var(--shadow-sm);
+    }
+
+    .filter-input::placeholder { color:var(--text-muted); }
+    .filter-input:focus { border-color:var(--lab-400); box-shadow:0 0 0 3px rgba(20,184,166,0.12); }
+
+    .btn-filter {
+      display:inline-flex; align-items:center; gap:6px; padding:9px 14px;
+      border-radius:var(--radius-sm); font-family:var(--font-body); font-size:13px;
+      font-weight:500; cursor:pointer; border:1.5px solid var(--warm-border);
+      background:white; color:var(--text-secondary); box-shadow:var(--shadow-sm);
+      transition:all 0.18s; white-space:nowrap;
+    }
+
+    .btn-filter:hover { border-color:var(--lab-400); background:var(--lab-50); color:var(--lab-600); }
+    .btn-filter svg { width:14px; height:14px; fill:currentColor; }
+    .btn-filter.active { border-color:var(--lab-400); background:var(--lab-50); color:var(--lab-600); font-weight:600; }
+
+    .icon-btn-sm {
+      width:36px; height:36px; border-radius:var(--radius-sm);
+      background:white; border:1.5px solid var(--warm-border);
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; color:var(--text-secondary); transition:all 0.18s;
+      box-shadow:var(--shadow-sm);
+    }
+
+    .icon-btn-sm:hover { background:var(--lab-50); border-color:var(--lab-400); color:var(--lab-500); }
+    .icon-btn-sm svg { width:15px; height:15px; fill:currentColor; }
+
+    .btn-lab {
+      display:inline-flex; align-items:center; gap:7px; padding:10px 20px;
+      background:linear-gradient(135deg,var(--lab-400),var(--lab-600));
+      color:white; font-family:var(--font-body); font-size:13px; font-weight:700;
+      border-radius:var(--radius-sm); border:none; cursor:pointer;
+      box-shadow:var(--shadow-lab); transition:all 0.22s; white-space:nowrap;
+      letter-spacing:0.2px;
+    }
+
+    .btn-lab:hover {
+      background:linear-gradient(135deg,var(--lab-300),var(--lab-500));
+      transform:translateY(-1px); box-shadow:0 6px 24px rgba(20,184,166,0.38);
+    }
+
+    .btn-lab svg { width:14px; height:14px; fill:white; }
+
+    /* ── CARD ── */
+    .card {
+      background:white; border:1.5px solid var(--warm-border);
+      border-radius:var(--radius-lg); box-shadow:var(--shadow-card);
+      overflow: visible;
+    }
+
+    .table-scroll-wrap {
+      overflow-x: auto;
+      overflow-y: visible;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .table-scroll-wrap::-webkit-scrollbar { height: 5px; }
+    .table-scroll-wrap::-webkit-scrollbar-track { background: var(--slate-50); }
+    .table-scroll-wrap::-webkit-scrollbar-thumb { background: var(--slate-200); border-radius: 10px; }
+    .table-scroll-wrap::-webkit-scrollbar-thumb:hover { background: var(--slate-300); }
+
+    .card-header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:18px 22px 14px; border-bottom:1px solid var(--warm-border);
+      background:linear-gradient(180deg,white 0%,var(--slate-50) 100%);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      flex-wrap: wrap; gap: 12px;
+    }
+
+    .card-title { font-size:16px; font-weight:700; color:var(--text-primary); letter-spacing:-0.2px; }
+    .card-sub {
+      font-size:12.5px; color:var(--text-muted); margin-top:3px;
+      display:flex; align-items:center; gap:7px;
+    }
+
+    .live-dot {
+      width:7px; height:7px; border-radius:50%; background:var(--lab-400);
+      box-shadow:0 0 0 3px rgba(20,184,166,0.2); animation:lab-pulse 1.6s ease infinite;
+    }
+
+    /* ── TABS ── */
+    .tabs-bar {
+      display:flex; align-items:center; gap:0;
+      border-bottom:1.5px solid var(--warm-border); margin-bottom:0;
+      padding: 0 4px;
+      background: white;
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding:12px 20px; font-size:13.5px; font-weight:500;
+      color:var(--text-secondary); cursor:pointer; border:none;
+      background:none; font-family:var(--font-body);
+      border-bottom:2.5px solid transparent; margin-bottom:-1.5px;
+      transition:all 0.18s; white-space:nowrap;
+      display:flex; align-items:center; gap:7px;
+    }
+
+    .tab .tab-count {
+      background:var(--slate-100); color:var(--text-muted);
+      font-size:11px; font-weight:700; padding:2px 7px; border-radius:20px;
+    }
+
+    .tab:hover { color:var(--text-primary); }
+    .tab.active { color:var(--lab-600); font-weight:700; border-bottom-color:var(--lab-400); }
+    .tab.active .tab-count { background:var(--lab-50); color:var(--lab-600); }
+
+    /* ── LAB TABLE ── */
+    .lab-table { width:100%; border-collapse:collapse; min-width:900px; }
+
+    .lab-table thead tr {
+      border-bottom:1px solid var(--warm-border);
+      background:linear-gradient(180deg,var(--slate-50) 0%,white 100%);
+    }
+
+    .lab-table th {
+      padding:10px 14px; font-size:10.5px; font-weight:700;
+      text-transform:uppercase; letter-spacing:0.7px; color:var(--text-muted);
+      text-align:left; white-space:nowrap;
+    }
+
+    .lab-table th:last-child { text-align:center; }
+
+    .lab-table tbody tr {
+      border-bottom:1px solid var(--warm-border); cursor:pointer; transition:background 0.15s;
+    }
+
+    .lab-table tbody tr:last-child { border-bottom:none; }
+    .lab-table tbody tr:hover { background:linear-gradient(90deg,var(--lab-50),rgba(240,253,250,0.3)); }
+    .lab-table tbody tr.selected { background:linear-gradient(90deg,rgba(204,251,241,0.6),rgba(240,253,250,0.3)); border-left:3px solid var(--lab-400); }
+
+    .lab-table td { padding:12px 14px; font-size:13px; vertical-align:middle; }
+
+    /* Request ID */
+    .req-id { font-weight:700; color:var(--lab-600); font-size:13px; font-family:'DM Sans',monospace; }
+    .req-date { font-size:11.5px; color:var(--text-muted); margin-top:2px; }
+
+    /* Patient cell */
+    .pat-cell { display:flex; align-items:center; gap:9px; }
+    .pat-avatar {
+      width:32px; height:32px; border-radius:50%;
+      background:linear-gradient(135deg,var(--lab-400),var(--lab-700));
+      display:flex; align-items:center; justify-content:center;
+      font-size:12px; font-weight:700; color:white; flex-shrink:0;
+      border:2px solid var(--warm-border); transition:border-color 0.2s;
+    }
+    .lab-table tbody tr:hover .pat-avatar { border-color:var(--lab-300); }
+    .pat-name { font-weight:600; color:var(--text-primary); font-size:13px; }
+    .pat-phone { font-size:11.5px; color:var(--text-muted); margin-top:2px; font-variant-numeric:tabular-nums; }
+
+    /* Location */
+    .location-cell { font-size:12.5px; color:var(--text-secondary); }
+    .location-icon { display:inline-flex; align-items:center; gap:5px; }
+    .location-icon svg { width:12px; height:12px; fill:var(--lab-400); }
+
+    /* Doctor */
+    .doc-cell { display:flex; align-items:center; gap:6px; }
+    .doc-badge {
+      width:26px; height:26px; border-radius:8px;
+      background:var(--ind-50); display:flex; align-items:center; justify-content:center;
+      flex-shrink:0;
+    }
+    .doc-badge svg { width:13px; height:13px; fill:var(--ind-400); }
+    .doc-name { font-size:12.5px; color:var(--text-secondary); font-weight:500; }
+
+    /* Tests badge */
+    .tests-cell { text-align:center; }
+    .tests-badge {
+      display:inline-flex; align-items:center; justify-content:center; flex-direction:column;
+      background:var(--lab-50); border:1.5px solid rgba(20,184,166,0.2);
+      border-radius:var(--radius-sm); padding:4px 10px;
+      min-width:48px; cursor:pointer; transition:all 0.18s;
+    }
+    .tests-badge:hover { background:var(--lab-100); border-color:var(--lab-400); }
+    .tests-badge .tests-num { font-size:14px; font-weight:700; color:var(--lab-600); line-height:1; }
+    .tests-badge .tests-lbl { font-size:9.5px; color:var(--lab-500); font-weight:600; text-transform:uppercase; letter-spacing:0.5px; margin-top:1px; }
+
+    /* Priority badge */
+    .priority-badge {
+      display:inline-flex; align-items:center; gap:4px;
+      padding:4px 10px; border-radius:20px;
+      font-size:10.5px; font-weight:800; white-space:nowrap; letter-spacing:0.4px;
+      text-transform:uppercase;
+    }
+
+    .priority-badge::before { content:''; width:5px; height:5px; border-radius:50%; flex-shrink:0; }
+
+    .pri-urgent   { background:var(--er-50); color:var(--er-500); border:1px solid rgba(229,62,62,0.25); }
+    .pri-urgent::before { background:var(--er-400); animation:blink 0.9s ease infinite; }
+    .pri-high     { background:var(--amb-50); color:var(--amb-400); border:1px solid rgba(217,119,6,0.2); }
+    .pri-high::before { background:var(--amb-400); }
+    .pri-routine  { background:var(--lab-50); color:var(--lab-600); border:1px solid rgba(20,184,166,0.2); }
+    .pri-routine::before { background:var(--lab-400); }
+    .pri-normal   { background:var(--g-50); color:var(--g-400); border:1px solid rgba(22,163,74,0.2); }
+    .pri-normal::before { background:var(--g-400); }
+
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+    /* Status badge */
+    .status-badge {
+      display:inline-flex; align-items:center; gap:4px;
+      padding:4px 10px; border-radius:20px;
+      font-size:10.5px; font-weight:700; white-space:nowrap;
+    }
+
+    .status-badge::before { content:''; width:5px; height:5px; border-radius:50%; flex-shrink:0; }
+
+    .st-pending         { background:var(--amb-50);  color:var(--amb-400);  border:1px solid rgba(217,119,6,0.2); }
+    .st-pending::before { background:var(--amb-400); animation:blink 1.5s infinite; }
+    .st-collected       { background:var(--bl-50);   color:var(--bl-400);   border:1px solid rgba(37,99,235,0.2); }
+    .st-collected::before { background:var(--bl-400); }
+    .st-processing      { background:var(--pu-50);   color:var(--pu-400);   border:1px solid rgba(124,58,237,0.2); }
+    .st-processing::before { background:var(--pu-400); animation:blink 1.2s infinite; }
+    .st-ready           { background:var(--g-50);    color:var(--g-400);    border:1px solid rgba(22,163,74,0.2); }
+    .st-ready::before   { background:var(--g-400); }
+    .st-cancelled       { background:var(--slate-100); color:var(--slate-600); border:1px solid var(--slate-200); }
+    .st-cancelled::before { background:var(--slate-400); }
+
+    /* Action buttons */
+    .actions-cell { display:flex; align-items:center; justify-content:center; gap:5px; }
+
+    .action-btn {
+      width:32px; height:32px; border-radius:var(--radius-sm);
+      border:1.5px solid var(--warm-border); background:white;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; color:var(--text-muted); transition:all 0.15s;
+    }
+
+    .action-btn:hover { border-color:var(--lab-400); background:var(--lab-50); color:var(--lab-500); }
+    .action-btn svg { width:14px; height:14px; fill:currentColor; }
+
+    /* ── PAGINATION ── */
+    .pagination {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:13px 20px; border-top:1px solid var(--warm-border);
+      background:var(--slate-50); border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      flex-wrap:wrap; gap:10px;
+    }
+
+    .rows-label { font-size:12.5px; color:var(--text-muted); display:flex; align-items:center; gap:8px; }
+
+    .rows-select {
+      font-family:var(--font-body); font-size:12.5px; color:var(--text-primary);
+      border:1.5px solid var(--warm-border); border-radius:6px; padding:3px 8px;
+      background:white; outline:none; cursor:pointer;
+    }
+
+    .page-btns { display:flex; gap:4px; }
+
+    .page-btn {
+      width:32px; height:32px; border-radius:var(--radius-sm);
+      border:1.5px solid var(--warm-border); background:white;
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; color:var(--text-secondary); transition:all 0.15s;
+    }
+
+    .page-btn:hover { background:var(--lab-50); border-color:var(--lab-400); color:var(--lab-500); }
+    .page-btn.active-page { background:var(--lab-400); border-color:var(--lab-400); color:white; font-weight:700; }
+    .page-btn:disabled { opacity:0.35; cursor:not-allowed; pointer-events:none; }
+    .page-btn svg { width:14px; height:14px; fill:currentColor; }
+
+    /* ═══════════════ DETAIL VIEW ═══════════════ */
+    .detail-hero {
+      background:linear-gradient(135deg,var(--lab-900) 0%,var(--lab-700) 50%,var(--lab-500) 100%);
+      border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+      padding:28px 30px 24px;
+      position:relative; overflow:hidden;
+    }
+
+    .detail-hero::before {
+      content:'';
+      position:absolute; inset:0;
+      background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Ccircle cx='50' cy='50' r='8'/%3E%3C/g%3E%3C/svg%3E") repeat;
+      pointer-events:none;
+    }
+
+    .detail-hero::after {
+      content:'';
+      position:absolute; right:-10px; top:-10px;
+      width:160px; height:160px;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff' fill-opacity='0.05' d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z'/%3E%3C/svg%3E") no-repeat center/contain;
+      pointer-events:none;
+    }
+
+    .detail-top-row {
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:20px; position:relative;
+    }
+
+    .btn-back {
+      display:flex; align-items:center; gap:6px;
+      background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2);
+      color:white; font-family:var(--font-body); font-size:13px; font-weight:500;
+      padding:7px 14px; border-radius:var(--radius-sm); cursor:pointer; transition:all 0.18s;
+    }
+
+    .btn-back:hover { background:rgba(255,255,255,0.22); }
+    .btn-back svg { width:14px; height:14px; fill:white; }
+
+    .detail-action-bar { display:flex; align-items:center; gap:8px; }
+
+    .btn-action-outline {
+      display:flex; align-items:center; gap:6px;
+      background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25);
+      color:white; font-family:var(--font-body); font-size:12.5px; font-weight:500;
+      padding:8px 14px; border-radius:var(--radius-sm); cursor:pointer; transition:all 0.18s;
+    }
+
+    .btn-action-outline:hover { background:rgba(255,255,255,0.22); }
+    .btn-action-outline svg { width:14px; height:14px; fill:white; }
+
+    .btn-complete {
+      display:flex; align-items:center; gap:7px;
+      background:white; color:var(--lab-700);
+      border:2px solid white; font-family:var(--font-body);
+      font-size:13px; font-weight:800; padding:9px 18px;
+      border-radius:var(--radius-sm); cursor:pointer; transition:all 0.18s;
+      letter-spacing:0.2px;
+    }
+
+    .btn-complete:hover {
+      background:var(--lab-50); border-color:var(--lab-200); color:var(--lab-700);
+      box-shadow:0 4px 14px rgba(255,255,255,0.2);
+    }
+
+    .btn-complete svg { width:15px; height:15px; fill:var(--lab-500); }
+
+    /* Patient info strip */
+    .detail-patient-strip {
+      display:flex; align-items:center; gap:20px; position:relative;
+    }
+
+    .detail-pat-avatar {
+      width:68px; height:68px; border-radius:50%;
+      background:linear-gradient(135deg,rgba(255,255,255,0.25),rgba(255,255,255,0.08));
+      border:3px solid rgba(255,255,255,0.3);
+      box-shadow:0 4px 20px rgba(0,0,0,0.25);
+      display:flex; align-items:center; justify-content:center;
+      font-size:24px; font-weight:700; color:white; flex-shrink:0;
+    }
+
+    .detail-pat-name {
+      font-family:var(--font-display); font-size:28px; color:white;
+      letter-spacing:-0.4px; line-height:1.1; margin-bottom:6px;
+    }
+
+    .detail-pat-meta { font-size:13px; color:rgba(255,255,255,0.62); margin-bottom:8px; }
+    .detail-badges { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+
+    .detail-badge {
+      font-size:11px; font-weight:700; padding:4px 10px; border-radius:20px;
+      letter-spacing:0.3px;
+    }
+
+    .db-priority { background:rgba(229,62,62,0.3); color:#FCA5A5; border:1px solid rgba(252,165,165,0.3); }
+    .db-location { background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.9); border:1px solid rgba(255,255,255,0.2); }
+    .db-status   { background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.9); border:1px solid rgba(255,255,255,0.2); }
+
+    /* ── DETAIL BODY ── */
+    .detail-body {
+      background:white; border:1.5px solid var(--warm-border);
+      border-top:none; border-radius:0 0 var(--radius-lg) var(--radius-lg);
+    }
+
+    .detail-tabs-bar {
+      display:flex; align-items:center; gap:0;
+      background:white; border-bottom:1.5px solid var(--warm-border);
+      border-top:1.5px solid var(--warm-border);
+      padding:0 4px;
+    }
+
+    .detail-tab {
+      padding:12px 20px; font-size:13.5px; font-weight:500;
+      color:var(--text-secondary); cursor:pointer; border:none;
+      background:none; font-family:var(--font-body);
+      border-bottom:2.5px solid transparent; margin-bottom:-1.5px;
+      transition:all 0.18s; white-space:nowrap;
+      display:flex; align-items:center; gap:7px;
+    }
+
+    .detail-tab .tc {
+      background:var(--slate-100); color:var(--text-muted);
+      font-size:11px; font-weight:700; padding:2px 7px; border-radius:20px;
+    }
+
+    .detail-tab:hover { color:var(--text-primary); }
+    .detail-tab.active { color:var(--lab-600); font-weight:700; border-bottom-color:var(--lab-400); }
+    .detail-tab.active .tc { background:var(--lab-50); color:var(--lab-600); }
+
+    .detail-tab-content { display:none; padding:24px; }
+    .detail-tab-content.active { display:block; animation:fadeUp 0.3s ease; }
+
+    /* Tests ordered grid */
+    .tests-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:12px; margin-bottom:20px;
+    }
+
+    .test-item-card {
+      background:white; border:1.5px solid var(--warm-border);
+      border-radius:var(--radius-md); padding:16px 18px;
+      display:flex; flex-direction:column; gap:10px;
+      box-shadow:var(--shadow-sm); transition:all 0.2s;
+    }
+
+    .test-item-card:hover { box-shadow:var(--shadow-hover); border-color:var(--lab-300); transform:translateY(-2px); }
+
+    .test-item-header { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+    .test-item-name { font-size:14px; font-weight:700; color:var(--text-primary); }
+    .test-item-code { font-size:11px; color:var(--text-muted); margin-top:2px; font-family:monospace; }
+
+    .test-item-meta { display:flex; align-items:center; gap:16px; }
+    .test-meta-item { display:flex; flex-direction:column; gap:2px; }
+    .test-meta-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; color:var(--text-muted); }
+    .test-meta-value { font-size:13px; color:var(--text-primary); font-weight:500; }
+
+    .test-result-bar { display:flex; align-items:center; gap:10px; }
+    .result-value { font-family:var(--font-display); font-size:20px; letter-spacing:-0.4px; }
+    .result-value.normal { color:var(--g-400); }
+    .result-value.abnormal { color:var(--er-400); }
+    .result-value.pending { color:var(--text-muted); }
+    .result-range { font-size:11px; color:var(--text-muted); }
+    .result-status-chip {
+      font-size:10px; font-weight:700; padding:2px 8px; border-radius:20px;
+      text-transform:uppercase; letter-spacing:0.5px;
+    }
+    .rsc-normal   { background:var(--g-50); color:var(--g-400); }
+    .rsc-abnormal { background:var(--er-50); color:var(--er-500); }
+    .rsc-pending  { background:var(--slate-100); color:var(--slate-600); }
+
+    /* Section headers */
+    .section-hd {
+      font-size:11px; font-weight:700; text-transform:uppercase;
+      letter-spacing:0.9px; color:var(--text-muted); margin-bottom:12px;
+      display:flex; align-items:center; gap:8px;
+    }
+
+    .section-hd::after { content:''; flex:1; height:1px; background:var(--warm-border); }
+
+    /* Info grid */
+    .info-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:20px; }
+    .info-field { }
+    .info-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--text-muted); margin-bottom:4px; }
+    .info-value { font-size:14px; color:var(--text-primary); font-weight:500; }
+
+    /* Timeline */
+    .timeline { display:flex; flex-direction:column; gap:0; }
+    .timeline-item {
+      display:flex; gap:14px; padding:14px 0;
+      border-bottom:1px solid var(--warm-border);
+      position:relative;
+    }
+    .timeline-item:last-child { border-bottom:none; }
+    .timeline-dot-col { display:flex; flex-direction:column; align-items:center; gap:0; flex-shrink:0; }
+    .tl-dot { width:10px; height:10px; border-radius:50%; margin-top:4px; flex-shrink:0; }
+    .tl-dot.teal   { background:var(--lab-400); box-shadow:0 0 0 3px rgba(20,184,166,0.2); }
+    .tl-dot.green  { background:var(--g-400); box-shadow:0 0 0 3px rgba(22,163,74,0.15); }
+    .tl-dot.amber  { background:var(--amb-400); box-shadow:0 0 0 3px rgba(217,119,6,0.15); }
+    .tl-dot.blue   { background:var(--bl-400); box-shadow:0 0 0 3px rgba(37,99,235,0.15); }
+    .tl-line { width:1px; flex:1; background:var(--warm-border); margin-top:4px; }
+    .timeline-item:last-child .tl-line { display:none; }
+    .tl-time { font-size:11.5px; color:var(--text-muted); white-space:nowrap; font-variant-numeric:tabular-nums; min-width:100px; }
+    .tl-text { font-size:13.5px; color:var(--text-primary); font-weight:500; }
+    .tl-sub  { font-size:12px; color:var(--text-muted); margin-top:2px; }
+
+    /* Empty state */
+    .empty-state {
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:48px 24px; text-align:center;
+    }
+    .empty-icon {
+      width:56px; height:56px; border-radius:var(--radius-md);
+      background:var(--lab-50); display:flex; align-items:center; justify-content:center;
+      margin-bottom:16px;
+    }
+    .empty-icon svg { width:28px; height:28px; fill:var(--lab-400); }
+    .empty-title { font-size:16px; font-weight:700; color:var(--text-primary); margin-bottom:6px; }
+    .empty-sub { font-size:13.5px; color:var(--text-muted); max-width:280px; line-height:1.6; }
+
+    /* ── QUICK STATS mini bar ── */
+    .mini-stats {
+      display:grid; grid-template-columns:repeat(4,1fr);
+      gap:0; border-bottom:1px solid var(--warm-border);
+      background:white;
+    }
+
+    .mini-stat {
+      padding:14px 18px; border-right:1px solid var(--warm-border);
+      transition:background 0.18s; cursor:default;
+    }
+
+    .mini-stat:last-child { border-right:none; }
+    .mini-stat:hover { background:var(--slate-50); }
+    .mini-stat-val { font-family:var(--font-display); font-size:24px; letter-spacing:-0.8px; color:var(--text-primary); line-height:1; }
+    .mini-stat-lbl { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; color:var(--text-muted); margin-top:4px; }
+    .mini-stat-bar { height:3px; border-radius:2px; margin-top:8px; }
+    .msb-teal   { background:linear-gradient(90deg,var(--lab-400),var(--lab-200)); }
+    .msb-amber  { background:linear-gradient(90deg,var(--amb-400),#FCD34D); }
+    .msb-green  { background:linear-gradient(90deg,var(--g-400),#4ADE80); }
+    .msb-blue   { background:linear-gradient(90deg,var(--bl-400),#60A5FA); }
+
+    /* Tooltip */
+    [data-tip] { position:relative; }
+    [data-tip]::after {
+      content: attr(data-tip);
+      position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%);
+      background:var(--slate-800); color:white; font-size:11.5px; font-weight:500;
+      padding:5px 10px; border-radius:6px; white-space:nowrap; pointer-events:none;
+      opacity:0; transition:opacity 0.18s; z-index:100;
+    }
+    [data-tip]:hover::after { opacity:1; }
+
+    /* Scrollbar */
+    .main::-webkit-scrollbar { width:5px; }
+    .main::-webkit-scrollbar-track { background:transparent; }
+    .main::-webkit-scrollbar-thumb { background:var(--slate-200); border-radius:10px; }
+    .main::-webkit-scrollbar-thumb:hover { background:var(--slate-300); }
+
+    /* ── MODAL / OVERLAY ── */
+    .modal-overlay {
+      display:none; position:fixed; inset:0; background:rgba(13,27,42,0.55);
+      backdrop-filter:blur(4px); z-index:200; align-items:center; justify-content:center;
+      animation:fadeIn 0.2s ease;
+    }
+    .modal-overlay.open { display:flex; }
+
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+    .modal {
+      background:white; border-radius:var(--radius-xl);
+      box-shadow:0 24px 80px rgba(13,27,42,0.22);
+      width:100%; max-width:520px; margin:16px;
+      animation:slideUp 0.28s cubic-bezier(0.34,1.56,0.64,1);
+      overflow:hidden;
+    }
+
+    @keyframes slideUp { from{transform:translateY(30px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+
+    .modal-header {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:22px 24px 20px;
+      border-bottom:1px solid var(--warm-border);
+      background:linear-gradient(180deg,white,var(--slate-50));
+    }
+
+    .modal-title { font-size:17px; font-weight:700; color:var(--text-primary); }
+    .modal-sub   { font-size:12.5px; color:var(--text-muted); margin-top:3px; }
+
+    .modal-close {
+      width:32px; height:32px; border-radius:var(--radius-sm);
+      border:none; background:var(--warm); cursor:pointer;
+      display:flex; align-items:center; justify-content:center;
+      color:var(--text-muted); transition:all 0.15s; flex-shrink:0;
+    }
+    .modal-close:hover { background:var(--er-50); color:var(--er-400); }
+    .modal-close svg { width:16px; height:16px; fill:currentColor; }
+
+    .modal-body { padding:24px; }
+
+    .form-group { margin-bottom:16px; }
+    .form-label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; color:var(--text-muted); margin-bottom:6px; display:block; }
+
+    .form-input, .form-select, .form-textarea {
+      width:100%; background:var(--warm); border:1.5px solid var(--warm-border);
+      border-radius:var(--radius-sm); padding:10px 14px;
+      font-family:var(--font-body); font-size:13.5px; color:var(--text-primary);
+      outline:none; transition:all 0.2s;
+    }
+
+    .form-input::placeholder, .form-textarea::placeholder { color:var(--text-muted); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color:var(--lab-400); box-shadow:0 0 0 3px rgba(20,184,166,0.12); background:white;
+    }
+
+    .form-textarea { resize:vertical; min-height:80px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+    .modal-footer {
+      display:flex; align-items:center; justify-content:flex-end; gap:10px;
+      padding:16px 24px; border-top:1px solid var(--warm-border);
+      background:var(--slate-50);
+    }
+
+    .btn-cancel {
+      padding:10px 20px; border-radius:var(--radius-sm);
+      border:1.5px solid var(--warm-border); background:white;
+      font-family:var(--font-body); font-size:13px; font-weight:600;
+      color:var(--text-secondary); cursor:pointer; transition:all 0.18s;
+    }
+    .btn-cancel:hover { background:var(--warm); }
+
+  </style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ═══════════ SIDEBAR ═══════════ -->
+  <aside class="sidebar">
+    <a class="sidebar-logo" href="#">
+      <div class="logo-badge">
+        <!-- Molecule / Lab icon -->
+        <svg viewBox="0 0 24 24"><path d="M7 2v2H5L2 9l3 5h2v2H5l-3 5h20l-3-5h-2v-2h2l3-5-3-5h-2V2H7zm5 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+      </div>
+      <div class="logo-meta">
+        <span class="logo-name">Miracle</span>
+        <span class="logo-sub">Women &amp; Children's Hospital</span>
+      </div>
+    </a>
+
+    <div class="sidebar-cta">
+      <button class="btn-new-test" onclick="openNewTestModal()">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+        New Lab Request
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main Menu</div>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M3 13h1v7c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7h1c.55 0 .99-.44.99-.99L22 12c0-.28-.11-.55-.29-.71L12 2 2.29 11.29c-.18.17-.29.43-.29.71l-.01.01C1.99 12.56 2.44 13 3 13zm7 9V16h4v6h-4z"/></svg>
+        Dashboard &amp; Analytics
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        Appointments
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        Invoices
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        Consultation
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M13 2.05v2.02c3.95.49 7 3.85 7 7.93 0 3.21-1.81 6-4.72 7.72L13 18v5h5l-1.22-1.22C19.91 19.07 22 15.76 22 12c0-5.18-3.95-9.45-9-9.95zM11 2.05C5.95 2.55 2 6.82 2 12c0 3.76 2.09 7.07 5.22 8.78L6 22h5V2.05zM12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5z"/></svg>
+        Emergency
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M18.92 5.01C18.72 4.42 18.16 4 17.5 4h-11c-.66 0-1.21.42-1.42 1.01L3 11v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM8.5 15c-.83 0-1.5-.67-1.5-1.5S7.67 12 8.5 12s1.5.67 1.5 1.5S9.33 15 8.5 15zm7 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 10l1.5-4.5h11L19 10H5z"/></svg>
+        Pharmacy
+      </a>
+      <a class="nav-item active" href="#">
+        <svg viewBox="0 0 24 24"><path d="M7 2v2H5L2 9l3 5h2v2H5l-3 5h20l-3-5h-2v-2h2l3-5-3-5h-2V2H7zm5 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+        Lab
+        <span class="nav-badge">3</span>
+      </a>
+
+      <div class="nav-section-label">Management</div>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        Doctors &amp; Schedules
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        Patients
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        Notifications &amp; Comms
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+        Support / Help
+      </a>
+
+      <div class="nav-section-label">System</div>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        Settings
+      </a>
+      <a class="nav-item" href="#">
+        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        Staff Management
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-user">
+        <div class="user-avatar-initials">G</div>
+        <div>
+          <div class="sidebar-user-name">Dr. Goharsha</div>
+          <div class="sidebar-user-role">Lab Physician</div>
+        </div>
+        <svg style="width:14px;height:14px;fill:rgba(255,255,255,0.3);margin-left:auto;" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════ TOPBAR ═══════════ -->
+  <header class="topbar">
+    <div class="topbar-breadcrumb">
+      <a href="#">Dashboard</a>
+      <svg style="width:14px;height:14px;fill:var(--text-muted);" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      <span>Lab Management</span>
+    </div>
+
+    <div class="lab-live-chip">
+      <span class="lab-live-dot"></span>
+      LAB LIVE
+    </div>
+
+    <div class="topbar-search">
+      <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input id="topbar-search" class="search-input" type="text" placeholder="Search patient, phone, location…" />
+    </div>
+
+    <div class="topbar-right">
+      <div class="branch-chip">
+        <div class="branch-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div>
+          <div class="branch-name">Seegehalli/Whitefield</div>
+          <div class="branch-sub">Branch</div>
+        </div>
+        <svg style="width:13px;height:13px;fill:var(--text-muted);" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+      </div>
+
+      <div class="topbar-divider"></div>
+
+      <button class="icon-btn" data-tip="Notifications" id="notif-btn">
+        <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+        <span class="notif-dot"></span>
+      </button>
+
+      <button class="icon-btn" data-tip="Account" id="account-btn">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════ MAIN CONTENT ═══════════ -->
+  <main class="main">
+
+    <!-- ══════ LIST VIEW ══════ -->
+    <div class="view active" id="list-view">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Lab <em>Management</em></h1>
+          <p class="page-sub">Seegehalli / Whitefield Branch · April 20, 2026</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn-filter" id="export-btn">
+            <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            Export
+          </button>
+          <button class="btn-lab" onclick="openNewTestModal()">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+            New Lab Request
+          </button>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stats-row">
+        <div class="stat-card teal">
+          <div class="stat-top">
+            <div class="stat-icon teal">
+              <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+            </div>
+            <span class="stat-badge teal">Today</span>
+          </div>
+          <div class="stat-value">1</div>
+          <div class="stat-label">Pending Requests</div>
+          <div class="stat-sub">Awaiting sample collection</div>
+        </div>
+
+        <div class="stat-card blue">
+          <div class="stat-top">
+            <div class="stat-icon blue">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            </div>
+            <span class="stat-badge blue">Collected</span>
+          </div>
+          <div class="stat-value">1</div>
+          <div class="stat-label">Samples Collected</div>
+          <div class="stat-sub">Processing in progress</div>
+        </div>
+
+        <div class="stat-card green">
+          <div class="stat-top">
+            <div class="stat-icon green">
+              <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+            </div>
+            <span class="stat-badge green">All</span>
+          </div>
+          <div class="stat-value">0</div>
+          <div class="stat-label">Today's Requests</div>
+          <div class="stat-sub">New requests today</div>
+        </div>
+
+        <div class="stat-card red">
+          <div class="stat-top">
+            <div class="stat-icon red">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            </div>
+            <span class="stat-badge red">Urgent</span>
+          </div>
+          <div class="stat-value">1</div>
+          <div class="stat-label">Urgent Pending</div>
+          <div class="stat-sub">Requires immediate attention</div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="filter-search">
+          <svg class="fi-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+          <input id="filter-search-input" class="filter-input" type="text" placeholder="Search patient, phone, location…" oninput="filterTable()" />
+        </div>
+
+        <select class="btn-filter" id="filter-status" onchange="filterTable()">
+          <option value="">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="collected">Sample Collected</option>
+          <option value="processing">Processing</option>
+          <option value="ready">Results Ready</option>
+        </select>
+
+        <select class="btn-filter" id="filter-priority" onchange="filterTable()">
+          <option value="">All Priority</option>
+          <option value="URGENT">Urgent</option>
+          <option value="HIGH">High</option>
+          <option value="ROUTINE">Routine</option>
+          <option value="NORMAL">Normal</option>
+        </select>
+
+        <button class="icon-btn-sm" data-tip="Refresh" onclick="refreshTable()" id="refresh-btn">
+          <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        </button>
+      </div>
+
+      <!-- Main Table Card -->
+      <div class="card">
+        <!-- Tabs -->
+        <div class="tabs-bar">
+          <button class="tab active" onclick="switchTab(this,'all')" id="tab-all">
+            All Requests <span class="tab-count" id="tc-all">2</span>
+          </button>
+          <button class="tab" onclick="switchTab(this,'pending')" id="tab-pending">
+            Pending <span class="tab-count" id="tc-pending">1</span>
+          </button>
+          <button class="tab" onclick="switchTab(this,'collected')" id="tab-collected">
+            Sample Collected <span class="tab-count" id="tc-collected">1</span>
+          </button>
+          <button class="tab" onclick="switchTab(this,'processing')" id="tab-processing">
+            Processing <span class="tab-count" id="tc-processing">0</span>
+          </button>
+          <button class="tab" onclick="switchTab(this,'ready')" id="tab-ready">
+            Results Ready <span class="tab-count" id="tc-ready">0</span>
+          </button>
+        </div>
+
+        <!-- Card header -->
+        <div class="card-header">
+          <div>
+            <div class="card-title">Lab Requests</div>
+            <div class="card-sub">
+              <span class="live-dot"></span>
+              2 total requests · Updated just now
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="icon-btn-sm" data-tip="Column settings" id="col-settings-btn">
+              <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+            </button>
+            <button class="icon-btn-sm" data-tip="Print" id="print-btn">
+              <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-scroll-wrap">
+          <table class="lab-table" id="lab-table">
+            <thead>
+              <tr>
+                <th style="width:80px;">ID</th>
+                <th style="width:170px;">Patient</th>
+                <th style="width:130px;">Phone</th>
+                <th style="width:140px;">Location</th>
+                <th style="width:120px;">Requested By</th>
+                <th style="width:80px; text-align:center;">Tests</th>
+                <th style="width:100px;">Priority</th>
+                <th style="width:130px;">Status</th>
+                <th style="width:130px;">Created</th>
+                <th style="width:80px; text-align:center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="lab-tbody">
+              <!-- Row 1 - from screenshot -->
+              <tr data-id="2" data-priority="URGENT" data-status="pending" data-patient="mn" onclick="openDetail(2)">
+                <td>
+                  <div class="req-id">#2</div>
+                  <div class="req-date">Apr 18</div>
+                </td>
+                <td>
+                  <div class="pat-cell">
+                    <div class="pat-avatar">M</div>
+                    <div>
+                      <div class="pat-name">Mn</div>
+                      <div class="pat-phone">919686661415</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span style="font-size:12.5px;color:var(--text-secondary);font-variant-numeric:tabular-nums;">919686661415</span></td>
+                <td>
+                  <div class="location-cell">
+                    <span class="location-icon">
+                      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                      Emergency Department
+                    </span>
+                  </div>
+                </td>
+                <td>
+                  <div class="doc-cell">
+                    <div class="doc-badge">
+                      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <span class="doc-name">Dr. Goharsha</span>
+                  </div>
+                </td>
+                <td class="tests-cell">
+                  <div class="tests-badge" onclick="event.stopPropagation(); openDetail(2)">
+                    <span class="tests-num">1</span>
+                    <span class="tests-lbl">tests</span>
+                  </div>
+                </td>
+                <td><span class="priority-badge pri-urgent">URGENT</span></td>
+                <td><span class="status-badge st-pending">pending</span></td>
+                <td>
+                  <span style="font-size:12px;color:var(--text-muted);font-variant-numeric:tabular-nums;">4/18/2026,<br>9:10:16 PM</span>
+                </td>
+                <td>
+                  <div class="actions-cell">
+                    <button class="action-btn" data-tip="View details" onclick="event.stopPropagation(); openDetail(2)">
+                      <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2 - from screenshot -->
+              <tr data-id="1" data-priority="URGENT" data-status="collected" data-patient="saravanan" onclick="openDetail(1)">
+                <td>
+                  <div class="req-id">#1</div>
+                  <div class="req-date">Apr 18</div>
+                </td>
+                <td>
+                  <div class="pat-cell">
+                    <div class="pat-avatar">S</div>
+                    <div>
+                      <div class="pat-name">Saravanan</div>
+                      <div class="pat-phone">919600437108</div>
+                    </div>
+                  </div>
+                </td>
+                <td><span style="font-size:12.5px;color:var(--text-secondary);font-variant-numeric:tabular-nums;">919600437108</span></td>
+                <td>
+                  <div class="location-cell">
+                    <span class="location-icon">
+                      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                      Emergency Department
+                    </span>
+                  </div>
+                </td>
+                <td>
+                  <div class="doc-cell">
+                    <div class="doc-badge">
+                      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <span class="doc-name">Dr. Goharsha</span>
+                  </div>
+                </td>
+                <td class="tests-cell">
+                  <div class="tests-badge" onclick="event.stopPropagation(); openDetail(1)">
+                    <span class="tests-num">1</span>
+                    <span class="tests-lbl">tests</span>
+                  </div>
+                </td>
+                <td><span class="priority-badge pri-urgent">URGENT</span></td>
+                <td><span class="status-badge st-collected">sample collected</span></td>
+                <td>
+                  <span style="font-size:12px;color:var(--text-muted);font-variant-numeric:tabular-nums;">4/18/2026,<br>6:28:59 PM</span>
+                </td>
+                <td>
+                  <div class="actions-cell">
+                    <button class="action-btn" data-tip="View details" onclick="event.stopPropagation(); openDetail(1)">
+                      <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="rows-label">
+            Rows per page:
+            <select class="rows-select" id="rows-select">
+              <option>10</option>
+              <option>25</option>
+              <option>50</option>
+            </select>
+            &nbsp;·&nbsp; Showing <strong>1–2</strong> of <strong id="total-count">2</strong>
+          </div>
+          <div class="page-btns">
+            <button class="page-btn" disabled>
+              <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+            </button>
+            <button class="page-btn active-page">1</button>
+            <button class="page-btn" disabled>
+              <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div><!-- end list-view -->
+
+    <!-- ══════ DETAIL VIEW ══════ -->
+    <div class="view" id="detail-view">
+      <div class="card" style="margin-bottom:24px;">
+
+        <!-- Hero -->
+        <div class="detail-hero">
+          <div class="detail-top-row">
+            <button class="btn-back" onclick="closeDetail()">
+              <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+              Back to Lab Queue
+            </button>
+            <div class="detail-action-bar">
+              <button class="btn-action-outline">
+                <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+                Print Report
+              </button>
+              <button class="btn-action-outline">
+                <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+                Edit Request
+              </button>
+              <button class="btn-complete">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                Mark Complete
+              </button>
+            </div>
+          </div>
+
+          <div class="detail-patient-strip">
+            <div class="detail-pat-avatar" id="detail-pat-avatar">S</div>
+            <div>
+              <div class="detail-pat-name" id="detail-pat-name">Saravanan</div>
+              <div class="detail-pat-meta" id="detail-pat-meta">📞 919600437108 · Emergency Department</div>
+              <div class="detail-badges">
+                <span class="detail-badge db-priority" id="detail-priority">🔴 URGENT</span>
+                <span class="detail-badge db-location" id="detail-location">📍 Emergency Department</span>
+                <span class="detail-badge db-status" id="detail-status">Sample Collected</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail tabs -->
+        <div class="detail-tabs-bar">
+          <button class="detail-tab active" onclick="switchDetailTab(this,'dt-overview')" id="dt-tab-overview">
+            Overview
+          </button>
+          <button class="detail-tab" onclick="switchDetailTab(this,'dt-tests')" id="dt-tab-tests">
+            Tests Ordered <span class="tc" id="dt-tc-tests">1</span>
+          </button>
+          <button class="detail-tab" onclick="switchDetailTab(this,'dt-results')" id="dt-tab-results">
+            Results <span class="tc">0</span>
+          </button>
+          <button class="detail-tab" onclick="switchDetailTab(this,'dt-timeline')" id="dt-tab-timeline">
+            Timeline <span class="tc">3</span>
+          </button>
+        </div>
+
+        <!-- Overview tab -->
+        <div class="detail-tab-content active" id="dt-overview">
+          <div class="section-hd">Request Information</div>
+          <div class="info-grid">
+            <div class="info-field">
+              <div class="info-label">Request ID</div>
+              <div class="info-value" id="d-req-id">#1</div>
+            </div>
+            <div class="info-field">
+              <div class="info-label">Requested By</div>
+              <div class="info-value">Dr. Goharsha</div>
+            </div>
+            <div class="info-field">
+              <div class="info-label">Created At</div>
+              <div class="info-value" id="d-created">4/18/2026, 6:28:59 PM</div>
+            </div>
+            <div class="info-field">
+              <div class="info-label">Location</div>
+              <div class="info-value" id="d-location">Emergency Department</div>
+            </div>
+            <div class="info-field">
+              <div class="info-label">Priority</div>
+              <div class="info-value"><span class="priority-badge pri-urgent" id="d-priority">URGENT</span></div>
+            </div>
+            <div class="info-field">
+              <div class="info-label">Current Status</div>
+              <div class="info-value"><span class="status-badge st-collected" id="d-status">sample collected</span></div>
+            </div>
+          </div>
+
+          <div class="section-hd" style="margin-top:20px;">Patient Information</div>
+          <div class="info-grid">
+            <div class="info-field">
+              <div class="info-label">Patient Name</div>
+              <div class="info-value" id="d-pat-name">Saravanan</div>
+            </div>
+            <div class="info-field">
+              <div class="info-label">Phone Number</div>
+              <div class="info-value" id="d-pat-phone">919600437108</div>
+            </div>
+            <div class="info-field">
+              <div class="info-label">Department</div>
+              <div class="info-value" id="d-pat-dept">Emergency Department</div>
+            </div>
+          </div>
+
+          <div class="section-hd" style="margin-top:20px;">Clinical Notes</div>
+          <div style="background:var(--warm); border:1.5px solid var(--warm-border); border-radius:var(--radius-md); padding:16px 18px; font-size:13.5px; color:var(--text-secondary); line-height:1.7;" id="d-notes">
+            Urgent lab workup requested from Emergency Department. Patient requires immediate processing. Sample to be collected and processed on priority basis.
+          </div>
+        </div>
+
+        <!-- Tests tab -->
+        <div class="detail-tab-content" id="dt-tests">
+          <div class="section-hd">Ordered Tests</div>
+          <div class="tests-grid">
+            <div class="test-item-card">
+              <div class="test-item-header">
+                <div>
+                  <div class="test-item-name">Complete Blood Count (CBC)</div>
+                  <div class="test-item-code">LAB-CBC-001</div>
+                </div>
+                <span class="status-badge st-collected" style="font-size:10px;">collected</span>
+              </div>
+              <div class="test-item-meta">
+                <div class="test-meta-item">
+                  <span class="test-meta-label">Sample Type</span>
+                  <span class="test-meta-value">EDTA Blood</span>
+                </div>
+                <div class="test-meta-item">
+                  <span class="test-meta-label">TAT</span>
+                  <span class="test-meta-value">2–4 hrs</span>
+                </div>
+              </div>
+              <div class="test-result-bar">
+                <span class="result-value pending">—</span>
+                <span class="result-range">Awaiting result</span>
+                <span class="result-status-chip rsc-pending">Pending</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results tab -->
+        <div class="detail-tab-content" id="dt-results">
+          <div class="empty-state">
+            <div class="empty-icon">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+            </div>
+            <div class="empty-title">No Results Yet</div>
+            <div class="empty-sub">Results will appear here once the sample has been processed in the laboratory.</div>
+          </div>
+        </div>
+
+        <!-- Timeline tab -->
+        <div class="detail-tab-content" id="dt-timeline">
+          <div class="section-hd">Request Timeline</div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot-col">
+                <div class="tl-dot teal"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-time">4/18/2026<br>9:10 PM</div>
+              <div>
+                <div class="tl-text">Lab Request Created</div>
+                <div class="tl-sub">Requested by Dr. Goharsha from Emergency Department</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot-col">
+                <div class="tl-dot blue"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-time">4/18/2026<br>9:25 PM</div>
+              <div>
+                <div class="tl-text">Sample Collection Initiated</div>
+                <div class="tl-sub">Lab technician assigned for sample collection</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot-col">
+                <div class="tl-dot green"></div>
+                <div class="tl-line"></div>
+              </div>
+              <div class="tl-time">4/18/2026<br>9:42 PM</div>
+              <div>
+                <div class="tl-text">Sample Collected</div>
+                <div class="tl-sub">EDTA blood sample successfully collected — awaiting processing</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end card -->
+    </div><!-- end detail-view -->
+
+  </main>
+</div>
+
+<!-- ═══════════ NEW LAB REQUEST MODAL ═══════════ -->
+<div class="modal-overlay" id="new-test-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">New Lab Request</div>
+        <div class="modal-sub">Create a new laboratory test request</div>
+      </div>
+      <button class="modal-close" onclick="closeNewTestModal()">
+        <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="form-patient">Patient Name</label>
+          <input id="form-patient" class="form-input" type="text" placeholder="Enter patient name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="form-phone">Phone</label>
+          <input id="form-phone" class="form-input" type="text" placeholder="Phone number" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="form-location">Location / Department</label>
+          <select id="form-location" class="form-select">
+            <option>Emergency Department</option>
+            <option>OPD</option>
+            <option>ICU</option>
+            <option>Ward A</option>
+            <option>Ward B</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="form-priority">Priority</label>
+          <select id="form-priority" class="form-select">
+            <option>URGENT</option>
+            <option>HIGH</option>
+            <option>ROUTINE</option>
+            <option>NORMAL</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="form-doctor">Requested By</label>
+        <input id="form-doctor" class="form-input" type="text" placeholder="Doctor name" value="Dr. Goharsha" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="form-tests">Tests Required</label>
+        <select id="form-tests" class="form-select">
+          <option>Complete Blood Count (CBC)</option>
+          <option>Liver Function Test (LFT)</option>
+          <option>Kidney Function Test (KFT)</option>
+          <option>Blood Glucose (Fasting)</option>
+          <option>Thyroid Profile (TSH)</option>
+          <option>Urine Analysis</option>
+          <option>Lipid Profile</option>
+          <option>HbA1c</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="form-notes">Clinical Notes</label>
+        <textarea id="form-notes" class="form-textarea" placeholder="Any additional clinical notes or instructions…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeNewTestModal()">Cancel</button>
+      <button class="btn-lab" onclick="submitNewRequest()">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+        Create Request
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── DATA ── */
+  const REQUESTS = {
+    1: {
+      id: 1,
+      patientName: 'Saravanan',
+      patientInitial: 'S',
+      phone: '919600437108',
+      location: 'Emergency Department',
+      doctor: 'Dr. Goharsha',
+      tests: 1,
+      priority: 'URGENT',
+      status: 'collected',
+      statusLabel: 'sample collected',
+      created: '4/18/2026, 6:28:59 PM',
+      notes: 'Urgent lab workup requested from Emergency Department. Patient requires immediate processing. Sample to be collected and processed on priority basis.',
+    },
+    2: {
+      id: 2,
+      patientName: 'Mn',
+      patientInitial: 'M',
+      phone: '919686661415',
+      location: 'Emergency Department',
+      doctor: 'Dr. Goharsha',
+      tests: 1,
+      priority: 'URGENT',
+      status: 'pending',
+      statusLabel: 'pending',
+      created: '4/18/2026, 9:10:16 PM',
+      notes: 'Urgent lab request from Emergency Department. Patient admitted to emergency care. Awaiting sample collection.',
+    }
+  };
+
+  /* ── TAB SWITCHING ── */
+  let currentTab = 'all';
+
+  function switchTab(el, tabId) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    currentTab = tabId;
+    filterTable();
+  }
+
+  /* ── FILTER ── */
+  function filterTable() {
+    const search = (document.getElementById('filter-search-input').value || '').toLowerCase();
+    const status = document.getElementById('filter-status').value;
+    const priority = document.getElementById('filter-priority').value;
+    const rows = document.querySelectorAll('#lab-tbody tr');
+    let visible = 0;
+
+    rows.forEach(row => {
+      const rowStatus = row.dataset.status || '';
+      const rowPriority = row.dataset.priority || '';
+      const rowPatient = row.dataset.patient || '';
+      const rowText = row.textContent.toLowerCase();
+
+      const tabMatch = currentTab === 'all' || rowStatus === currentTab;
+      const statusMatch = !status || rowStatus === status;
+      const priorityMatch = !priority || rowPriority === priority;
+      const searchMatch = !search || rowText.includes(search) || rowPatient.includes(search);
+
+      if (tabMatch && statusMatch && priorityMatch && searchMatch) {
+        row.style.display = '';
+        visible++;
+      } else {
+        row.style.display = 'none';
+      }
+    });
+
+    document.getElementById('total-count').textContent = visible;
+  }
+
+  /* ── DETAIL VIEW ── */
+  function openDetail(id) {
+    const req = REQUESTS[id];
+    if (!req) return;
+
+    // populate hero
+    document.getElementById('detail-pat-avatar').textContent = req.patientInitial;
+    document.getElementById('detail-pat-name').textContent = req.patientName;
+    document.getElementById('detail-pat-meta').textContent = `📞 ${req.phone} · ${req.location}`;
+    document.getElementById('detail-priority').textContent = `🔴 ${req.priority}`;
+    document.getElementById('detail-location').textContent = `📍 ${req.location}`;
+    document.getElementById('detail-status').textContent = req.statusLabel;
+
+    // populate overview
+    document.getElementById('d-req-id').textContent = `#${req.id}`;
+    document.getElementById('d-created').textContent = req.created;
+    document.getElementById('d-location').textContent = req.location;
+    document.getElementById('d-pat-name').textContent = req.patientName;
+    document.getElementById('d-pat-phone').textContent = req.phone;
+    document.getElementById('d-pat-dept').textContent = req.location;
+    document.getElementById('d-notes').textContent = req.notes;
+
+    // update priority badge
+    const dPri = document.getElementById('d-priority');
+    dPri.className = 'priority-badge ' + (req.priority === 'URGENT' ? 'pri-urgent' : 'pri-routine');
+    dPri.textContent = req.priority;
+
+    // update status badge
+    const dSt = document.getElementById('d-status');
+    const stClassMap = { pending: 'st-pending', collected: 'st-collected', processing: 'st-processing', ready: 'st-ready' };
+    dSt.className = 'status-badge ' + (stClassMap[req.status] || 'st-pending');
+    dSt.textContent = req.statusLabel;
+
+    // switch views
+    document.getElementById('list-view').classList.remove('active');
+    document.getElementById('detail-view').classList.add('active');
+
+    // reset detail tab
+    switchDetailTab(document.getElementById('dt-tab-overview'), 'dt-overview');
+
+    window.scrollTo(0, 0);
+  }
+
+  function closeDetail() {
+    document.getElementById('detail-view').classList.remove('active');
+    document.getElementById('list-view').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function switchDetailTab(el, tabId) {
+    document.querySelectorAll('.detail-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.detail-tab-content').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+  }
+
+  /* ── MODAL ── */
+  function openNewTestModal() {
+    document.getElementById('new-test-modal').classList.add('open');
+  }
+
+  function closeNewTestModal() {
+    document.getElementById('new-test-modal').classList.remove('open');
+  }
+
+  function submitNewRequest() {
+    const patient = document.getElementById('form-patient').value.trim();
+    if (!patient) {
+      document.getElementById('form-patient').focus();
+      return;
+    }
+    closeNewTestModal();
+    // In a real app, this would call the backend API
+    alert(`Lab request created for "${patient}" — Request #3 (Demo)`);
+  }
+
+  // Close modal on overlay click
+  document.getElementById('new-test-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeNewTestModal();
+  });
+
+  // Refresh button spin animation
+  document.getElementById('refresh-btn').addEventListener('click', function() {
+    const svg = this.querySelector('svg');
+    svg.style.transition = 'transform 0.6s ease';
+    svg.style.transform = 'rotate(360deg)';
+    setTimeout(() => {
+      svg.style.transition = 'none';
+      svg.style.transform = 'rotate(0deg)';
+    }, 650);
+  });
+
+  // Sync topbar search with filter input
+  document.getElementById('topbar-search').addEventListener('input', function() {
+    document.getElementById('filter-search-input').value = this.value;
+    filterTable();
+  });
+</script>
+</body>
+</html>

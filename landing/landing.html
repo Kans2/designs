@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medignite — AI Assistant for Clinics & Hospitals</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-200: #5DCAA5;
+    --teal-400: #1D9E75;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --teal-900: #04342C;
+
+    --slate-50: #F8FAFB;
+    --slate-100: #EEF2F6;
+    --slate-200: #DCE4EE;
+    --slate-400: #8FA3B8;
+    --slate-600: #4A6580;
+    --slate-800: #1E2E42;
+    --slate-900: #0D1B2A;
+
+    --accent: #1D9E75;
+    --accent-light: #E1F5EE;
+    --accent-dark: #0F6E56;
+
+    --warm: #F9F6F2;
+    --warm-border: #EBE5DC;
+
+    --text-primary: #0D1B2A;
+    --text-secondary: #4A6580;
+    --text-muted: #8FA3B8;
+
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-xl: 32px;
+
+    --shadow-card: 0 2px 24px rgba(13,27,42,0.07), 0 1px 4px rgba(13,27,42,0.05);
+    --shadow-hero: 0 24px 80px rgba(15,110,86,0.12), 0 8px 32px rgba(13,27,42,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--warm);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 72px;
+    background: rgba(249,246,242,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--warm-border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .nav-logo-icon svg { width: 20px; height: 20px; fill: white; }
+
+  .nav-logo-text {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.1px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent-dark); }
+
+  .nav-ctas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn-ghost {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--slate-200);
+    background: white;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-ghost:hover {
+    background: var(--slate-100);
+    border-color: var(--slate-400);
+  }
+
+  .btn-primary {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 22px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    border: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    letter-spacing: 0.1px;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(29,158,117,0.25);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 5% 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(29,158,117,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(29,158,117,0.05) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  /* INTERACTIVE HERO GRID */
+  /* ── INTERACTIVE + GRID (SPOTLIGHT EFFECT) ── */
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    /* Background size determines the spacing of the + symbols */
+    background-size: 56px 56px;
+    background-position: center center;
+  }
+
+  /* The faint base + pattern */
+  .base-grid {
+    background-image: url("data:image/svg+xml,%3Csvg width='56' height='56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 24v8M24 28h8' stroke='%23EBE5DC' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  /* The dark + pattern that softly reveals under the cursor */
+  /* ── VERCEL-STYLE BORDER SPOTLIGHT GRID ── */
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-size: 56px 56px;
+  }
+
+  /* The permanent, faint background grid */
+  .base-grid {
+    background-image:
+      linear-gradient(var(--warm-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--warm-border) 1px, transparent 1px);
+    opacity: 0.5;
+  }
+
+  /* The dark grid that sits on top */
+  .hover-grid {
+    background-image:
+      linear-gradient(var(--teal-800) 1px, transparent 1px),
+      linear-gradient(90deg, var(--teal-800) 1px, transparent 1px);
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.5s ease;
+    
+    /* The magic mask that hides the grid everywhere EXCEPT near the mouse */
+   /* Changed 350px to 150px to shrink the spotlight */
+    mask-image: radial-gradient(150px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), black 0%, transparent 100%);
+    -webkit-mask-image: radial-gradient(150px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), black 0%, transparent 100%); 
+  }
+  /* Fade the effect in when hovering anywhere over the hero section */
+  .hero:hover .hover-grid {
+    opacity: 0.8;
+  }
+
+  /* Ensure you can still click buttons, but the mouse tracks through the empty space */
+  .hero-content, .hero-visual {
+    pointer-events: none;
+  }
+  .hero-badge, .hero-actions a, .hero-card-main, .float-card {
+    pointer-events: auto;
+  }
+
+
+
+  .hero-badge-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+
+  .hero-heading {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 6vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+  }
+
+  .hero-heading em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 40px;
+    font-weight: 300;
+    max-width: 540px;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 56px;
+  }
+
+  .btn-hero-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: white;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: var(--radius-sm);
+    border: none;
+    text-decoration: none;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+
+  .btn-hero-primary:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(29,158,117,0.3);
+  }
+
+  .btn-hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    padding: 14px 28px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--slate-200);
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+  }
+
+  .btn-hero-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+    transform: translateY(-1px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .hero-stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    position: absolute;
+    right: 4%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44%;
+    max-width: 560px;
+    z-index: 1;
+  }
+
+  .hero-card-main {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-hero);
+    border: 1px solid var(--warm-border);
+    position: relative;
+  }
+
+  .hero-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--slate-100);
+  }
+
+  .avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-200), var(--teal-400));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .chat-name { font-weight: 500; font-size: 15px; }
+  .chat-status { font-size: 12px; color: var(--accent); margin-top: 1px; }
+
+  .chat-messages { display: flex; flex-direction: column; gap: 12px; }
+
+  .msg {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  .msg-bubble {
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    max-width: 85%;
+  }
+
+  .msg-in .msg-bubble {
+    background: var(--slate-100);
+    color: var(--text-primary);
+    border-bottom-left-radius: 4px;
+  }
+
+  .msg-out {
+    flex-direction: row-reverse;
+  }
+
+  .msg-out .msg-bubble {
+    background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+
+  .msg-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .chat-input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+    padding: 10px 14px;
+    background: var(--slate-50);
+    border-radius: 100px;
+    border: 1px solid var(--slate-200);
+  }
+
+  .chat-input-text {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: var(--font-body);
+  }
+
+  .chat-send-btn {
+    width: 30px; height: 30px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .chat-send-btn svg { width: 14px; height: 14px; fill: white; }
+
+  /* Floating cards */
+  .float-card {
+    position: absolute;
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--warm-border);
+  }
+
+  .float-card-appt {
+    top: -30px;
+    left: -60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+  }
+
+  .float-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .float-icon-teal { background: var(--teal-50); }
+  .float-icon-teal svg { fill: var(--accent); width: 18px; height: 18px; }
+
+  .float-card-title { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  .float-card-sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+  .float-card-langs {
+    bottom: -24px;
+    right: -40px;
+    min-width: 180px;
+  }
+
+  .float-lang-label { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
+
+  .lang-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .lang-chip {
+    background: var(--teal-50);
+    color: var(--teal-800);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid rgba(29,158,117,0.15);
+  }
+
+  /* ── SECTION SHARED ── */
+  .section { padding: 100px 5%; }
+  .section-inner { max-width: 1180px; margin: 0 auto; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 20px; height: 2px;
+    background: var(--accent);
+    border-radius: 1px;
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 52px);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+
+  .section-heading em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    font-weight: 300;
+    max-width: 560px;
+    margin-bottom: 60px;
+  }
+
+  /* ── LOGOS / TRUST ── */
+  .trust-bar {
+    background: white;
+    padding: 28px 5%;
+    border-top: 1px solid var(--warm-border);
+    border-bottom: 1px solid var(--warm-border);
+  }
+
+  .trust-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .trust-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+  }
+
+  .trust-divider { width: 1px; height: 24px; background: var(--slate-200); }
+
+  .trust-badges {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .trust-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+
+  .trust-badge svg { width: 18px; height: 18px; fill: var(--accent); opacity: 0.8; }
+
+  /* ── FEATURES ── */
+  .features-bg { background: white; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--warm-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .feature-cell {
+    background: white;
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+
+  .feature-cell:hover { background: var(--slate-50); }
+
+  .feature-cell:first-child { border-radius: var(--radius-lg) 0 0 0; }
+  .feature-cell:nth-child(3) { border-radius: 0 var(--radius-lg) 0 0; }
+  .feature-cell:nth-child(7) { border-radius: 0 0 0 var(--radius-lg); }
+  .feature-cell:last-child { border-radius: 0 0 var(--radius-lg) 0; }
+
+  .feature-icon {
+    width: 48px; height: 48px;
+    border-radius: var(--radius-sm);
+    background: var(--teal-50);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .feature-icon svg { width: 22px; height: 22px; fill: var(--accent); }
+
+  .feature-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .steps-list { display: flex; flex-direction: column; }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--warm-border);
+    cursor: default;
+    transition: all 0.2s;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--slate-200);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+
+  .step:hover .step-num {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.2px;
+  }
+
+  .step-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* Dashboard visual */
+  .dashboard-frame {
+    background: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-hero);
+    border: 1px solid var(--warm-border);
+  }
+
+  .dash-header {
+    background: var(--slate-800);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .dash-dots { display: flex; gap: 6px; }
+  .dash-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .dash-dot:nth-child(1) { background: #FF5F56; }
+  .dash-dot:nth-child(2) { background: #FFBD2E; }
+  .dash-dot:nth-child(3) { background: #27C93F; }
+
+  .dash-url-bar {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    font-family: var(--font-body);
+  }
+
+  .dash-body { padding: 24px; }
+
+  .dash-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .dash-stat-card {
+    background: var(--slate-50);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    border: 1px solid var(--slate-100);
+  }
+
+  .dash-stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 6px; font-weight: 500; }
+  .dash-stat-val { font-size: 22px; font-weight: 600; color: var(--text-primary); font-family: var(--font-display); }
+  .dash-stat-delta { font-size: 11px; color: var(--accent); margin-top: 2px; }
+
+  .dash-chart-area {
+    background: var(--slate-50);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    border: 1px solid var(--slate-100);
+    margin-bottom: 16px;
+    height: 100px;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+  }
+
+  .chart-bar {
+    flex: 1;
+    background: linear-gradient(to top, var(--teal-400), var(--teal-200));
+    border-radius: 4px 4px 0 0;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+
+  .chart-bar:hover { opacity: 1; }
+
+  .dash-table-header {
+    display: flex;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--slate-100);
+    gap: 8px;
+  }
+
+  .dash-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--slate-50);
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .dash-row:last-child { border-bottom: none; }
+
+  .col-patient { flex: 2; color: var(--text-primary); font-weight: 500; }
+  .col-time { flex: 1.5; color: var(--text-secondary); }
+  .col-type { flex: 1.5; }
+  .col-status { flex: 1; }
+
+  .status-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .status-confirmed { background: var(--teal-50); color: var(--teal-800); }
+  .status-pending { background: #FFF3CD; color: #856404; }
+  .status-done { background: var(--slate-100); color: var(--slate-600); }
+
+  /* ── PRICING ── */
+  .pricing-bg { background: var(--warm); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .pricing-grid-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .price-card {
+    background: white;
+    border-radius: var(--radius-md);
+    padding: 32px 28px;
+    border: 1px solid var(--warm-border);
+    position: relative;
+    transition: all 0.25s;
+    box-shadow: var(--shadow-card);
+  }
+
+  .price-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(13,27,42,0.1);
+  }
+
+  .price-card.featured {
+    background: var(--slate-800);
+    border-color: transparent;
+    color: white;
+  }
+
+  .price-card.featured .price-name { color: rgba(255,255,255,0.6); }
+  .price-card.featured .price-amount { color: white; }
+  .price-card.featured .price-period { color: rgba(255,255,255,0.5); }
+  .price-card.featured .feature-item { color: rgba(255,255,255,0.75); }
+  .price-card.featured .feature-check { color: var(--teal-200); }
+
+  .price-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 100px;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .price-name {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .price-amount-row { display: flex; align-items: baseline; gap: 2px; margin-bottom: 4px; }
+  .price-currency { font-size: 20px; font-weight: 600; color: var(--text-secondary); }
+  .price-amount { font-family: var(--font-display); font-size: 44px; color: var(--text-primary); line-height: 1; }
+  .price-period { font-size: 14px; color: var(--text-muted); }
+
+  .price-desc { font-size: 13px; color: var(--text-secondary); margin: 16px 0 24px; line-height: 1.5; }
+  .price-card.featured .price-desc { color: rgba(255,255,255,0.5); }
+
+  .price-divider { height: 1px; background: var(--warm-border); margin-bottom: 20px; }
+  .price-card.featured .price-divider { background: rgba(255,255,255,0.1); }
+
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .feature-check { color: var(--accent); flex-shrink: 0; }
+
+  .price-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+    font-family: var(--font-body);
+  }
+
+  .price-btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--slate-200);
+    color: var(--text-primary);
+  }
+
+  .price-btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+  }
+
+  .price-btn-white {
+    background: white;
+    color: var(--slate-800);
+    font-weight: 600;
+  }
+
+  .price-btn-white:hover {
+    background: var(--teal-50);
+    transform: translateY(-1px);
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-bg { background: white; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .testi-card {
+    background: var(--slate-50);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    border: 1px solid var(--warm-border);
+    transition: all 0.2s;
+  }
+
+  .testi-card:hover {
+    background: white;
+    box-shadow: var(--shadow-card);
+  }
+
+  .testi-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+  .testi-star { color: #F4A823; font-size: 15px; }
+
+  .testi-quote {
+    font-size: 15px;
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 20px;
+    font-family: var(--font-display);
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--teal-200), var(--teal-400)); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: white; }
+  .testi-name { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .testi-role { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 80px 5%;
+    background: var(--slate-800);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg-accent {
+    position: absolute;
+    width: 600px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,158,117,0.15) 0%, transparent 70%);
+    right: -100px; top: -100px;
+    pointer-events: none;
+  }
+
+  .cta-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-heading {
+    font-family: var(--font-display);
+    font-size: clamp(36px, 5vw, 58px);
+    color: white;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .cta-heading em { font-style: italic; color: var(--teal-200); }
+
+  .cta-sub { font-size: 17px; color: rgba(255,255,255,0.55); margin-bottom: 40px; font-weight: 300; line-height: 1.6; }
+
+  .cta-actions { display: flex; align-items: center; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  .btn-cta-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent);
+    color: white;
+    font-family: var(--font-body);
+    font-size: 15px; font-weight: 500;
+    padding: 15px 32px;
+    border-radius: var(--radius-sm);
+    border: none; text-decoration: none;
+    transition: all 0.2s; cursor: pointer;
+  }
+
+  .btn-cta-primary:hover {
+    background: var(--teal-200);
+    color: var(--teal-900);
+    transform: translateY(-2px);
+  }
+
+  .btn-cta-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.7);
+    font-family: var(--font-body);
+    font-size: 15px; font-weight: 400;
+    padding: 15px 32px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255,255,255,0.15);
+    text-decoration: none;
+    transition: all 0.2s; cursor: pointer;
+  }
+
+  .btn-cta-ghost:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.3);
+    color: white;
+  }
+
+  /* ── CONTACT ── */
+  .contact-bg { background: var(--warm); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--warm-border);
+  }
+
+  .contact-detail:last-child { border-bottom: none; }
+
+  .contact-icon {
+    width: 42px; height: 42px;
+    background: var(--teal-50);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg { width: 18px; height: 18px; fill: var(--accent); }
+
+  .contact-label { font-size: 12px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px; }
+  .contact-value { font-size: 15px; color: var(--text-primary); font-weight: 500; }
+
+  .contact-form-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    border: 1px solid var(--warm-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-label { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+
+  .form-input, .form-select, .form-textarea {
+    padding: 11px 14px;
+    border: 1.5px solid var(--slate-200);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: var(--font-body);
+    color: var(--text-primary);
+    background: white;
+    transition: border-color 0.2s;
+    outline: none;
+    width: 100%;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(29,158,117,0.1);
+  }
+
+  .form-textarea { resize: vertical; min-height: 100px; line-height: 1.5; }
+
+  .form-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .form-submit:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(29,158,117,0.3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--slate-900);
+    padding: 60px 5% 32px;
+  }
+
+  .footer-inner { max-width: 1180px; margin: 0 auto; }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-logo {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+    text-decoration: none;
+  }
+
+  .footer-logo-icon {
+    width: 32px; height: 32px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .footer-logo-icon svg { width: 16px; height: 16px; fill: white; }
+
+  .footer-logo-text {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: white;
+  }
+
+  .footer-tagline { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.65; font-weight: 300; margin-bottom: 24px; }
+
+  .footer-socials { display: flex; gap: 12px; }
+  .footer-social {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .footer-social svg { width: 16px; height: 16px; fill: rgba(255,255,255,0.4); transition: fill 0.2s; }
+  .footer-social:hover { border-color: var(--accent); background: rgba(29,158,117,0.1); }
+  .footer-social:hover svg { fill: var(--teal-200); }
+
+  .footer-col-title { font-size: 13px; font-weight: 600; color: white; letter-spacing: 0.3px; margin-bottom: 16px; }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { text-decoration: none; font-size: 14px; color: rgba(255,255,255,0.4); transition: color 0.2s; font-weight: 300; }
+  .footer-links a:hover { color: var(--teal-200); }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); }
+  .footer-hipaa { display: flex; align-items: center; gap: 8px; }
+  .footer-hipaa svg { width: 14px; height: 14px; fill: var(--accent); opacity: 0.7; }
+  .footer-hipaa-text { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .anim-1 { animation: fadeUp 0.7s ease both; }
+  .anim-2 { animation: fadeUp 0.7s 0.12s ease both; }
+  .anim-3 { animation: fadeUp 0.7s 0.24s ease both; }
+  .anim-4 { animation: fadeUp 0.7s 0.36s ease both; }
+  .anim-5 { animation: fadeUp 0.7s 0.48s ease both; }
+
+  .hero-visual { animation: fadeIn 1s 0.3s ease both; }
+
+  @media (max-width: 1100px) {
+    .hero-visual { display: none; }
+    .hero-content { max-width: 100%; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .how-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid-bottom { grid-template-columns: repeat(2, 1fr); }
+    .testi-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  }
+
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .features-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-grid-bottom { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+    </div>
+    <span class="nav-logo-text">Medignite</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#compare">Compare Plans</a></li>
+    <li><a href="#customize">Customize</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-ctas">
+    <a href="#" class="btn-ghost">Sign In</a>
+    <a href="#" class="btn-primary">Start Free Trial</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+<div class="hero-bg-grid base-grid"></div>
+<div class="hero-bg-grid hover-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge anim-1">
+      <div class="hero-badge-dot"></div>
+      AI-Powered · WhatsApp + Voice · 24/7
+    </div>
+
+    <h1 class="hero-heading anim-2">
+      Your clinic,<br>
+      <em>always on.</em>
+    </h1>
+
+    <p class="hero-sub anim-3">
+      Medignite is an AI assistant built for clinics and hospitals in India — automating appointments, reminders, and patient queries over WhatsApp and phone, in 10+ languages.
+    </p>
+
+    <div class="hero-actions anim-4">
+      <a href="#" class="btn-hero-primary">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        Request a Demo
+      </a>
+      <a href="#" class="btn-hero-secondary">
+        Start 14-day Free Trial
+      </a>
+    </div>
+
+    <div class="hero-stats anim-5">
+      <div class="hero-stat">
+        <div class="hero-stat-num">10+</div>
+        <div class="hero-stat-label">Indian languages</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">24/7</div>
+        <div class="hero-stat-label">Always available</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">₹3</div>
+        <div class="hero-stat-label">per appointment</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div style="position: relative;">
+      <div class="float-card float-card-appt" style="animation: fadeUp 0.8s 0.6s ease both;">
+        <div class="float-icon float-icon-teal">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        <div>
+          <div class="float-card-title">Appointment Confirmed</div>
+          <div class="float-card-sub">Dr. Sharma · Today, 3:30 PM</div>
+        </div>
+      </div>
+
+      <div class="hero-card-main" style="margin: 20px 0;">
+        <div class="hero-card-header">
+          <div class="avatar">M</div>
+          <div>
+            <div class="chat-name">Medignite Assistant</div>
+            <div class="chat-status">● Online · AI-powered</div>
+          </div>
+        </div>
+
+        <div class="chat-messages">
+          <div class="msg msg-in">
+            <div class="msg-bubble">Namaste! I'd like to book an appointment with Dr. Sharma for tomorrow.</div>
+            <div class="msg-time">3:12 PM</div>
+          </div>
+          <div class="msg msg-out">
+            <div class="msg-bubble">Sure! Dr. Sharma has slots at 10:00 AM and 2:30 PM tomorrow. Which works for you?</div>
+            <div class="msg-time">3:12 PM</div>
+          </div>
+          <div class="msg msg-in">
+            <div class="msg-bubble">2:30 PM please.</div>
+            <div class="msg-time">3:13 PM</div>
+          </div>
+          <div class="msg msg-out">
+            <div class="msg-bubble">Done! Your appointment is confirmed for tomorrow at 2:30 PM. You'll receive a reminder 1 hour before. 🎉</div>
+            <div class="msg-time">3:13 PM</div>
+          </div>
+        </div>
+
+        <div class="chat-input-row">
+          <div class="chat-input-text">Type a message…</div>
+          <div class="chat-send-btn">
+            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="float-card float-card-langs" style="animation: fadeUp 0.8s 0.8s ease both;">
+        <div class="float-lang-label">Languages Supported</div>
+        <div class="lang-chips">
+          <span class="lang-chip">English</span>
+          <span class="lang-chip">Hindi</span>
+          <span class="lang-chip">Tamil</span>
+          <span class="lang-chip">Telugu</span>
+          <span class="lang-chip">Kannada</span>
+          <span class="lang-chip">+6 more</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-inner">
+    <span class="trust-label">Trusted by clinics across India</span>
+    <div class="trust-divider"></div>
+    <div class="trust-badges">
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        HIPAA Compliant
+      </div>
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        WhatsApp Business API
+      </div>
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        Voice AI on Telephone
+      </div>
+      <div class="trust-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        Setup in Days, Not Months
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section features-bg" id="features">
+  <div class="section-inner">
+    <div class="section-label">What we offer</div>
+    <h2 class="section-heading">Everything your clinic <em>needs</em></h2>
+    <p class="section-sub">From AI chat to voice calls — every patient interaction, automated and intelligent.</p>
+
+    <div class="features-grid">
+      <div class="feature-cell">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+        </div>
+        <div class="feature-title">AI-Powered WhatsApp Chat</div>
+        <div class="feature-desc">Intelligent, human-like responses for patient queries, appointment booking, and follow-ups — over WhatsApp and Web Chat.</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
+        </div>
+        <div class="feature-title">Smart Appointment Management</div>
+        <div class="feature-desc">Patients book, reschedule, and cancel appointments automatically — no staff involvement needed, synced with your calendar.</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+        </div>
+        <div class="feature-title">Multi-language Support</div>
+        <div class="feature-desc">Communicate with patients in English, Hindi, Tamil, Telugu, Kannada, and 5+ more Indian languages — breaking all barriers.</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        </div>
+        <div class="feature-title">Voice AI on Telephone</div>
+        <div class="feature-desc">Patients call your clinic number and speak with an AI that handles enquiries, bookings, and rescheduling over the phone.</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z"/></svg>
+        </div>
+        <div class="feature-title">Appointment Reminders</div>
+        <div class="feature-desc">Automated reminders via WhatsApp and Telephone reduce no-shows significantly, keeping your schedule full and patients prepared.</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+        </div>
+        <div class="feature-title">Advanced Analytics</div>
+        <div class="feature-desc">Gain insights into patient interactions, appointment trends, and agent performance with detailed dashboards built for growth.</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <div class="feature-title">HIPAA Compliance</div>
+        <div class="feature-desc">All patient data and communications are handled with the highest standards of security, privacy, and regulatory compliance.</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 6.5l-4-4-8.5 8.5-2 4 4-2L21 6.5zM5 16l-1 2.5L6.5 17 5 16zm11-6.5l-2-2 1.5-1.5 2 2L16 9.5z"/></svg>
+        </div>
+        <div class="feature-title">Lab Reports & Prescriptions</div>
+        <div class="feature-desc">Secure PDFs of lab reports and prescriptions delivered directly to patients via WhatsApp in real-time, automatically.</div>
+      </div>
+      <div class="feature-cell">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        </div>
+        <div class="feature-title">24/7 Support</div>
+        <div class="feature-desc">Our team is available around the clock to assist with any issues — from onboarding to day-to-day operations and integrations.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="section-inner">
+    <div class="how-grid">
+      <div>
+        <div class="section-label">How it works</div>
+        <h2 class="section-heading">Up and running <em>in days</em></h2>
+        <p class="section-sub">No complex setup. No new apps. Seamlessly integrates with your existing systems.</p>
+
+        <div class="steps-list">
+          <div class="step">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <div class="step-title">Connect your WhatsApp & Phone</div>
+              <div class="step-desc">We set up your clinic's WhatsApp Business number and dedicated phone line — all handled by our team within 24 hours.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <div class="step-title">Sync with your existing calendar</div>
+              <div class="step-desc">Medignite connects with Google Calendar, spreadsheets, or your existing clinic software. No migration needed.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <div class="step-title">Train AI on your clinic's information</div>
+              <div class="step-desc">We configure the AI with your doctors, services, timings, and FAQs — so every response feels like it's from your clinic.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <div class="step-title">Go live and watch it work</div>
+              <div class="step-desc">Patients start messaging and calling. The AI handles everything — bookings, reminders, queries — while you monitor via dashboard.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-frame">
+        <div class="dash-header">
+          <div class="dash-dots">
+            <div class="dash-dot"></div>
+            <div class="dash-dot"></div>
+            <div class="dash-dot"></div>
+          </div>
+          <div class="dash-url-bar">medignite.app/dashboard</div>
+        </div>
+        <div class="dash-body">
+          <div class="dash-stats">
+            <div class="dash-stat-card">
+              <div class="dash-stat-label">Today's Appts</div>
+              <div class="dash-stat-val">24</div>
+              <div class="dash-stat-delta">↑ 3 from yesterday</div>
+            </div>
+            <div class="dash-stat-card">
+              <div class="dash-stat-label">No-show Rate</div>
+              <div class="dash-stat-val">4.2%</div>
+              <div class="dash-stat-delta">↓ 12% this month</div>
+            </div>
+            <div class="dash-stat-card">
+              <div class="dash-stat-label">AI Handled</div>
+              <div class="dash-stat-val">98%</div>
+              <div class="dash-stat-delta">of all messages</div>
+            </div>
+          </div>
+
+          <div class="dash-chart-area">
+            <div class="chart-bar" style="height: 40%"></div>
+            <div class="chart-bar" style="height: 55%"></div>
+            <div class="chart-bar" style="height: 48%"></div>
+            <div class="chart-bar" style="height: 70%"></div>
+            <div class="chart-bar" style="height: 62%"></div>
+            <div class="chart-bar" style="height: 85%"></div>
+            <div class="chart-bar" style="height: 78%"></div>
+            <div class="chart-bar" style="height: 90%"></div>
+            <div class="chart-bar" style="height: 72%"></div>
+            <div class="chart-bar" style="height: 95%"></div>
+            <div class="chart-bar" style="height: 88%"></div>
+            <div class="chart-bar" style="height: 100%"></div>
+          </div>
+
+          <div class="dash-table-header">
+            <span class="col-patient">Patient</span>
+            <span class="col-time">Time</span>
+            <span class="col-type">Type</span>
+            <span class="col-status">Status</span>
+          </div>
+
+          <div class="dash-row">
+            <span class="col-patient">Priya Sharma</span>
+            <span class="col-time">10:00 AM</span>
+            <span class="col-type" style="font-size:13px;color:var(--text-muted)">Consultation</span>
+            <span class="col-status"><span class="status-pill status-confirmed">Confirmed</span></span>
+          </div>
+          <div class="dash-row">
+            <span class="col-patient">Rajesh Kumar</span>
+            <span class="col-time">11:30 AM</span>
+            <span class="col-type" style="font-size:13px;color:var(--text-muted)">Follow-up</span>
+            <span class="col-status"><span class="status-pill status-pending">Pending</span></span>
+          </div>
+          <div class="dash-row">
+            <span class="col-patient">Ananya Patel</span>
+            <span class="col-time">9:00 AM</span>
+            <span class="col-type" style="font-size:13px;color:var(--text-muted)">Lab Review</span>
+            <span class="col-status"><span class="status-pill status-done">Done</span></span>
+          </div>
+          <div class="dash-row">
+            <span class="col-patient">Vikram Nair</span>
+            <span class="col-time">2:30 PM</span>
+            <span class="col-type" style="font-size:13px;color:var(--text-muted)">Consultation</span>
+            <span class="col-status"><span class="status-pill status-confirmed">Confirmed</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pricing-bg" id="pricing">
+  <div class="section-inner">
+    <div style="text-align: center; margin-bottom: 60px;">
+      <div class="section-label" style="justify-content: center;">Transparent Pricing</div>
+      <h2 class="section-heading">Pay only for what you <em>use</em></h2>
+      <p class="section-sub" style="margin: 0 auto; text-align: center;">Per-appointment pricing — no monthly minimums, no hidden fees. Scale with your practice.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Trial</div>
+        <div class="price-amount-row">
+          <span class="price-amount">Free</span>
+        </div>
+        <div class="price-period">14 days — no credit card needed</div>
+        <div class="price-desc">Experience the full power of Medignite before committing.</div>
+        <div class="price-divider"></div>
+        <ul class="feature-list">
+          <li class="feature-item"><span class="feature-check">✓</span> WhatsApp AI (Voice + Text)</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Multi-language Support</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Appointment Reminders</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Basic Analytics</li>
+        </ul>
+        <a href="#" class="price-btn price-btn-outline">Start Free Trial</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-name">Starter</div>
+        <div class="price-amount-row">
+          <span class="price-currency">₹</span>
+          <span class="price-amount">3</span>
+          <span class="price-period">/ appointment</span>
+        </div>
+        <div class="price-desc">Ideal for small clinics getting started with AI automation.</div>
+        <div class="price-divider"></div>
+        <ul class="feature-list">
+          <li class="feature-item"><span class="feature-check">✓</span> WhatsApp AI (Voice + Text)</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Multi-language Support</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Basic Analytics</li>
+          <li class="feature-item" style="color: var(--text-muted);">— Appointment Reminders</li>
+        </ul>
+        <a href="#" class="price-btn price-btn-outline">Choose Starter</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-badge">Most Popular</div>
+        <div class="price-name">Professional</div>
+        <div class="price-amount-row">
+          <span class="price-currency" style="color: rgba(255,255,255,0.5);">₹</span>
+          <span class="price-amount">10</span>
+          <span class="price-period">/ appointment</span>
+        </div>
+        <div class="price-desc">Full-featured for growing clinics with telephone reminders.</div>
+        <div class="price-divider"></div>
+        <ul class="feature-list">
+          <li class="feature-item"><span class="feature-check">✓</span> WhatsApp AI (Voice + Text)</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Multi-language Support</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Reminders (Telephone + WhatsApp)</li>
+          <li class="feature-item"><span class="feature-check">✓</span> High Analytics</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Chat + Email + Voice Support</li>
+        </ul>
+        <a href="#" class="price-btn price-btn-white">Get Professional</a>
+      </div>
+    </div>
+
+    <div class="pricing-grid-bottom" style="margin-top: 16px;">
+      <div class="price-card" style="border-style: dashed; border-color: var(--teal-100); background: var(--teal-50);">
+        <div class="price-name" style="color: var(--accent);">Essential</div>
+        <div class="price-amount-row">
+          <span class="price-currency">₹</span>
+          <span class="price-amount">5</span>
+          <span class="price-period">/ appointment</span>
+        </div>
+        <div class="price-desc" style="color: var(--teal-800); opacity: 0.7;">WhatsApp AI + reminders + medium analytics.</div>
+        <div class="price-divider" style="background: rgba(29,158,117,0.2);"></div>
+        <ul class="feature-list">
+          <li class="feature-item"><span class="feature-check">✓</span> WhatsApp AI (Voice + Text)</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Appointment Reminders</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Medium Analytics</li>
+        </ul>
+        <a href="#" class="price-btn" style="border: 1.5px solid var(--accent); color: var(--accent-dark); background: white;">Choose Essential</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-name">Voice AI Pro</div>
+        <div class="price-amount-row">
+          <span class="price-currency">₹</span>
+          <span class="price-amount">20</span>
+          <span class="price-period">/ appointment</span>
+        </div>
+        <div class="price-desc">Full telephone Voice AI with English, synced to your calendar.</div>
+        <div class="price-divider"></div>
+        <ul class="feature-list">
+          <li class="feature-item"><span class="feature-check">✓</span> Voice AI on Telephone</li>
+          <li class="feature-item"><span class="feature-check">✓</span> WhatsApp AI (Voice + Text)</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Calendar Sync</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Reminders (Tel + WhatsApp)</li>
+        </ul>
+        <a href="#" class="price-btn price-btn-outline">Choose Voice Pro</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-name">Voice AI Premium</div>
+        <div class="price-amount-row">
+          <span class="price-currency">₹</span>
+          <span class="price-amount">30</span>
+          <span class="price-period">/ appointment</span>
+        </div>
+        <div class="price-desc">10+ Indian languages on telephone — the complete AI experience.</div>
+        <div class="price-divider"></div>
+        <ul class="feature-list">
+          <li class="feature-item"><span class="feature-check">✓</span> Voice AI on Telephone</li>
+          <li class="feature-item"><span class="feature-check">✓</span> 10+ Indian Languages</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Calendar Sync</li>
+          <li class="feature-item"><span class="feature-check">✓</span> Dedicated Support</li>
+        </ul>
+        <a href="#" class="price-btn price-btn-outline">Choose Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section features-bg" id="compare">
+  <div class="section-inner">
+    <div style="text-align: center; margin-bottom: 56px;">
+      <div class="section-label" style="justify-content: center;">Side by side</div>
+      <h2 class="section-heading">Compare <em>all features</em></h2>
+      <p class="section-sub" style="margin: 0 auto; text-align: center;">A detailed breakdown of what each plan offers. Find the right set of features to match your practice's scale and requirements.</p>
+    </div>
+
+    <div style="overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--warm-border); box-shadow: var(--shadow-card);">
+      <table style="width: 100%; border-collapse: collapse; min-width: 780px; background: white;">
+        <thead>
+          <tr>
+            <th style="text-align: left; padding: 20px 24px; font-size: 13px; font-weight: 600; color: var(--text-primary); border-bottom: 2px solid var(--warm-border); background: var(--slate-50); width: 26%;">Features</th>
+            <th style="padding: 20px 16px; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid var(--warm-border); background: var(--slate-50); text-align: center;">Trial</th>
+            <th style="padding: 20px 16px; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid var(--warm-border); background: var(--slate-50); text-align: center;">Starter</th>
+            <th style="padding: 20px 16px; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid var(--warm-border); background: var(--slate-50); text-align: center;">Essential</th>
+            <th style="padding: 20px 16px; font-size: 13px; font-weight: 700; color: var(--text-primary); border-bottom: 2px solid var(--accent); background: rgba(29,158,117,0.04); text-align: center; position: relative;">
+              Professional
+              <div style="display: inline-block; margin-left: 6px; background: var(--accent); color: white; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 100px; vertical-align: middle; letter-spacing: 0.4px;">Popular</div>
+            </th>
+            <th style="padding: 20px 16px; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid var(--warm-border); background: var(--slate-50); text-align: center;">Voice AI Pro</th>
+            <th style="padding: 20px 16px; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid var(--warm-border); background: var(--slate-50); text-align: center;">Voice AI Premium</th>
+          </tr>
+          <tr>
+            <td style="padding: 12px 24px; font-size: 12px; color: var(--text-muted); border-bottom: 1px solid var(--warm-border); background: white;">Price per appointment</td>
+            <td style="padding: 12px 16px; text-align: center; border-bottom: 1px solid var(--warm-border); background: white; font-size: 13px; color: var(--text-muted);">Free</td>
+            <td style="padding: 12px 16px; text-align: center; border-bottom: 1px solid var(--warm-border); background: white; font-size: 14px; font-weight: 600; color: var(--text-primary);">₹3</td>
+            <td style="padding: 12px 16px; text-align: center; border-bottom: 1px solid var(--warm-border); background: white; font-size: 14px; font-weight: 600; color: var(--text-primary);">₹5</td>
+            <td style="padding: 12px 16px; text-align: center; border-bottom: 1px solid var(--accent); background: rgba(29,158,117,0.03); font-size: 14px; font-weight: 700; color: var(--accent);">₹10</td>
+            <td style="padding: 12px 16px; text-align: center; border-bottom: 1px solid var(--warm-border); background: white; font-size: 14px; font-weight: 600; color: var(--text-primary);">₹20</td>
+            <td style="padding: 12px 16px; text-align: center; border-bottom: 1px solid var(--warm-border); background: white; font-size: 14px; font-weight: 600; color: var(--text-primary);">₹30</td>
+          </tr>
+        </thead>
+        <tbody id="compare-table-body">
+          </tbody>
+        <tfoot>
+          <tr>
+            <td style="padding: 20px 24px; background: var(--slate-50); border-top: 2px solid var(--warm-border);"></td>
+            <td style="padding: 20px 16px; text-align: center; background: var(--slate-50); border-top: 2px solid var(--warm-border);"><a href="#" style="font-size: 13px; color: var(--accent); font-weight: 500; text-decoration: none;">Start Trial</a></td>
+            <td style="padding: 20px 16px; text-align: center; background: var(--slate-50); border-top: 2px solid var(--warm-border);"><a href="#" style="font-size: 13px; color: var(--accent); font-weight: 500; text-decoration: none;">Choose →</a></td>
+            <td style="padding: 20px 16px; text-align: center; background: var(--slate-50); border-top: 2px solid var(--warm-border);"><a href="#" style="font-size: 13px; color: var(--accent); font-weight: 500; text-decoration: none;">Choose →</a></td>
+            <td style="padding: 20px 16px; text-align: center; background: rgba(29,158,117,0.06); border-top: 2px solid var(--accent);"><a href="#" style="font-size: 13px; background: var(--accent); color: white; font-weight: 600; text-decoration: none; padding: 8px 16px; border-radius: 6px;">Get Started</a></td>
+            <td style="padding: 20px 16px; text-align: center; background: var(--slate-50); border-top: 2px solid var(--warm-border);"><a href="#" style="font-size: 13px; color: var(--accent); font-weight: 500; text-decoration: none;">Choose →</a></td>
+            <td style="padding: 20px 16px; text-align: center; background: var(--slate-50); border-top: 2px solid var(--warm-border);"><a href="#" style="font-size: 13px; color: var(--accent); font-weight: 500; text-decoration: none;">Choose →</a></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="customize" style="background: var(--warm);">
+  <div class="section-inner">
+    <div style="text-align: center; margin-bottom: 56px;">
+      <div class="section-label" style="justify-content: center;">Build your plan</div>
+      <h2 class="section-heading">Configure your <em>custom plan</em></h2>
+      <p class="section-sub" style="margin: 0 auto; text-align: center;">Use our calculator to get an instant estimate for your specific needs, or contact us for enterprise solutions.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; max-width: 960px; margin: 0 auto;">
+
+      <div style="background: white; border-radius: var(--radius-lg); padding: 36px; border: 1px solid var(--warm-border); box-shadow: var(--shadow-card);">
+        <h3 style="font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 28px; letter-spacing: -0.3px;">Configure Your Plan</h3>
+
+        <div style="margin-bottom: 28px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <label style="font-size: 14px; color: var(--text-primary); font-weight: 500;">Estimated Monthly Appointments</label>
+            <span id="appt-val" style="font-size: 14px; font-weight: 700; color: var(--accent); min-width: 36px; text-align: right;">500</span>
+          </div>
+          <input type="range" id="appt-slider" min="50" max="5000" step="50" value="500"
+            style="width: 100%; accent-color: var(--accent); height: 4px; cursor: pointer;">
+          <div style="display: flex; justify-content: space-between; margin-top: 6px;">
+            <span style="font-size: 11px; color: var(--text-muted);">50</span>
+            <span style="font-size: 11px; color: var(--text-muted);">5,000+</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0;">
+          <div class="toggle-row" data-key="voiceai">
+            <span class="toggle-label">Voice AI (Telephone)</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="tog-voiceai" checked onchange="calcQuote()">
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+          <div class="toggle-row" data-key="whatsapp">
+            <span class="toggle-label">WhatsApp AI</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="tog-whatsapp" checked onchange="calcQuote()">
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+          <div class="toggle-row" data-key="reminders">
+            <span class="toggle-label">Appointment Reminders</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="tog-reminders" checked onchange="calcQuote()">
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+          <div class="toggle-row" data-key="multilang">
+            <span class="toggle-label">Multi-language Support</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="tog-multilang" onchange="calcQuote()">
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div>
+            <label style="font-size: 13px; font-weight: 500; color: var(--text-primary); display: block; margin-bottom: 6px;">Analytics Level</label>
+            <select id="sel-analytics" onchange="calcQuote()"
+              style="width: 100%; padding: 11px 14px; border: 1.5px solid var(--slate-200); border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font-body); color: var(--text-primary); background: white; outline: none; cursor: pointer;">
+              <option value="none">None</option>
+              <option value="basic">Basic</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size: 13px; font-weight: 500; color: var(--text-primary); display: block; margin-bottom: 6px;">Support Level</label>
+            <select id="sel-support" onchange="calcQuote()"
+              style="width: 100%; padding: 11px 14px; border: 1.5px solid var(--slate-200); border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font-body); color: var(--text-primary); background: white; outline: none; cursor: pointer;">
+              <option value="community">Community</option>
+              <option value="email">Email</option>
+              <option value="chat">Chat + Email</option>
+              <option value="voice" selected>Chat + Email + Voice</option>
+              <option value="dedicated">Dedicated Support</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="rec-plan-tag" style="margin-top: 20px; padding: 12px 16px; background: var(--teal-50); border-radius: var(--radius-sm); border: 1px solid rgba(29,158,117,0.2); display: flex; align-items: center; gap: 10px;">
+          <svg viewBox="0 0 24 24" width="16" height="16" style="fill: var(--accent); flex-shrink: 0;"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span style="font-size: 13px; color: var(--teal-800);">Recommended: <strong id="rec-plan-name">Professional</strong></span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+
+        <div style="background: white; border-radius: var(--radius-lg); padding: 32px; border: 1px solid var(--warm-border); box-shadow: var(--shadow-card); text-align: center;">
+          <h3 style="font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 20px;">Your Custom Quote</h3>
+          <div style="background: var(--teal-50); border-radius: var(--radius-md); padding: 24px; margin-bottom: 16px; border: 1px solid rgba(29,158,117,0.15);">
+            <div style="font-size: 13px; color: var(--teal-600); margin-bottom: 8px; font-weight: 500;">Estimated Monthly Price</div>
+            <div id="price-display" style="font-family: var(--font-display); font-size: 44px; color: var(--teal-800); line-height: 1; letter-spacing: -1px;">₹10,000</div>
+          </div>
+          <div id="price-breakdown" style="font-size: 13px; color: var(--text-muted); line-height: 1.6;">Based on 500 appointments/month at ₹20/appt</div>
+        </div>
+
+        <div style="background: white; border-radius: var(--radius-lg); padding: 28px; border: 1px solid var(--warm-border); box-shadow: var(--shadow-card);">
+          <h3 style="font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 20px;">Request Custom Quote</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <input type="text" placeholder="Full Name (e.g., Dr. Jane Doe)"
+              style="padding: 11px 14px; border: 1.5px solid var(--slate-200); border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font-body); color: var(--text-primary); outline: none; width: 100%;">
+            <input type="text" placeholder="Organization (Optional)"
+              style="padding: 11px 14px; border: 1.5px solid var(--slate-200); border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font-body); color: var(--text-primary); outline: none; width: 100%;">
+            <input type="email" placeholder="Email Address"
+              style="padding: 11px 14px; border: 1.5px solid var(--slate-200); border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font-body); color: var(--text-primary); outline: none; width: 100%;">
+            <input type="tel" placeholder="Phone Number (e.g., +91 98765 43210)"
+              style="padding: 11px 14px; border: 1.5px solid var(--slate-200); border-radius: var(--radius-sm); font-size: 14px; font-family: var(--font-body); color: var(--text-primary); outline: none; width: 100%;">
+            <button onclick="alert('Quote request sent! Our team will reach out within 24 hours.')"
+              style="display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; background: var(--accent); color: white; font-family: var(--font-body); font-size: 15px; font-weight: 500; padding: 14px; border: none; border-radius: var(--radius-sm); cursor: pointer; transition: background 0.2s; margin-top: 4px;"
+              onmouseover="this.style.background='var(--accent-dark)'" onmouseout="this.style.background='var(--accent)'">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+              Request Custom Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Toggle rows */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--warm-border);
+  }
+
+  .toggle-label {
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 400;
+  }
+
+  .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; }
+  .toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+  .toggle-track {
+    position: absolute; inset: 0;
+    background: var(--slate-200);
+    border-radius: 100px;
+    transition: background 0.2s;
+  }
+
+  .toggle-track::before {
+    content: '';
+    position: absolute;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: white;
+    top: 3px; left: 3px;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+
+  .toggle-switch input:checked + .toggle-track { background: var(--accent); }
+  .toggle-switch input:checked + .toggle-track::before { transform: translateX(20px); }
+
+  /* Compare table hover */
+  #compare-table-body tr:hover td { background: var(--slate-50) !important; }
+  #compare-table-body tr:hover td:nth-child(5) { background: rgba(29,158,117,0.07) !important; }
+
+  @media (max-width: 860px) {
+    #customize .section-inner > div > div:first-child,
+    #customize .section-inner > div > div:last-child { grid-column: 1 / -1; }
+    #customize .section-inner > div { grid-template-columns: 1fr !important; }
+  }
+</style>
+
+<script>
+  // ── Compare table data ──
+  const compareData = [
+    {
+      label: 'WhatsApp AI',
+      vals: ['Text Only', 'Voice + Text', 'Voice + Text', 'Voice + Text', 'Voice + Text', 'Voice + Text'],
+      type: 'text'
+    },
+    {
+      label: 'Telephone Voice AI',
+      vals: [false, false, false, false, true, true],
+      type: 'bool'
+    },
+    {
+      label: 'Multi-language Support',
+      vals: [false, true, true, true, 'Single', '10+ Languages'],
+      type: 'mixed'
+    },
+    {
+      label: 'WhatsApp Text Reminders',
+      vals: [true, false, true, true, true, true],
+      type: 'bool'
+    },
+    {
+      label: 'Telephone Voice Reminders',
+      vals: [false, false, false, true, true, true],
+      type: 'bool'
+    },
+    {
+      label: 'Analytics',
+      vals: ['None', 'Basic', 'Medium', 'High', 'High', 'High'],
+      type: 'text'
+    },
+    {
+      label: 'Tech Support',
+      vals: ['Community', 'Email', 'Chat + Email', 'Chat + Email + Voice', 'Chat + Email + Voice', 'Dedicated'],
+      type: 'text'
+    },
+    {
+      label: 'Calendar / Software Sync',
+      vals: [false, false, false, false, true, true],
+      type: 'bool'
+    }
+  ];
+
+  const tick = `<span style="color:#1D9E75;font-size:16px;font-weight:700;">✓</span>`;
+  const cross = `<span style="color:#E24B4A;font-size:14px;">✗</span>`;
+
+  function renderVal(val, isPop) {
+    const bg = isPop ? 'background:rgba(29,158,117,0.03);border-left:none;border-right:none;' : '';
+    const base = `padding:16px 16px;text-align:center;border-bottom:1px solid #EBE5DC;font-size:13px;color:var(--text-secondary);${bg}`;
+    if (val === true) return `<td style="${base}">${tick}</td>`;
+    if (val === false) return `<td style="${base}">${cross}</td>`;
+    return `<td style="${base}">${val}</td>`;
+  }
+
+  const tbody = document.getElementById('compare-table-body');
+  compareData.forEach((row, ri) => {
+    const rowBg = ri % 2 === 0 ? 'background:white;' : 'background:#F8FAFB;';
+    let html = `<tr>`;
+    html += `<td style="padding:16px 24px;font-size:14px;color:var(--text-primary);border-bottom:1px solid #EBE5DC;font-weight:400;${rowBg}">${row.label}</td>`;
+    row.vals.forEach((v, i) => {
+      const isPop = i === 3;
+      html += renderVal(v, isPop);
+    });
+    html += `</tr>`;
+    tbody.innerHTML += html;
+  });
+
+  // ── Price calculator ──
+  const rateMap = {
+    base: { voiceai: 15, whatsapp: 3, reminders: 2, multilang: 5 },
+    analytics: { none: 0, basic: 0, medium: 1, high: 2 },
+    support: { community: 0, email: 0, chat: 0, voice: 1, dedicated: 3 }
+  };
+
+  const planNames = [
+    { max: 3, name: 'Starter' },
+    { max: 5, name: 'Essential' },
+    { max: 10, name: 'Professional' },
+    { max: 20, name: 'Voice AI Pro' },
+    { max: 30, name: 'Voice AI Premium' },
+    { max: Infinity, name: 'Custom Enterprise' }
+  ];
+
+  function calcQuote() {
+    const appts = parseInt(document.getElementById('appt-slider').value);
+    document.getElementById('appt-val').textContent = appts.toLocaleString('en-IN');
+
+    let rate = 0;
+    if (document.getElementById('tog-voiceai').checked) rate += rateMap.base.voiceai;
+    if (document.getElementById('tog-whatsapp').checked) rate += rateMap.base.whatsapp;
+    if (document.getElementById('tog-reminders').checked) rate += rateMap.base.reminders;
+    if (document.getElementById('tog-multilang').checked) rate += rateMap.base.multilang;
+    rate += rateMap.analytics[document.getElementById('sel-analytics').value];
+    rate += rateMap.support[document.getElementById('sel-support').value];
+
+    rate = Math.max(rate, 3);
+    const total = appts * rate;
+
+    document.getElementById('price-display').textContent = '₹' + total.toLocaleString('en-IN');
+    document.getElementById('price-breakdown').textContent = `Based on ${appts.toLocaleString('en-IN')} appointments/month at ₹${rate}/appt`;
+
+    const plan = planNames.find(p => rate <= p.max) || planNames[planNames.length - 1];
+    document.getElementById('rec-plan-name').textContent = plan.name;
+  }
+
+  document.getElementById('appt-slider').addEventListener('input', calcQuote);
+  calcQuote();
+</script>
+
+<section class="section testimonials-bg">
+  <div class="section-inner">
+    <div style="text-align: center; margin-bottom: 60px;">
+      <div class="section-label" style="justify-content: center;">What clinics say</div>
+      <h2 class="section-heading">Loved by <em>healthcare teams</em></h2>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Our no-show rate dropped dramatically after using Medignite. The WhatsApp reminders in Telugu made a huge difference for our patients."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SR</div>
+          <div>
+            <div class="testi-name">Dr. Suresh Reddy</div>
+            <div class="testi-role">General Physician, Hyderabad</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"My receptionist used to spend 3 hours a day on appointment calls. Now Medignite handles 95% of it. The AI sounds incredibly natural."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">PM</div>
+          <div>
+            <div class="testi-name">Dr. Priya Menon</div>
+            <div class="testi-role">Pediatrician, Chennai</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">"Setting up took just 2 days. The integration with our Google Calendar was seamless and the support team was available throughout."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">AK</div>
+          <div>
+            <div class="testi-name">Dr. Arjun Kumar</div>
+            <div class="testi-role">Diagnostic Lab, Bengaluru</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-bg-accent"></div>
+  <div class="cta-inner">
+    <h2 class="cta-heading">Start your free <em>14-day trial</em> today</h2>
+    <p class="cta-sub">No credit card required. No complex setup. Just a smarter clinic from day one.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-cta-primary">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        Request Demo
+      </a>
+      <a href="#" class="btn-cta-ghost">Start Free Trial →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section contact-bg" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label">Get in touch</div>
+        <h2 class="section-heading">Let's talk about <em>your clinic</em></h2>
+        <p class="section-sub" style="margin-bottom: 40px;">Have questions or want a personalized demo? Our team responds within one business day.</p>
+
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">team@aignite.biz</div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+91 9686661415</div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">India — serving clinics nationwide</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 24px; color: var(--text-primary); letter-spacing: -0.3px;">Send us a message</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Dr. Jane Doe">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" class="form-input" placeholder="+91 98765 43210">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="you@yourclinic.com">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Organization</label>
+          <input type="text" class="form-input" placeholder="Sunrise Clinic (optional)">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Plan Interest</label>
+          <select class="form-select">
+            <option value="">Select a plan</option>
+            <option>Trial (Free, 14 days)</option>
+            <option>Starter (₹3/appt)</option>
+            <option>Essential (₹5/appt)</option>
+            <option>Professional (₹10/appt)</option>
+            <option>Voice AI Pro (₹20/appt)</option>
+            <option>Voice AI Premium (₹30/appt)</option>
+            <option>Custom / Enterprise</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell us about your clinic and how we can help…"></textarea>
+        </div>
+
+        <button class="form-submit">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+          Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="about">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          </div>
+          <span class="footer-logo-text">Medignite</span>
+        </a>
+        <p class="footer-tagline">Making Clinics, Hospitals & Healthcare Smarter and More Connected — Anytime, Anywhere. Built for India.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" title="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
+          </a>
+          <a href="#" class="footer-social" title="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Product</div>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#">Compare Plans</a></li>
+          <li><a href="#">Customize Plan</a></li>
+          <li><a href="#">Dashboard Demo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">HIPAA Compliance</a></li>
+          <li><a href="#">Data Processing</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Medignite by AIGnite. All rights reserved.</div>
+      <div class="footer-hipaa">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        <span class="footer-hipaa-text">HIPAA Compliant · Secure by default</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Nav shadow on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 20
+      ? '0 4px 24px rgba(13,27,42,0.08)'
+      : 'none';
+  });
+
+  // Animate chart bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeUp 0.6s ease both';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.feature-cell, .price-card, .testi-card, .step').forEach(el => {
+    observer.observe(el);
+  });
+
+   // ── SPOTLIGHT MOUSE TRACKER ──
+  const heroSection = document.querySelector('.hero');
+  const hoverGrid = document.querySelector('.hover-grid');
+
+  if (heroSection && hoverGrid) {
+    heroSection.addEventListener('mousemove', (e) => {
+      // Find where the mouse is relative to the hero section
+      const rect = heroSection.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      // Send those X and Y coordinates to the CSS mask
+      hoverGrid.style.setProperty('--mouse-x', `${x}px`);
+      hoverGrid.style.setProperty('--mouse-y', `${y}px`);
+    });
+  }
+
+</script>
+</body>
+</html>

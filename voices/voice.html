@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice AI Settings — Medignite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --teal-50: #E1F5EE;
+            --teal-100: #9FE1CB;
+            --teal-200: #5DCAA5;
+            --teal-400: #1D9E75;
+            --teal-600: #0F6E56;
+            --teal-800: #085041;
+            --teal-900: #04342C;
+
+            --slate-50: #F8FAFB;
+            --slate-100: #EEF2F6;
+            --slate-200: #DCE4EE;
+            --slate-300: #CBD5E1;
+            --slate-400: #8FA3B8;
+            --slate-600: #4A6580;
+            --slate-800: #1E2E42;
+            --slate-900: #0D1B2A;
+
+            --accent: #1D9E75;
+            --accent-light: #E1F5EE;
+            --accent-dark: #0F6E56;
+
+            --warm: #F9F6F2;
+            --warm-border: #EBE5DC;
+
+            --text-primary: #0D1B2A;
+            --text-secondary: #4A6580;
+            --text-muted: #8FA3B8;
+
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+
+            --shadow-card: 0 2px 24px rgba(13, 27, 42, 0.07), 0 1px 4px rgba(13, 27, 42, 0.05);
+            --shadow-hero: 0 24px 80px rgba(15,110,86,0.12), 0 8px 32px rgba(13,27,42,0.08);
+            --shadow-btn: 0 10px 28px rgba(29, 158, 117, 0.28);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--warm);
+            color: var(--text-primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar {
+            width: 260px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--warm-border);
+            z-index: 100;
+        }
+
+        .logo-area {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(29, 158, 117, 0.2);
+        }
+
+        .logo-icon svg { width: 16px; height: 16px; fill: white; }
+
+        .logo-text { display: flex; flex-direction: column; }
+        .brand-miracle { font-family: var(--font-display); font-size: 24px; color: var(--text-primary); line-height: 1; letter-spacing: -0.3px; }
+        .brand-sub { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; font-weight: 600; }
+
+        .sidebar-nav { padding: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius-sm); color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: all 0.2s; font-size: 14px;}
+        .nav-item:hover { background: var(--slate-50); color: var(--text-primary); }
+        .nav-item.active { background: var(--accent-light); color: var(--accent-dark); font-weight: 600;}
+        .nav-item i { width: 20px; font-size: 18px; text-align: center; }
+
+        /* ─── MAIN CONTENT ─── */
+        .content-area { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-y: auto; scroll-behavior: smooth; }
+        
+        .topbar {
+            height: 72px;
+            background: rgba(249, 246, 242, 0.75);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--warm-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .topbar-search {
+            display: flex; align-items: center; gap: 10px;
+            background: white; border: 1.5px solid var(--slate-200); border-radius: 10px;
+            padding: 8px 16px; width: 300px; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .topbar-search:focus-within {
+            border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1);
+        }
+        .topbar-search input { border: none; outline: none; background: transparent; width: 100%; font-family: var(--font-body); font-size: 13px; }
+        .topbar-search i { color: var(--text-muted); font-size: 14px; }
+
+        .topbar-actions { display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .branch-dropdown {
+            display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-primary);
+            cursor: pointer; padding: 6px 12px; border-radius: 8px; transition: background 0.2s;
+        }
+        .branch-dropdown:hover { background: rgba(13, 27, 42, 0.05); }
+
+        .btn-icon {
+            width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary); background: transparent; border: none; cursor: pointer; transition: 0.2s;
+        }
+        .btn-icon:hover { background: white; color: var(--text-primary); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+        .main-content { padding: 40px; max-width: 1000px; margin: 0 auto; width: 100%; }
+
+        .page-header { margin-bottom: 32px; }
+        .page-header h1 { font-family: var(--font-display); font-size: 42px; color: var(--text-primary); margin-bottom: 6px; letter-spacing: -1px; }
+        .page-header h1 em { color: var(--accent); font-style: italic; }
+        .page-header p { color: var(--text-secondary); font-size: 15px; font-weight: 300; }
+
+        /* ─── SETTINGS SECTIONS ─── */
+        .enable-card {
+            background: var(--teal-50); border: 1.5px solid var(--teal-100);
+            border-radius: var(--radius-md); padding: 24px 32px; margin-bottom: 32px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(29, 158, 117, 0.06);
+        }
+        .enable-card h3 { font-size: 18px; color: var(--teal-900); font-weight: 600; margin-bottom: 4px; }
+        .enable-card p { font-size: 14px; color: var(--teal-800); opacity: 0.8; }
+
+        .settings-card {
+            background: white; border-radius: var(--radius-md);
+            border: 1.5px solid var(--slate-100); padding: 40px; margin-bottom: 32px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+        .split-grid .settings-card { margin-bottom: 0; }
+
+        .form-eyebrow {
+            display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600;
+            letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+        }
+        .form-eyebrow i { font-size: 14px; }
+
+        .section-header { margin-bottom: 32px; border-bottom: 1px solid var(--slate-100); padding-bottom: 24px; }
+        .section-header h2 { font-family: var(--font-display); font-size: 30px; color: var(--text-primary); margin-bottom: 6px; letter-spacing: -0.5px; }
+        .section-header h2 em { font-style: italic; color: var(--accent); }
+        .section-header p { color: var(--text-secondary); font-size: 14px; font-weight: 300; }
+
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .form-full { grid-column: span 2; }
+
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 13px; font-weight: 500; color: var(--text-primary); letter-spacing: 0.1px; }
+        .form-group .help-text { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        
+        .form-field {
+            width: 100%; padding: 12px 16px; border: 1.5px solid var(--slate-200); border-radius: var(--radius-sm);
+            font-size: 14px; font-family: var(--font-body); color: var(--text-primary);
+            background: white; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-field.monospace { font-family: 'Consolas', 'Courier New', monospace; font-size: 13px; }
+        .form-field::placeholder { color: var(--slate-400); }
+        .form-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1); }
+        .form-field[readonly] { background: var(--slate-50); color: var(--text-secondary); cursor: not-allowed; }
+
+        textarea.form-field { resize: vertical; min-height: 80px; }
+
+        select.form-field {
+            appearance: none; padding-right: 36px;
+            background-image: url('data:image/svg+xml;utf8,<svg fill=%238FA3B8 viewBox=0 0 24 24 xmlns=http://www.w3.org/2000/svg><path d=M7 10l5 5 5-5z/></svg>');
+            background-repeat: no-repeat; background-position: right 12px center; background-size: 16px; cursor: pointer;
+        }
+
+        .input-wrap { position: relative; width: 100%; }
+        .input-action {
+            position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; cursor: pointer; color: var(--text-muted);
+            display: flex; align-items: center; justify-content: center; padding: 4px; transition: color 0.2s;
+        }
+        .input-action:hover { color: var(--accent); }
+        .input-action i { font-size: 16px; }
+
+        /* Range Slider Styling */
+        .range-wrap { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+        .range-slider {
+            -webkit-appearance: none; width: 100%; height: 6px; border-radius: 3px;
+            background: var(--slate-200); outline: none;
+        }
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 18px; height: 18px; border-radius: 50%; background: var(--accent);
+            cursor: pointer; transition: transform 0.1s; box-shadow: 0 2px 4px rgba(29, 158, 117, 0.3);
+        }
+        .range-slider::-webkit-slider-thumb:hover { transform: scale(1.1); }
+        .range-value { font-size: 13px; font-weight: 500; color: var(--text-secondary); width: 30px; text-align: right; }
+
+        /* Toggle Switch */
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--slate-300); transition: .4s; border-radius: 34px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+        input:checked + .slider { background-color: var(--accent); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        /* Buttons */
+        .action-footer {
+            position: sticky; bottom: 0; background: rgba(249, 246, 242, 0.85); backdrop-filter: blur(16px);
+            padding: 24px 40px; border-top: 1px solid var(--warm-border);
+            display: flex; justify-content: flex-end; align-items: center; gap: 16px; z-index: 100;
+        }
+        .btn-outline {
+            background: transparent; color: var(--text-primary); border: 1.5px solid var(--slate-200); padding: 12px 24px;
+            border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .btn-outline:hover { background: var(--slate-50); border-color: var(--slate-300); }
+
+        .btn-primary {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: var(--accent); color: white; border: none; padding: 14px 28px;
+            border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500;
+            cursor: pointer; transition: all 0.22s; box-shadow: var(--shadow-btn); position: relative; overflow: hidden;
+        }
+        .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent); pointer-events: none; }
+        .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+        .btn-primary:active { transform: translateY(0); box-shadow: none; }
+
+        @media (max-width: 1024px) {
+            .split-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="#" class="logo-area">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+            </div>
+            <div class="logo-text">
+                <span class="brand-miracle">Medignite</span>
+                <span class="brand-sub">Healthcare OS</span>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="#" class="nav-item"><i class="far fa-calendar-alt"></i> Appointments</a>
+            <a href="#" class="nav-item"><i class="fas fa-file-invoice-dollar"></i> Invoices</a>
+            <a href="#" class="nav-item"><i class="fas fa-stethoscope"></i> Consultation</a>
+            <a href="#" class="nav-item"><i class="fas fa-exclamation-triangle"></i> Emergency</a>
+            <a href="#" class="nav-item"><i class="fas fa-pills"></i> Pharmacy</a>
+            <a href="#" class="nav-item"><i class="fas fa-microscope"></i> Lab</a>
+            <a href="#" class="nav-item"><i class="fas fa-user-md"></i> Doctors & Schedules</a>
+            <a href="#" class="nav-item"><i class="fas fa-users"></i> Patients</a>
+            <a href="#" class="nav-item"><i class="fas fa-bell"></i> Notifications</a>
+            <a href="#" class="nav-item"><i class="fas fa-question-circle"></i> Help Center</a>
+            <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            <div style="margin-top: auto;">
+                <a href="../staff/staff.html" class="nav-item"><i class="fas fa-user-tie"></i> Staff Management</a>
+                <a href="#" class="nav-item active"><i class="fas fa-microphone"></i> Voice AI Settings</a>
+            </div>
+        </nav>
+    </aside>
+
+    <div class="content-area">
+        <header class="topbar">
+            <div class="topbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search voices...">
+            </div>
+            
+            <div class="topbar-actions">
+                <div class="branch-dropdown">
+                    <i class="fas fa-hospital" style="color: var(--slate-400);"></i>
+                    Seegehalli/Whitefield Branch
+                    <i class="fas fa-chevron-down" style="font-size: 10px; color: var(--slate-400);"></i>
+                </div>
+                <button class="btn-icon"><i class="far fa-bell"></i></button>
+                <div style="width: 36px; height: 36px; border-radius: 8px; background: var(--teal-50); border: 1.5px solid var(--teal-100); display: flex; align-items: center; justify-content: center; color: var(--teal-800); font-weight: bold; font-size: 14px;">SB</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Voice AI <em>Configuration</em></h1>
+                <p>Manage telephony integration, AI personas, voices, and call behavior for the voice assistant.</p>
+            </div>
+
+            <!-- Master Toggle -->
+            <div class="enable-card">
+                <div>
+                    <h3>Enable Voice AI Assistant</h3>
+                    <p>Turn the voice agent on or off for your inbound numbers.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- Persona & Behavior -->
+            <section class="settings-card">
+                <div class="form-eyebrow"><i class="far fa-comment-dots"></i> Persona</div>
+                <div class="section-header">
+                    <h2>Agent Persona & <em>Behavior</em></h2>
+                    <p>Configure how the AI behaves and what it says.</p>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label>Welcome Message</label>
+                    <textarea class="form-field" rows="2" placeholder="Hello, welcome to our clinic! How can I help you today?">Hello, welcome to Miracle Women & Children's hospital! How can I help you today?</textarea>
+                    <p class="help-text">The first thing the AI says when a patient calls.</p>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 24px;">
+                    <label>Agent System Prompt (Instructions)</label>
+                    <textarea class="form-field monospace" rows="5" placeholder="You are a helpful medical receptionist...">You are a helpful and empathetic medical receptionist. 
+Your goal is to assist patients with booking appointments, providing clinic timings, and answering basic FAQs.
+Always speak warmly and clearly. Do not provide medical advice under any circumstances.</textarea>
+                    <p class="help-text">Detailed instructions, rules, and constraints for the LLM.</p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Escalation Transfer Number</label>
+                        <input type="text" class="form-field" placeholder="+91..." value="+91 8066116611">
+                        <p class="help-text">Where to transfer calls if the AI gets stuck.</p>
+                    </div>
+                    <div class="form-group">
+                        <label>LLM Model</label>
+                        <select class="form-field">
+                            <option>GPT-4o (Optimized)</option>
+                            <option>GPT-4 Turbo</option>
+                            <option>Claude 3.5 Sonnet</option>
+                        </select>
+                        <p class="help-text">Select the intelligence engine.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Split Grid for Voice & Telephony -->
+            <div class="split-grid">
+                
+                <!-- Voice TTS & STT -->
+                <section class="settings-card">
+                    <div class="form-eyebrow" style="color: #8b5cf6;"><i class="fas fa-microphone-alt"></i> Generation</div>
+                    <div class="section-header" style="border-bottom: none; margin-bottom: 16px; padding-bottom: 0;">
+                        <h2 style="font-size: 24px;">Voice & <em>Speech</em> (TTS & STT)</h2>
+                        <p>Synthesized voice and speech recognition settings.</p>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label>Voice ID / Name</label>
+                        <input type="text" class="form-field" placeholder="e.g., en-US-Journey-F" value="en-IN-Standard-A">
+                    </div>
+
+                    <div class="form-grid" style="gap: 16px; margin-bottom: 24px;">
+                        <div class="form-group">
+                            <label>Gender</label>
+                            <select class="form-field">
+                                <option selected>Female</option>
+                                <option>Male</option>
+                                <option>Neutral</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>STT Language</label>
+                            <select class="form-field">
+                                <option selected>English (India)</option>
+                                <option>English (US)</option>
+                                <option>Hindi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label>Speaking Rate</label>
+                        <div class="range-wrap">
+                            <input type="range" class="range-slider" min="0.5" max="2" step="0.1" value="1.0" oninput="document.getElementById('rate-val').innerText = this.value + 'x'">
+                            <span class="range-value" id="rate-val">1.0x</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Voice Pitch</label>
+                        <div class="range-wrap">
+                            <input type="range" class="range-slider" min="-20" max="20" step="1" value="0" oninput="document.getElementById('pitch-val').innerText = this.value">
+                            <span class="range-value" id="pitch-val">0</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Telephony & SIP -->
+                <section class="settings-card">
+                    <div class="form-eyebrow" style="color: #3b82f6;"><i class="fas fa-phone-alt"></i> Integration</div>
+                    <div class="section-header" style="border-bottom: none; margin-bottom: 16px; padding-bottom: 0;">
+                        <h2 style="font-size: 24px;">Telephony & <em>SIP Trunks</em></h2>
+                        <p>LiveKit SIP trunks and Vobiz SIP credentials.</p>
+                    </div>
+
+                    <div class="form-grid" style="gap: 16px; margin-bottom: 20px;">
+                        <div class="form-group">
+                            <label>Inbound Trunk ID</label>
+                            <input type="text" class="form-field monospace" placeholder="ST_..." value="ST_8f9a2b1c">
+                        </div>
+                        <div class="form-group">
+                            <label>Outbound Trunk ID</label>
+                            <input type="text" class="form-field monospace" placeholder="ST_..." value="ST_3d4e5f6g">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label>Vobiz SIP URI/Domain</label>
+                        <input type="text" class="form-field" placeholder="sip.vobiz.ai" value="sip.vobiz.ai">
+                    </div>
+
+                    <div class="form-grid" style="gap: 16px; margin-bottom: 24px;">
+                        <div class="form-group">
+                            <label>SIP Username</label>
+                            <input type="text" class="form-field" placeholder="miraclecare" value="miraclecarehospital">
+                        </div>
+                        <div class="form-group">
+                            <label>SIP Password</label>
+                            <div class="input-wrap">
+                                <input type="password" class="form-field" value="secretpassword123">
+                                <button class="input-action toggle-pw"><i class="far fa-eye"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid" style="gap: 16px;">
+                        <div class="form-group">
+                            <label>Silence Timeout (sec)</label>
+                            <select class="form-field">
+                                <option>15</option>
+                                <option selected>30</option>
+                                <option>45</option>
+                                <option>60</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Duration (sec)</label>
+                            <input type="number" class="form-field" value="300">
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Developer API Settings -->
+            <section class="settings-card">
+                <div class="form-eyebrow" style="color: #f59e0b;"><i class="fas fa-code"></i> Advanced</div>
+                <div class="section-header" style="border-bottom: none; margin-bottom: 16px; padding-bottom: 0;">
+                    <h2 style="font-size: 24px;">Developer API <em>Settings</em></h2>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>API Base URL</label>
+                        <input type="url" class="form-field monospace" placeholder="https://api.example.com" value="https://api.medignite.care/v1/voice">
+                    </div>
+                    <div class="form-group">
+                        <label>External Assistant ID</label>
+                        <input type="text" class="form-field monospace" placeholder="UUID or ID string" value="ast_01H8XBV">
+                    </div>
+                </div>
+            </section>
+
+            <div style="height: 40px;"></div>
+        </main>
+
+        <div class="action-footer">
+            <button class="btn-outline">Discard Changes</button>
+            <button class="btn-primary">
+                <i class="fas fa-save"></i> Save Configuration
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        document.querySelectorAll('.toggle-pw').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const input = this.parentElement.querySelector('input');
+                const i = this.querySelector('i');
+                if (input && input.type === 'password') {
+                    input.type = 'text';
+                    i.classList.replace('fa-eye', 'fa-eye-slash');
+                    i.style.color = 'var(--accent)';
+                } else if (input) {
+                    input.type = 'password';
+                    i.classList.replace('fa-eye-slash', 'fa-eye');
+                    i.style.color = 'var(--slate-400)';
+                }
+            });
+        });
+
+        // Add dynamic CSS to update the range slider track color based on value
+        const sliders = document.querySelectorAll('.range-slider');
+        function updateSliderTrack(slider) {
+            const val = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+            slider.style.background = `linear-gradient(to right, var(--accent) ${val}%, var(--slate-200) ${val}%)`;
+        }
+        
+        sliders.forEach(slider => {
+            updateSliderTrack(slider);
+            slider.addEventListener('input', () => updateSliderTrack(slider));
+        });
+    </script>
+</body>
+
+</html>

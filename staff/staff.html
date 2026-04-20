@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management — Medignite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --teal-50: #E1F5EE;
+            --teal-100: #9FE1CB;
+            --teal-200: #5DCAA5;
+            --teal-400: #1D9E75;
+            --teal-600: #0F6E56;
+            --teal-800: #085041;
+            --teal-900: #04342C;
+
+            --slate-50: #F8FAFB;
+            --slate-100: #EEF2F6;
+            --slate-200: #DCE4EE;
+            --slate-300: #CBD5E1;
+            --slate-400: #8FA3B8;
+            --slate-600: #4A6580;
+            --slate-800: #1E2E42;
+            --slate-900: #0D1B2A;
+
+            --accent: #1D9E75;
+            --accent-light: #E1F5EE;
+            --accent-dark: #0F6E56;
+
+            --warm: #F9F6F2;
+            --warm-border: #EBE5DC;
+
+            --text-primary: #0D1B2A;
+            --text-secondary: #4A6580;
+            --text-muted: #8FA3B8;
+
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 22px;
+
+            --shadow-card: 0 2px 24px rgba(13, 27, 42, 0.07), 0 1px 4px rgba(13, 27, 42, 0.05);
+            --shadow-hero: 0 24px 80px rgba(15,110,86,0.12), 0 8px 32px rgba(13,27,42,0.08);
+            --shadow-btn: 0 10px 28px rgba(29, 158, 117, 0.28);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--warm);
+            color: var(--text-primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar {
+            width: 260px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--warm-border);
+            z-index: 100;
+        }
+
+        .logo-area {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--teal-400), var(--teal-600));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(29, 158, 117, 0.2);
+        }
+
+        .logo-icon svg { width: 16px; height: 16px; fill: white; }
+
+        .logo-text { display: flex; flex-direction: column; }
+        .brand-miracle { font-family: var(--font-display); font-size: 24px; color: var(--text-primary); line-height: 1; letter-spacing: -0.3px; }
+        .brand-sub { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; font-weight: 600; }
+
+        .sidebar-nav { padding: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius-sm); color: var(--text-secondary); text-decoration: none; font-weight: 500; transition: all 0.2s; font-size: 14px;}
+        .nav-item:hover { background: var(--slate-50); color: var(--text-primary); }
+        .nav-item.active { background: var(--accent-light); color: var(--accent-dark); font-weight: 600;}
+        .nav-item i { width: 20px; font-size: 18px; text-align: center; }
+
+        /* ─── MAIN CONTENT ─── */
+        .content-area { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-y: auto; scroll-behavior: smooth; }
+        
+        .topbar {
+            height: 72px;
+            background: rgba(249, 246, 242, 0.75);
+            backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--warm-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .topbar-search {
+            display: flex; align-items: center; gap: 10px;
+            background: white; border: 1.5px solid var(--slate-200); border-radius: 10px;
+            padding: 8px 16px; width: 300px; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .topbar-search:focus-within {
+            border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1);
+        }
+        .topbar-search input { border: none; outline: none; background: transparent; width: 100%; font-family: var(--font-body); font-size: 13px; }
+        .topbar-search i { color: var(--text-muted); font-size: 14px; }
+
+        .topbar-actions {
+            display: flex; align-items: center; justify-content: center; gap: 20px;
+        }
+
+        .branch-dropdown {
+            display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text-primary);
+            cursor: pointer; padding: 6px 12px; border-radius: 8px; transition: background 0.2s;
+        }
+        .branch-dropdown:hover { background: rgba(13, 27, 42, 0.05); }
+
+        .btn-icon {
+            width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+            color: var(--text-secondary); background: transparent; border: none; cursor: pointer; transition: 0.2s;
+        }
+        .btn-icon:hover { background: white; color: var(--text-primary); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+
+        .main-content { padding: 40px; max-width: 1300px; margin: 0 auto; width: 100%; }
+
+        .page-header-row {
+            display: flex; align-items: flex-end; justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 { font-family: var(--font-display); font-size: 42px; color: var(--text-primary); margin-bottom: 6px; letter-spacing: -1px; }
+        .page-header h1 em { color: var(--accent); font-style: italic; }
+        .page-header p { color: var(--text-secondary); font-size: 15px; font-weight: 300; }
+
+        .btn-primary {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            background: var(--accent); color: white; border: none; padding: 12px 24px;
+            border-radius: var(--radius-sm); font-family: var(--font-body); font-size: 14px; font-weight: 500;
+            cursor: pointer; transition: all 0.22s; box-shadow: var(--shadow-btn); position: relative; overflow: hidden;
+        }
+        .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent); pointer-events: none; }
+        .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+        .btn-primary:active { transform: translateY(0); box-shadow: none; }
+
+        /* ─── DATA TABLE ─── */
+        .table-card {
+            background: white; border-radius: var(--radius-md);
+            border: 1.5px solid var(--slate-200); box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .staff-table { width: 100%; border-collapse: collapse; text-align: left; }
+        .staff-table th {
+            padding: 16px 16px; background: var(--slate-50); color: var(--text-secondary);
+            font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+            border-bottom: 1.5px solid var(--slate-200); position: sticky; top: 0;
+        }
+        
+        .staff-table td {
+            padding: 20px 16px; border-bottom: 1px solid var(--slate-100);
+            vertical-align: middle; color: var(--text-primary); font-size: 14px;
+        }
+        .staff-table tr:last-child td { border-bottom: none; }
+        .staff-table tr:hover td { background: var(--slate-50); }
+
+        .staff-name { font-weight: 600; color: var(--text-primary); }
+        .staff-email { color: var(--text-muted); font-size: 13px; margin-top: 4px; line-height: 1.4; word-break: break-word; max-width: 200px; }
+        .staff-phone { color: var(--text-secondary); }
+
+        /* Badges */
+        .badge {
+            display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 100px;
+            font-size: 11px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase;
+        }
+        .badge-branch-admin { background: var(--slate-100); color: var(--slate-600); border: 1px solid var(--slate-200); }
+        .badge-org-admin { background: var(--teal-50); color: var(--teal-800); border: 1px solid var(--teal-100); }
+        
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+            border-radius: 100px; font-size: 12px; font-weight: 600;
+            background: var(--teal-50); color: var(--teal-800);
+        }
+
+        /* Branch Tags (Professional Style) */
+        .branch-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+        .branch-badge {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--slate-50); border: 1px solid var(--slate-200);
+            padding: 4px 10px; border-radius: 6px; font-size: 12px;
+            color: var(--text-secondary); font-weight: 500; line-height: 1.4;
+            transition: all 0.2s; white-space: nowrap;
+        }
+        .branch-badge:hover { border-color: var(--slate-300); color: var(--text-primary); background: white; }
+        
+        .branch-badge.all-branches {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--teal-50); border: 1px solid var(--teal-100);
+            padding: 4px 10px; border-radius: 6px; font-size: 12px;
+            color: var(--teal-800); font-weight: 600; white-space: nowrap;
+        }
+
+        /* Actions */
+        .action-flex { display: flex; align-items: center; gap: 8px; }
+        .action-btn {
+            width: 32px; height: 32px; border-radius: 8px; border: 1px solid transparent;
+            background: transparent; color: var(--text-muted); display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .action-btn:hover { border-color: var(--slate-200); background: white; color: var(--text-primary); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .action-btn.delete:hover { border-color: #fca5a5; background: #fef2f2; color: #dc2626; }
+
+        /* ─── MODALS ─── */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(13, 27, 42, 0.4); backdrop-filter: blur(8px);
+            display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        
+        .modal-container {
+            background: white; width: 100%; max-width: 520px; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-hero); overflow: hidden;
+            transform: translateY(20px) scale(0.98); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0; display: flex; flex-direction: column; max-height: 90vh;
+        }
+        .modal-overlay.active .modal-container { transform: translateY(0) scale(1); opacity: 1; }
+        
+        .modal-header { padding: 32px 32px 24px; border-bottom: 1px solid var(--slate-100); display: flex; justify-content: space-between; align-items: flex-start; flex-shrink: 0; }
+        .modal-header h2 { font-family: var(--font-display); font-size: 32px; color: var(--text-primary); margin-bottom: 6px; line-height: 1; }
+        .modal-header p { font-size: 14px; color: var(--text-secondary); font-weight: 300; }
+        
+        .close-modal { background: none; border: none; font-size: 24px; color: var(--slate-400); cursor: pointer; transition: color 0.2s; margin-top: -4px;}
+        .close-modal:hover { color: var(--text-primary); }
+        
+        .modal-body { padding: 32px; overflow-y: auto; flex: 1; }
+        .modal-footer { padding: 24px 32px; background: var(--warm); display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid var(--warm-border); flex-shrink: 0; }
+
+        .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+        .form-group:last-child { margin-bottom: 0; }
+        .form-group label { font-size: 13px; font-weight: 500; color: var(--text-primary); letter-spacing: 0.1px; }
+        .form-group label span { color: #E24B4A; }
+        
+        .form-field {
+            width: 100%; padding: 12px 16px;
+            border: 1.5px solid var(--slate-200); border-radius: var(--radius-sm);
+            font-size: 14px; font-family: var(--font-body); color: var(--text-primary);
+            background: white; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-field::placeholder { color: var(--text-muted); }
+        .form-field:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1); }
+
+        select.form-field {
+            appearance: none; padding-right: 36px;
+            background-image: url('data:image/svg+xml;utf8,<svg fill=%238FA3B8 viewBox=0 0 24 24 xmlns=http://www.w3.org/2000/svg><path d=M7 10l5 5 5-5z/></svg>');
+            background-repeat: no-repeat; background-position: right 12px center; background-size: 16px;
+            cursor: pointer;
+        }
+
+        .branch-checkboxes {
+            border: 1px solid var(--slate-200); border-radius: var(--radius-sm);
+            max-height: 180px; overflow-y: auto; background: var(--slate-50);
+        }
+        .branch-checkbox-item {
+            display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px;
+            border-bottom: 1px solid var(--slate-200); cursor: pointer; transition: background 0.2s;
+        }
+        .branch-checkbox-item:last-child { border-bottom: none; }
+        .branch-checkbox-item:hover { background: white; }
+        
+        .branch-checkbox-item input[type="checkbox"] {
+            width: 16px; height: 16px; accent-color: var(--accent); margin-top: 2px;
+        }
+        .branch-checkbox-text { font-size: 13px; color: var(--text-primary); font-weight: 500; line-height: 1.4; }
+        .branch-checkbox-text span { display: block; font-size: 12px; color: var(--text-muted); font-weight: 400; margin-top: 2px; }
+
+        .btn-mini {
+            padding: 10px 20px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; font-family: var(--font-body);
+            border: 1.5px solid var(--slate-200); background: white; color: var(--text-primary); cursor: pointer; transition: 0.2s;
+            box-shadow: var(--shadow-card);
+        }
+        .btn-mini:hover { border-color: var(--slate-400); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(13,27,42,0.08); }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="#" class="logo-area">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+            </div>
+            <div class="logo-text">
+                <span class="brand-miracle">Medignite</span>
+                <span class="brand-sub">Healthcare OS</span>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="#" class="nav-item"><i class="far fa-calendar-alt"></i> Appointments</a>
+            <a href="#" class="nav-item"><i class="fas fa-file-invoice-dollar"></i> Invoices</a>
+            <a href="#" class="nav-item"><i class="fas fa-stethoscope"></i> Consultation</a>
+            <a href="#" class="nav-item"><i class="fas fa-exclamation-triangle"></i> Emergency</a>
+            <a href="#" class="nav-item"><i class="fas fa-pills"></i> Pharmacy</a>
+            <a href="#" class="nav-item"><i class="fas fa-microscope"></i> Lab</a>
+            <a href="#" class="nav-item"><i class="fas fa-user-md"></i> Doctors & Schedules</a>
+            <a href="#" class="nav-item"><i class="fas fa-users"></i> Patients</a>
+            <a href="#" class="nav-item"><i class="fas fa-bell"></i> Notifications</a>
+            <a href="#" class="nav-item"><i class="fas fa-question-circle"></i> Help Center</a>
+            <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            <div style="margin-top: auto;">
+                <a href="#" class="nav-item active"><i class="fas fa-user-tie"></i> Staff Management</a>
+                <a href="#" class="nav-item"><i class="fas fa-microphone"></i> Voice AI Settings</a>
+            </div>
+        </nav>
+    </aside>
+
+    <div class="content-area">
+        <header class="topbar">
+            <div class="topbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search staff...">
+            </div>
+            
+            <div class="topbar-actions">
+                <div class="branch-dropdown">
+                    <i class="fas fa-hospital" style="color: var(--slate-400);"></i>
+                    Seegehalli/Whitefield Branch
+                    <i class="fas fa-chevron-down" style="font-size: 10px; color: var(--slate-400);"></i>
+                </div>
+                <button class="btn-icon"><i class="far fa-bell"></i></button>
+                <button class="btn-icon" style="background: var(--teal-50); color: var(--teal-800);"><i class="far fa-user"></i></button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header-row">
+                <div class="page-header" style="margin-bottom: 0;">
+                    <h1>Staff <em>Management</em></h1>
+                    <p>Manage staff accounts, roles, and branch assignments.</p>
+                </div>
+                <button class="btn-primary" onclick="openModal('addStaffModal')">
+                    <i class="fas fa-plus"></i> Add Staff
+                </button>
+            </div>
+
+            <div class="table-card">
+                <table class="staff-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Branches</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Staff Row 1 -->
+                        <tr>
+                            <td>
+                                <div class="staff-name">8147333201</div>
+                            </td>
+                            <td>
+                                <div class="staff-email">8147333201@miracle.care</div>
+                            </td>
+                            <td class="staff-phone">8147333201</td>
+                            <td>
+                                <span class="badge badge-branch-admin"><i class="fas fa-building" style="margin-right: 4px;"></i> Branch Admin</span>
+                            </td>
+                            <td>
+                                <div class="branch-stack">
+                                    <div class="branch-badge">Miracle Hospital - Varthur</div>
+                                    <div class="branch-badge">Miracle Hospital - Whitefield</div>
+                                    <div class="branch-badge">Miracle Clinic - Marathahalli</div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="status-badge"><i class="fas fa-user-check"></i> Active</span>
+                            </td>
+                            <td>
+                                <div class="action-flex">
+                                    <button class="action-btn" title="Edit Staff" onclick="openModal('editStaffModal')"><i class="fas fa-pencil-alt"></i></button>
+                                    <button class="action-btn" title="Permissions"><i class="fas fa-key"></i></button>
+                                    <button class="action-btn delete" title="Delete"><i class="far fa-trash-alt"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Staff Row 2 -->
+                        <tr>
+                            <td>
+                                <div class="staff-name">9148436128</div>
+                            </td>
+                            <td>
+                                <div class="staff-email">9148436128@miracle.care</div>
+                            </td>
+                            <td class="staff-phone">9148436128</td>
+                            <td>
+                                <span class="badge badge-branch-admin"><i class="fas fa-building" style="margin-right: 4px;"></i> Branch Admin</span>
+                            </td>
+                            <td>
+                                <div class="branch-stack">
+                                    <div class="branch-badge">Miracle Hospital - Varthur</div>
+                                    <div class="branch-badge">Miracle Clinic - Marathahalli</div>
+                                    <div class="branch-badge">Miracle Hospital - Whitefield</div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="status-badge"><i class="fas fa-user-check"></i> Active</span>
+                            </td>
+                            <td>
+                                <div class="action-flex">
+                                    <button class="action-btn" title="Edit Staff"><i class="fas fa-pencil-alt"></i></button>
+                                    <button class="action-btn" title="Permissions"><i class="fas fa-key"></i></button>
+                                    <button class="action-btn delete" title="Delete"><i class="far fa-trash-alt"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Staff Row 3 -->
+                        <tr>
+                            <td>
+                                <div class="staff-name">Doctors</div>
+                            </td>
+                            <td>
+                                <div class="staff-email">doctors@miracle.care</div>
+                            </td>
+                            <td class="staff-phone">—</td>
+                            <td>
+                                <span class="badge badge-branch-admin"><i class="fas fa-building" style="margin-right: 4px;"></i> Branch Admin</span>
+                            </td>
+                            <td>
+                                <div class="branch-stack">
+                                    <div class="branch-badge">Miracle Clinic - Marathahalli</div>
+                                    <div class="branch-badge">Miracle Hospital - Whitefield</div>
+                                    <div class="branch-badge">Miracle Hospital - Varthur</div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="status-badge"><i class="fas fa-user-check"></i> Active</span>
+                            </td>
+                            <td>
+                                <div class="action-flex">
+                                    <button class="action-btn" title="Edit Staff"><i class="fas fa-pencil-alt"></i></button>
+                                    <button class="action-btn" title="Permissions"><i class="fas fa-key"></i></button>
+                                    <button class="action-btn delete" title="Delete"><i class="far fa-trash-alt"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Staff Row 4 (Org Admin) -->
+                        <tr>
+                            <td>
+                                <div class="staff-name" style="max-width: 140px; line-height: 1.3;">Miracle Women & Children's Hospital</div>
+                            </td>
+                            <td>
+                                <div class="staff-email">miraclecarehospital@gmail.com</div>
+                            </td>
+                            <td class="staff-phone">—</td>
+                            <td>
+                                <span class="badge badge-org-admin"><i class="fas fa-sitemap" style="margin-right: 4px;"></i> Org Admin</span>
+                            </td>
+                            <td>
+                                <div class="branch-badge all-branches">All Branches</div>
+                            </td>
+                            <td>
+                                <span class="status-badge"><i class="fas fa-user-check"></i> Active</span>
+                            </td>
+                            <td>
+                                <div class="action-flex">
+                                    <button class="action-btn" title="Edit Staff"><i class="fas fa-pencil-alt"></i></button>
+                                    <button class="action-btn" title="Permissions"><i class="fas fa-key"></i></button>
+                                    <button class="action-btn delete" title="Delete"><i class="far fa-trash-alt"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Staff Row 5 (Raghul) -->
+                        <tr>
+                            <td>
+                                <div class="staff-name">Raghul</div>
+                            </td>
+                            <td>
+                                <div class="staff-email">raghul@aignite.biz</div>
+                            </td>
+                            <td class="staff-phone">9847886601</td>
+                            <td>
+                                <span class="badge badge-org-admin"><i class="fas fa-sitemap" style="margin-right: 4px;"></i> Org Admin</span>
+                            </td>
+                            <td>
+                                <div class="branch-badge all-branches">All Branches</div>
+                            </td>
+                            <td>
+                                <span class="status-badge"><i class="fas fa-user-check"></i> Active</span>
+                            </td>
+                            <td>
+                                <div class="action-flex">
+                                    <button class="action-btn" title="Edit Staff"><i class="fas fa-pencil-alt"></i></button>
+                                    <button class="action-btn" title="Permissions"><i class="fas fa-key"></i></button>
+                                    <button class="action-btn delete" title="Delete"><i class="far fa-trash-alt"></i></button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="height: 60px;"></div>
+        </main>
+    </div>
+
+    <!-- ── MODALS ── -->
+
+    <!-- Add Staff Modal -->
+    <div class="modal-overlay" id="addStaffModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div>
+                    <h2>Add <em>Staff</em></h2>
+                    <p>Create a new staff account with login credentials.</p>
+                </div>
+                <button class="close-modal" onclick="closeModal('addStaffModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Name <span>*</span></label>
+                    <input type="text" class="form-field" placeholder="Full name">
+                </div>
+                <div class="form-group">
+                    <label>Email <span>*</span></label>
+                    <input type="email" class="form-field" placeholder="staff@clinic.com">
+                </div>
+                <div class="form-group">
+                    <label>Password <span>*</span></label>
+                    <input type="password" class="form-field" placeholder="••••••••••••">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" class="form-field" placeholder="Phone number">
+                </div>
+                <div class="form-group">
+                    <label>Role <span>*</span></label>
+                    <select class="form-field">
+                        <option value="">Select a role...</option>
+                        <option>Branch Admin — Manage assigned branches</option>
+                        <option>Staff — Basic access to assigned branches</option>
+                        <option>Org Admin — Full access to all branches</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Branch Assignment</label>
+                    <div class="branch-checkboxes">
+                        <label class="branch-checkbox-item">
+                            <input type="checkbox">
+                            <div class="branch-checkbox-text">
+                                Miracle Women & Children's Hospital - Whitefield
+                                <span>(Seegehalli/Whitefield Branch)</span>
+                            </div>
+                        </label>
+                        <label class="branch-checkbox-item">
+                            <input type="checkbox">
+                            <div class="branch-checkbox-text">
+                                Miracle Clinic - Marathahalli
+                                <span>(Marathahalli Branch)</span>
+                            </div>
+                        </label>
+                        <label class="branch-checkbox-item">
+                            <input type="checkbox">
+                            <div class="branch-checkbox-text">
+                                Miracle Women & Children's Hospital - Varthur
+                                <span>(Varthur Branch)</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-mini" onclick="closeModal('addStaffModal')">Cancel</button>
+                <button class="btn-primary" style="padding: 10px 24px;">Create Account</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Edit Staff Modal -->
+    <div class="modal-overlay" id="editStaffModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div>
+                    <h2>Edit <em>Staff</em></h2>
+                    <p>Update staff details and branch assignments.</p>
+                </div>
+                <button class="close-modal" onclick="closeModal('editStaffModal')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Name <span>*</span></label>
+                    <input type="text" class="form-field" value="8147333201">
+                </div>
+                <div class="form-group">
+                    <label>Email <span>*</span></label>
+                    <input type="email" class="form-field" value="8147333201@miracle.care">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" class="form-field" value="8147333201">
+                </div>
+                <div class="form-group">
+                    <label>Role <span>*</span></label>
+                    <select class="form-field">
+                        <option selected>Branch Admin — Manage assigned branches</option>
+                        <option>Staff — Basic access to assigned branches</option>
+                        <option>Org Admin — Full access to all branches</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label>Branch Assignment</label>
+                    <div class="branch-checkboxes">
+                        <label class="branch-checkbox-item">
+                            <input type="checkbox" checked>
+                            <div class="branch-checkbox-text">
+                                Miracle Women & Children's Hospital - Whitefield
+                                <span>(Seegehalli/Whitefield Branch)</span>
+                            </div>
+                        </label>
+                        <label class="branch-checkbox-item">
+                            <input type="checkbox" checked>
+                            <div class="branch-checkbox-text">
+                                Miracle Clinic - Marathahalli
+                                <span>(Marathahalli Branch)</span>
+                            </div>
+                        </label>
+                        <label class="branch-checkbox-item">
+                            <input type="checkbox" checked>
+                            <div class="branch-checkbox-text">
+                                Miracle Women & Children's Hospital - Varthur
+                                <span>(Varthur Branch)</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-mini" onclick="closeModal('editStaffModal')">Cancel</button>
+                <button class="btn-primary" style="padding: 10px 24px;">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Modal Handlers
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Handle Escape key to close any active modal
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay').forEach(modal => {
+                    if (modal.classList.contains('active')) {
+                        modal.classList.remove('active');
+                        document.body.style.overflow = '';
+                    }
+                });
+            }
+        });
+
+        // Close when clicking directly on overlay
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications & Communication — Miracle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        :root {
+            --teal-50: #E1F5EE;
+            --teal-100: #9FE1CB;
+            --teal-200: #5DCAA5;
+            --teal-400: #1D9E75;
+            --teal-600: #0F6E56;
+            --teal-800: #085041;
+            --teal-900: #04342C;
+
+            --slate-50: #F8FAFB;
+            --slate-100: #EEF2F6;
+            --slate-200: #DCE4EE;
+            --slate-300: #CBD5E1;
+            --slate-400: #8FA3B8;
+            --slate-600: #4A6580;
+            --slate-800: #1E2E42;
+            --slate-900: #0D1B2A;
+
+            --accent: #1D9E75;
+            --accent-light: #E1F5EE;
+            --accent-dark: #0F6E56;
+            --primary-orange: #C05621;
+
+            --warm: #F9F6F2;
+            --warm-border: #EBE5DC;
+
+            --text-primary: #020617;
+            --text-secondary: #334155;
+            --text-muted: #475569;
+
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --shadow-card: 0 2px 24px rgba(13, 27, 42, 0.07), 0 1px 4px rgba(13, 27, 42, 0.05);
+            --shadow-hero: 0 24px 80px rgba(15,110,86,0.12), 0 8px 32px rgba(13,27,42,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--warm);
+            color: var(--text-primary);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar {
+            width: 260px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--warm-border);
+            z-index: 100;
+        }
+
+        .logo-area {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            text-decoration: none;
+            gap: 12px;
+        }
+
+        .logo-text { display: flex; flex-direction: column; }
+        .brand-miracle { font-family: var(--font-display); font-size: 26px; color: var(--primary-orange); line-height: 1; font-weight: bold; }
+        .brand-sub { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; font-weight: 600; }
+
+        .sidebar-nav { padding: 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+        .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; color: var(--slate-600); text-decoration: none; font-weight: 500; transition: all 0.2s; }
+        .nav-item:hover { background: var(--slate-50); color: var(--text-primary); }
+        .nav-item.active { background: var(--accent-light); color: var(--accent-dark); }
+        .nav-item i { width: 20px; font-size: 18px; text-align: center; }
+
+        /* ─── MAIN CONTENT ─── */
+        .content-area { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        
+        .topbar {
+            height: 72px;
+            background: rgba(249, 246, 242, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--warm-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+        }
+
+        .topbar-search { position: relative; width: 320px; }
+        .topbar-search input { width: 100%; background: white; border: 1px solid var(--warm-border); padding: 10px 16px 10px 40px; border-radius: 100px; outline: none; transition: all 0.2s; }
+        .topbar-search i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--slate-400); }
+
+        .main-content { flex: 1; overflow-y: auto; padding: 24px 32px; display: flex; flex-direction: column; }
+
+        .page-header { margin-bottom: 24px; }
+        .page-title h1 { font-family: var(--font-display); font-size: 32px; color: var(--text-primary); }
+
+        /* ─── TABS ─── */
+        .tabs-nav {
+            display: flex;
+            gap: 8px;
+            background: white;
+            padding: 4px;
+            border-radius: 12px;
+            width: fit-content;
+            border: 1px solid var(--warm-border);
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .tab-btn.active { background: var(--accent); color: white; box-shadow: 0 4px 12px rgba(29, 158, 117, 0.15); }
+
+        /* ─── VIEW CONTAINERS ─── */
+        .view { display: none; height: 100%; flex: 1; min-height: 0; }
+        .view.active { display: flex; gap: 24px; }
+
+        /* ─── AI CHAT HISTORY ─── */
+        .conv-list {
+            width: 380px;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--warm-border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+        }
+
+        .conv-list-header { padding: 20px; border-bottom: 1px solid var(--slate-100); }
+        .conv-list-header h3 { font-size: 16px; font-weight: 700; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+        
+        .filter-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+        .date-input { width: 100%; padding: 8px 12px; border: 1px solid var(--slate-200); border-radius: 8px; font-size: 12px; }
+
+        .conv-scroll { flex: 1; overflow-y: auto; padding: 12px; }
+        .conv-item {
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            gap: 12px;
+            margin-bottom: 4px;
+            border: 1px solid transparent;
+        }
+
+        .conv-item:hover { background: var(--slate-50); }
+        .conv-item.active { background: var(--accent-light); border-color: var(--accent); }
+
+        .conv-avatar {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: var(--slate-200);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; flex-shrink: 0;
+        }
+
+        .conv-info { flex: 1; min-width: 0; }
+        .conv-name { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+        .conv-last-msg { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .conv-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+        .conv-time { font-size: 10px; color: var(--slate-400); }
+        .conv-status { font-size: 10px; padding: 2px 8px; border-radius: 100px; background: white; border: 1px solid var(--slate-200); }
+
+        /* ─── CHAT WINDOW ─── */
+        .chat-window {
+            flex: 1;
+            background: white;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--warm-border);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            position: relative;
+        }
+
+        .empty-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--slate-400);
+            text-align: center;
+            padding: 40px;
+        }
+
+        .empty-chat i { font-size: 64px; margin-bottom: 20px; opacity: 0.2; }
+        .empty-chat h2 { font-family: var(--font-display); font-size: 24px; color: var(--text-primary); margin-bottom: 8px; }
+
+        /* ─── NOTIFICATIONS VIEW ─── */
+        .notif-view { flex-direction: column; width: 100%; max-width: 800px; }
+        
+        .notif-section h4 { font-size: 13px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+        
+        .notif-item {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--warm-border);
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+            position: relative;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        .notif-item:hover { border-color: var(--accent); transform: translateX(4px); shadow: var(--shadow-card); }
+        
+        .notif-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 20px; flex-shrink: 0;
+        }
+
+        .notif-icon.clinical { background: var(--teal-50); color: var(--teal-600); }
+        .notif-icon.system { background: #EEF2F6; color: var(--slate-600); }
+        .notif-icon.emergency { background: #FEF2F2; color: #EF4444; }
+
+        .notif-content { flex: 1; }
+        .notif-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+        .notif-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+        .notif-time { font-size: 11px; color: var(--text-muted); margin-top: 8px; font-weight: 500; }
+        
+        .unread-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; position: absolute; top: 20px; right: 20px; }
+        
+        .dev-badge {
+            margin-top: 40px;
+            padding: 12px 20px;
+            background: var(--slate-100);
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <a href="#" class="logo-area">
+            <div class="logo-text">
+                <span class="brand-miracle">miracle</span>
+                <span class="brand-sub">Women & Children's hospital</span>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item"><i class="fas fa-th-large"></i> Dashboard & Analytics</a>
+            <a href="#" class="nav-item"><i class="far fa-calendar-alt"></i> Appointments</a>
+            <a href="#" class="nav-item"><i class="fas fa-file-invoice-dollar"></i> Invoices</a>
+            <a href="#" class="nav-item"><i class="fas fa-stethoscope"></i> Consultation</a>
+            <a href="#" class="nav-item"><i class="fas fa-exclamation-triangle"></i> Emergency</a>
+            <a href="#" class="nav-item"><i class="fas fa-pills"></i> Pharmacy</a>
+            <a href="#" class="nav-item"><i class="fas fa-microscope"></i> Lab</a>
+            <a href="#" class="nav-item"><i class="fas fa-user-md"></i> Doctors & Schedules</a>
+            <a href="#" class="nav-item"><i class="fas fa-users"></i> Patients</a>
+            <a href="#" class="nav-item active"><i class="fas fa-bell"></i> Notifications & Communi...</a>
+            <a href="#" class="nav-item"><i class="fas fa-question-circle"></i> Support/Help</a>
+            <div style="margin-top: auto;">
+                <a href="#" class="nav-item"><i class="fas fa-user-shield"></i> Staff Management</a>
+                <a href="#" class="nav-item"><i class="fas fa-cog"></i> Settings</a>
+            </div>
+        </nav>
+    </aside>
+
+    <div class="content-area">
+        <header class="topbar">
+            <div class="topbar-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search notifications or chat...">
+            </div>
+            <div style="display: flex; gap: 16px;">
+                <button class="nav-item" style="border: 1px solid var(--warm-border); padding: 8px 16px; border-radius: 10px; background: white;">
+                    <i class="far fa-bell"></i>
+                </button>
+                <div style="display: flex; align-items: center; gap: 12px; padding-left: 20px; border-left: 1px solid var(--warm-border);">
+                    <div style="text-align: right;">
+                        <p style="font-size: 13px; font-weight: 600;">Main Branch</p>
+                        <p style="font-size: 11px; color: var(--text-muted);">Seegehalli/Whitefield</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1>Notifications & Communication</h1>
+                </div>
+            </div>
+
+            <div class="tabs-nav">
+                <button class="tab-btn active" onclick="switchTab('chat-view', this)">AI Chat History</button>
+                <button class="tab-btn" onclick="switchTab('notif-view', this)">Notifications</button>
+            </div>
+
+            <!-- View 1: AI Chat History -->
+            <div id="chat-view" class="view active">
+                <div class="conv-list">
+                    <div class="conv-list-header">
+                        <h3>Conversations <div style="display: flex; gap: 8px;"><i class="fas fa-plus-circle" style="color: var(--accent); cursor: pointer;"></i><i class="fas fa-sync" style="color: var(--slate-400); cursor: pointer;"></i></div></h3>
+                        <div class="topbar-search" style="width: 100%;">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search patients..." style="padding: 8px 12px 8px 36px; border-radius: 8px;">
+                        </div>
+                        <div class="filter-controls">
+                            <input type="date" class="date-input" value="2026-04-20">
+                            <input type="date" class="date-input" value="2026-04-20">
+                        </div>
+                    </div>
+                    <div class="conv-scroll">
+                        <div class="conv-item active">
+                            <div class="conv-avatar">S</div>
+                            <div class="conv-info">
+                                <div class="conv-name">Srinaa</div>
+                                <div class="conv-last-msg">Thank you, I will take the medicine...</div>
+                                <div class="conv-meta">
+                                    <span class="conv-time">10:45 AM</span>
+                                    <span class="conv-status">AI Replied</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="conv-item">
+                            <div class="conv-avatar" style="background: var(--teal-50); color: var(--teal-600);">G</div>
+                            <div class="conv-info">
+                                <div class="conv-name">Gokul</div>
+                                <div class="conv-last-msg">When is my next appointment?</div>
+                                <div class="conv-meta">
+                                    <span class="conv-time">09:12 AM</span>
+                                    <span class="conv-status">Pending</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="conv-item">
+                            <div class="conv-avatar" style="background: #FCE7F3; color: #DB2777;">R</div>
+                            <div class="conv-info">
+                                <div class="conv-name">Rithisha</div>
+                                <div class="conv-last-msg">The report is clear. No further concern.</div>
+                                <div class="conv-meta">
+                                    <span class="conv-time">Yesterday</span>
+                                    <span class="conv-status">Closed</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-window">
+                    <div class="empty-chat">
+                        <i class="far fa-comments"></i>
+                        <h2>Select a conversation</h2>
+                        <p>Select a conversation from the left to view<br>the full AI-assisted chat history.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View 2: Notifications -->
+            <div id="notif-view" class="view notif-view">
+                <div class="notif-section">
+                    <h4>Today</h4>
+                    
+                    <div class="notif-item">
+                        <div class="unread-dot"></div>
+                        <div class="notif-icon clinical">
+                            <i class="fas fa-file-medical"></i>
+                        </div>
+                        <div class="notif-content">
+                            <div class="notif-title">New Lab Result Ready</div>
+                            <div class="notif-desc">Patient **Srinaa**'s blood work report is now available for review in the Labs module.</div>
+                            <div class="notif-time">2 hours ago</div>
+                        </div>
+                    </div>
+
+                    <div class="notif-item">
+                        <div class="notif-icon emergency">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="notif-content">
+                            <div class="notif-title">Emergency Admission</div>
+                            <div class="notif-desc">Unidentified patient admitted via ER. Triage level: **High Priority**.</div>
+                            <div class="notif-time">5 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="notif-section" style="margin-top: 32px;">
+                    <h4>Yesterday</h4>
+                    
+                    <div class="notif-item">
+                        <div class="notif-icon system">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <div class="notif-content">
+                            <div class="notif-title">System Maintenance Complete</div>
+                            <div class="notif-desc">The Voice AI gateway has been upgraded to v2.4. All systems operational.</div>
+                            <div class="notif-time">Yesterday, 11:30 PM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dev-badge">
+                    <i class="fas fa-tools"></i>
+                    <div>
+                        <span style="font-weight: bold; color: var(--text-primary);">Feature under development</span><br>
+                        Notification settings and customizable alerts are being refined for your profile.
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function switchTab(viewId, btn) {
+            // Update tabs
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Update views
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
